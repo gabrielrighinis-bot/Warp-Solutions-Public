@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{PROPERTY_TITLE}} - Brochure Immobilière</title>
+    <style>
+        /* ========== RESET & VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #18355d;
+            --color-text: #2c2c2c;
+            --color-light: #f8f8f8;
+            --color-border: #e0e0e0;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--color-text);
+            background: white;
+            line-height: 1.6;
+        }
+
+        /* ========== PAGE BREAK UTILITIES ========== */
+        .page-break {
+            page-break-after: always;
+            break-after: always;
+        }
+
+        /* ========== COVER PAGE (PAGE 1) ========== */
+        .cover-page {
+            width: 100%;
+            height: 297mm;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header bleu marine avec texte blanc */
+        .cover-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cover-title-main {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .cover-subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+        }
+
+        .cover-address {
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.9;
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* Photo container - prend la majorité de l'espace */
+        .cover-image-wrapper {
+            flex: 1;
+            background: var(--color-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cover-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cover-image-placeholder {
+            color: #bbb;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* Footer logo minimaliste */
+        .cover-footer {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            color: var(--color-primary);
+            opacity: 0.3;
+        }
+
+        /* ========== CONTENT PAGES (PAGE 2+) ========== */
+        .content-page {
+            width: 100%;
+            min-height: 297mm;
+            padding: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Section avec photo en haut */
+        .section-with-image {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-image {
+            width: 100%;
+            height: 300px;
+            background: var(--color-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .section-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Content body */
+        .section-content {
+            padding: 50px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Titres de section - BLEU MARINE */
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Texte description avec justification */
+        .section-description {
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+            text-justify: inter-word;
+            margin-bottom: 30px;
+            color: var(--color-text);
+            column-count: 2;
+            column-gap: 30px;
+            hyphens: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Section liste (pour Distribution des pièces, etc.) */
+        .section-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            font-size: 14px;
+            color: var(--color-text);
+        }
+
+        .section-list-group h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+            margin-top: 0;
+        }
+
+        .section-list-group ul {
+            list-style: disc inside;
+            margin-left: 0;
+        }
+
+        .section-list-group li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* ========== GALERIE PAGE (Full images) ========== */
+        .gallery-page {
+            width: 100%;
+            min-height: 297mm;
+            background: white;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            grid-template-columns: 1fr;
+            gap: 0;
+            page-break-inside: avoid;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            background: var(--color-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-image-placeholder {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--color-primary);
+            color: white;
+            padding: 20px 50px;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .footer-left {
+            flex: 1;
+        }
+
+        .footer-right {
+            text-align: right;
+            opacity: 0.8;
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .hidden {
+            display: none;
+        }
+
+        /* ========== PRINT OPTIMIZATION ========== */
+        @media print {
+            html, body {
+                width: 100%;
+                height: auto;
+                margin: 0;
+                padding: 0;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+
+            .content-page {
+                page-break-inside: avoid;
+            }
+
+            .gallery-page {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== PAGE 1: COVER ========== -->
+    <div class="cover-page">
+        <div class="cover-header">
+            <div class="cover-address">
+                {{PROPERTY_ADDRESS}}<br>
+                {{PROPERTY_DISTRICT}}
+            </div>
+            <div class="cover-subtitle">{{PROPERTY_TYPE}}</div>
+            <h1 class="cover-title-main">{{PROPERTY_TITLE}}</h1>
+        </div>
+
+        <div class="cover-image-wrapper">
+            {{#if COVER_IMAGE}}
+                <img src="{{COVER_IMAGE}}" alt="{{PROPERTY_TITLE}}">
+            {{else}}
+                <div class="cover-image-placeholder">[ PHOTO PRINCIPALE ]</div>
+            {{/if}}
+        </div>
+
+        <div class="cover-footer">🏠</div>
+    </div>
+
+    <!-- ========== PAGE 2: PRÉSENTATION GÉNÉRALE ========== -->
+    <div class="content-page page-break">
+        <div class="section-with-image">
+            {{#if GALLERY_IMAGES.0}}
+            <div class="section-image">
+                <img src="{{GALLERY_IMAGES.0}}" alt="Image 1">
+            </div>
+            {{/if}}
+
+            <div class="section-content">
+                <h2 class="section-title">Présentation générale</h2>
+                <div class="section-description">{{DESCRIPTION_TEXT}}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 3: GALERIE (2 images) ========== -->
+    {{#if GALLERY_IMAGES.1}}
+    <div class="gallery-page page-break">
+        {{#if GALLERY_IMAGES.1}}
+        <div class="gallery-image">
+            <img src="{{GALLERY_IMAGES.1}}" alt="Image 2">
+        </div>
+        {{/if}}
+        
+        {{#if GALLERY_IMAGES.2}}
+        <div class="gallery-image">
+            <img src="{{GALLERY_IMAGES.2}}" alt="Image 3">
+        </div>
+        {{else}}
+        <div class="gallery-image" style="background: var(--color-light);">
+            <div class="gallery-image-placeholder">[ Image supplémentaire ]</div>
+        </div>
+        {{/if}}
+    </div>
+    {{/if}}
+
+    <!-- ========== PAGE 4: DISTRIBUTION DES PIÈCES (OPTIONAL) ========== -->
+    {{#if ROOMS_DETAILS}}
+    <div class="content-page page-break">
+        <div class="section-with-image">
+            {{#if GALLERY_IMAGES.3}}
+            <div class="section-image">
+                <img src="{{GALLERY_IMAGES.3}}" alt="Distribution">
+            </div>
+            {{/if}}
+
+            <div class="section-content">
+                <h2 class="section-title">Distribution des pièces</h2>
+                
+                {{#if ROOMS_DETAILS.description}}
+                <div class="section-description">{{ROOMS_DETAILS.description}}</div>
+                {{/if}}
+
+                {{#if ROOMS_DETAILS.sections}}
+                <div class="section-list">
+                    {{#each ROOMS_DETAILS.sections}}
+                    <div class="section-list-group">
+                        <h3>{{this.name}}</h3>
+                        <ul>
+                            {{#each this.items}}
+                            <li>{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/each}}
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+    {{/if}}
+
+    <!-- ========== PAGE 5+: GALERIE SUPPLÉMENTAIRE ========== -->
+    {{#if GALLERY_IMAGES.4}}
+    <div class="gallery-page page-break">
+        <div class="gallery-image">
+            <img src="{{GALLERY_IMAGES.4}}" alt="Image 5">
+        </div>
+        {{#if GALLERY_IMAGES.5}}
+        <div class="gallery-image">
+            <img src="{{GALLERY_IMAGES.5}}" alt="Image 6">
+        </div>
+        {{else}}
+        <div class="gallery-image" style="background: var(--color-light);">
+            <div class="gallery-image-placeholder">[ Image supplémentaire ]</div>
+        </div>
+        {{/if}}
+    </div>
+    {{/if}}
+
+    {{#if GALLERY_IMAGES.6}}
+    <div class="gallery-page page-break">
+        <div class="gallery-image">
+            <img src="{{GALLERY_IMAGES.6}}" alt="Image 7">
+        </div>
+        {{#if GALLERY_IMAGES.7}}
+        <div class="gallery-image">
+            <img src="{{GALLERY_IMAGES.7}}" alt="Image 8">
+        </div>
+        {{else}}
+        <div class="gallery-image" style="background: var(--color-light);">
+            <div class="gallery-image-placeholder">[ Image supplémentaire ]</div>
+        </div>
+        {{/if}}
+    </div>
+    {{/if}}
+
+    <!-- ========== PAGE CUSTOM (OPTIONAL) ========== -->
+    {{#if CUSTOM_SECTION}}
+    <div class="content-page page-break">
+        <div class="section-with-image">
+            {{#if CUSTOM_SECTION.image}}
+            <div class="section-image">
+                <img src="{{CUSTOM_SECTION.image}}" alt="Section custom">
+            </div>
+            {{/if}}
+
+            <div class="section-content">
+                <h2 class="section-title">{{CUSTOM_SECTION.title}}</h2>
+                <div class="section-description">{{CUSTOM_SECTION.content}}</div>
+            </div>
+        </div>
+    </div>
+    {{/if}}
+
+</body>
+</html>

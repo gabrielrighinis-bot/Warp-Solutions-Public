@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: A4; margin: 0; }
+        body { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; margin: 0; padding: 0; color: #333; }
+        
+        /* Couleurs et Identité */
+        :root { --bleu-immo: #18355d; }
+
+        /* HEADER / COUVERTURE */
+        .page-cover { height: 100vh; position: relative; overflow: hidden; background: white; page-break-after: always; }
+        .logo-placeholder { padding: 40px; text-align: right; color: var(--bleu-immo); font-weight: bold; font-size: 24px; }
+        
+        .main-photo { width: 100%; height: 500px; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999; border-top: 5px solid var(--bleu-immo); border-bottom: 5px solid var(--bleu-immo); }
+        
+        .title-block { padding: 40px; text-align: left; }
+        .subtitle { color: var(--bleu-immo); font-size: 18px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; }
+        .main-title { font-size: 35px; font-weight: 300; margin: 0; line-height: 1.2; }
+        .address { font-size: 20px; color: #666; margin-top: 15px; }
+
+        /* BANDEAU CARACTÉRISTIQUES */
+        .specs-bar { background: var(--bleu-immo); color: white; display: flex; justify-content: space-around; padding: 20px 0; margin-top: 20px; }
+        .spec-item { text-align: center; }
+        .spec-value { font-size: 22px; font-weight: bold; display: block; }
+        .spec-label { font-size: 12px; text-transform: uppercase; opacity: 0.8; }
+
+        /* PAGE DE DESCRIPTION */
+        .content-page { padding: 60px; background: white; min-height: 100vh; }
+        .section-title { color: var(--bleu-immo); font-size: 24px; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 30px; font-weight: 400; }
+        .description-text { font-size: 16px; line-height: 1.8; text-align: justify; white-space: pre-wrap; word-wrap: break-word; }
+
+        .footer { text-align: center; font-size: 10px; color: #aaa; border-top: 1px solid #eee; padding-top: 10px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="page-cover">
+        <div class="logo-placeholder">LITOS IMMOBILIER</div>
+        
+        <div class="main-photo">
+            [ PHOTO PRINCIPALE DU BIEN ]
+        </div>
+
+        <div class="title-block">
+            <div class="subtitle">{{SUBTITLE}}</div>
+            <h1 class="main-title">{{TITLE}}</h1>
+            <div class="address">{{ADDRESS}}</div>
+        </div>
+
+        <div class="specs-bar">
+            <div class="spec-item">
+                <span class="spec-value">{{ROOMS}}</span>
+                <span class="spec-label">Pièces</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-value">{{HABITABLE}}</span>
+                <span class="spec-label">Habitables</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-value">{{PARCELLE}}</span>
+                <span class="spec-label">Parcelle</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-page">
+        <h2 class="section-title">Présentation générale</h2>
+        <div class="description-text">
+            {{TEXTE_IA}}
+        </div>
+        
+        <div class="footer">
+            Document généré par Substi.ai pour Litos Immobilier - Données à titre indicatif
+        </div>
+    </div>
+</body>
+</html>

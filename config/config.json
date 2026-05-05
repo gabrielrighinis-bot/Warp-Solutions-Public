@@ -1,0 +1,18 @@
+{
+  "app_name": "IAS",
+  "app_version": "1.0.0",
+  "display_name": "IAS - I Am Speed",
+  "description": "IA-powered task automation with professional distribution",
+  "server_ip": "127.0.0.1",
+  "server_port": 5000,
+  "ollama_model": "llama3.2-vision",
+  "kdrive_releases_url": "https://kdrive.example.com/ias-releases",
+  "check_update_interval_seconds": 3600,
+  "auto_update_enabled": true,
+  "log_analytics": true,
+  "author": "Jesus",
+  "organization": "Substi.ai",
+  "release_date": "2025-05-04",
+  "github_repo": "https://github.com/your-org/ias",
+  "support_email": "support@substi.ai"
+}

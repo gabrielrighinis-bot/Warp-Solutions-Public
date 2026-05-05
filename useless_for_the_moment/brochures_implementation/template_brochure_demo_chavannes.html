@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Chavannes - Brochure Immobilière</title>
+    <style>
+        /* ========== RESET & VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #18355d;
+            --color-text: #2c2c2c;
+            --color-light: #f8f8f8;
+            --color-border: #e0e0e0;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--color-text);
+            background: white;
+            line-height: 1.6;
+        }
+
+        /* ========== PAGE BREAK UTILITIES ========== */
+        .page-break {
+            page-break-after: always;
+            break-after: always;
+        }
+
+        /* ========== COVER PAGE (PAGE 1) ========== */
+        .cover-page {
+            width: 100%;
+            height: 297mm;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header bleu marine avec texte blanc */
+        .cover-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cover-title-main {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .cover-subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+        }
+
+        .cover-address {
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.9;
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* Photo container - prend la majorité de l'espace */
+        .cover-image-wrapper {
+            flex: 1;
+            background: linear-gradient(135deg, #d4c4b8 0%, #c4b4a8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cover-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cover-image-placeholder {
+            color: #999;
+            font-size: 16px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Footer logo minimaliste */
+        .cover-footer {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            color: var(--color-primary);
+            opacity: 0.3;
+        }
+
+        /* ========== CONTENT PAGES (PAGE 2+) ========== */
+        .content-page {
+            width: 100%;
+            min-height: 297mm;
+            padding: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Section avec photo en haut */
+        .section-with-image {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .section-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #d4c4b8 0%, #c4b4a8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .section-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-image-placeholder {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Content body */
+        .section-content {
+            padding: 50px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Titres de section - BLEU MARINE */
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Texte description avec justification */
+        .section-description {
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+            text-justify: inter-word;
+            margin-bottom: 30px;
+            color: var(--color-text);
+            column-count: 2;
+            column-gap: 30px;
+            hyphens: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Section liste (pour Distribution des pièces, etc.) */
+        .section-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            font-size: 14px;
+            color: var(--color-text);
+        }
+
+        .section-list-group h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+            margin-top: 0;
+        }
+
+        .section-list-group ul {
+            list-style: disc inside;
+            margin-left: 0;
+            padding-left: 0;
+        }
+
+        .section-list-group li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* ========== GALERIE PAGE (Full images) ========== */
+        .gallery-page {
+            width: 100%;
+            min-height: 297mm;
+            background: white;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            grid-template-columns: 1fr;
+            gap: 0;
+            page-break-inside: avoid;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d4c4b8 0%, #c4b4a8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-image-placeholder {
+            color: #999;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* ========== DEMO BANNER ========== */
+        .demo-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--color-primary);
+            color: white;
+            padding: 15px 20px;
+            font-size: 12px;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        body.demo-mode {
+            padding-top: 50px;
+        }
+
+        /* ========== PRINT OPTIMIZATION ========== */
+        @media print {
+            html, body {
+                width: 100%;
+                height: auto;
+                margin: 0;
+                padding: 0;
+            }
+
+            .demo-banner {
+                display: none;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+
+            .content-page {
+                page-break-inside: avoid;
+            }
+
+            .gallery-page {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="demo-mode">
+
+    <div class="demo-banner">
+        📄 DÉMO - Appuyez sur Ctrl+P (ou Cmd+P) pour imprimer en PDF
+    </div>
+
+    <!-- ========== PAGE 1: COVER ========== -->
+    <div class="cover-page">
+        <div class="cover-header">
+            <div class="cover-address">
+                1512 Chavannes-sur-Moudon (VD)<br>
+                District de la Broye
+            </div>
+            <div class="cover-subtitle">Sublime villa individuelle</div>
+            <h1 class="cover-title-main">Au coeur de la campagne entre Lausanne et Payerne<br>
+7,5 pces<br>
+202 m² habitable</h1>
+        </div>
+
+        <div class="cover-image-wrapper">
+            <div class="cover-image-placeholder">
+                🏠 PHOTO PRINCIPALE DE LA VILLA
+            </div>
+        </div>
+
+        <div class="cover-footer">🏠</div>
+    </div>
+
+    <!-- ========== PAGE 2: PRÉSENTATION GÉNÉRALE ========== -->
+    <div class="content-page page-break">
+        <div class="section-with-image">
+            <div class="section-image">
+                <div class="section-image-placeholder">📸 IMAGE PRINCIPALE</div>
+            </div>
+
+            <div class="section-content">
+                <h2 class="section-title">Présentation générale</h2>
+                <div class="section-description">Située à Chavannes-sur-Moudon, cette villa individuelle de 7,5 pièces offre un cadre de vie idéal pour une famille en recherche de la tranquillité et du confort. Implantée sur une parcelle de 891 m², elle profite d'un emplacement privilégié dans un quartier résidentiel calme, entouré de verdure et bénéficiant d'une belle vue dégagée sur la campagne.
+
+Construite en 1990 et partiellement rénovée en 2017, la villa a été modernisée avec soin. Les travaux ont permis d'agrandir la cuisine et la chambre parentale, apportant des prestations supplémentaires qui répondent aux besoins actuels.
+
+Répartie sur trois niveaux, elle propose une surface habitable de 202 m², une surface utile de 293 m², et un volume généreux de 1'022 m³. Les espaces intérieurs, lumineux et bien agencés, alliant fonctionnalité et confort, sont parfaitement adaptés à la vie quotidienne d'une famille.
+
+L'extérieur a été pensé pour la convivialité et la détente. La terrasse aménagée avec un espace barbecue et un brasero intégré est idéale pour profiter de belles soirées estivales en famille ou entre amis.
+
+L'ensemble de la propriété invite à une connexion harmonieuse avec la nature, dans un environnement propice au bien-être et à la sérénité.
+
+Cette villa représente une opportunité unique pour une famille en quête d'un cadre spacieux et paisible, où confort moderne et qualité de vie s'unissent parfaitement.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 3: GALERIE (2 images) ========== -->
+    <div class="gallery-page page-break">
+        <div class="gallery-image">
+            <div class="gallery-image-placeholder">📸 IMAGE 2 - EXTÉRIEUR</div>
+        </div>
+        <div class="gallery-image">
+            <div class="gallery-image-placeholder">📸 IMAGE 3 - EXTÉRIEUR AUTRE ANGLE</div>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 4: DISTRIBUTION DES PIÈCES ========== -->
+    <div class="content-page page-break">
+        <div class="section-with-image">
+            <div class="section-image">
+                <div class="section-image-placeholder">📸 PHOTO INTÉRIEUR (Cuisine/Salon)</div>
+            </div>
+
+            <div class="section-content">
+                <h2 class="section-title">Distribution des pièces</h2>
+                
+                <div class="section-list">
+                    <div class="section-list-group">
+                        <h3>Rez-de-chaussée</h3>
+                        <ul>
+                            <li>Hall d'entrée avec vestiule</li>
+                            <li>2 Bureaux</li>
+                            <li>Séjour avec grande baie vitrée donnant accès à la terrasse</li>
+                            <li>Cuisine ouverte sur la salle à manger</li>
+                            <li>Salle à manger donnant accès à la terrasse</li>
+                            <li>WC visiteurs</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-list-group">
+                        <h3>1er étage</h3>
+                        <ul>
+                            <li>Chambre parentale avec salle de bain privative (douche, lavabo, WC)</li>
+                            <li>3 Chambres</li>
+                            <li>Salle de bain (baignoire, lavabo, WC)</li>
+                        </ul>
+
+                        <h3 style="margin-top: 20px;">2ème étage</h3>
+                        <ul>
+                            <li>Studio indépendant avec cuisine et salle de bain (douche, lavabo, WC)</li>
+                            <li>2 disponibles de 36.58 m² et 16.12 m²</li>
+                            <li>Sauna de 5 m²</li>
+                            <li>Buanderie de 15.55 m²</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-list-group">
+                        <h3>Combles</h3>
+                        <ul>
+                            <li>Disponible</li>
+                        </ul>
+
+                        <h3 style="margin-top: 20px;">Extérieur</h3>
+                        <ul>
+                            <li>Grand jardin arboré et soigné</li>
+                            <li>Terrasse en bois de 53.34 m²</li>
+                            <li>Espace pour brasero intégré</li>
+                            <li>Garage + 3 places de parc extérieures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 5: GALERIE (Intérieurs) ========== -->
+    <div class="gallery-page page-break">
+        <div class="gallery-image">
+            <div class="gallery-image-placeholder">📸 PHOTO INTÉRIEUR - SALON</div>
+        </div>
+        <div class="gallery-image">
+            <div class="gallery-image-placeholder">📸 PHOTO INTÉRIEUR - CUISINE</div>
+        </div>
+    </div>
+
+</body>
+</html>

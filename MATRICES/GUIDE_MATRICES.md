@@ -211,7 +211,7 @@ Utilise ces tags pour les statuts:
 
 ## 🚨 RÈGLE STRICTE : PAS D'EMOJIS DANS LES MATRICES
 
-### â›" INTERDICTION ABSOLUE
+### INTERDICTION ABSOLUE
 
 **Tu ne dois JAMAIS utiliser d'emojis dans les matrices.**
 
@@ -242,10 +242,6 @@ Les emojis sont UNIQUEMENT autorisés dans:
 [CRITICAL] CRITIQUE
 [TASK] Tâche
 ```
-
----
-
-## Nomenclature des Sections
 
 ---
 
@@ -317,10 +313,6 @@ Les emojis sont UNIQUEMENT autorisés dans:
 ✅ Aucun fichier LAUNCHER_* en dehors de MATRICES/PHASE3_EXECUTION/
 ✅ Aucun fichier volant (orphelin)
 ```
-
----
-
-## Nomenclature des Sections
 
 ---
 
@@ -409,7 +401,7 @@ MATRICE_20260506_1430.md  # 2026-05-06 à 14:30 (après midi)
 
 1. **Sois concis**: Les matrices ne sont pas des romans
 2. **Utilise les tableaux**: Plus lisible que du texte
-3. **Utilise les emojis**: Aidez pour scanner rapidement
+3. **PAS d'emojis**: Voir RÈGLE STRICTE plus haut. Utilise `[OK]`, `[FAIL]`, `[CRITICAL]`, etc.
 4. **Inclus des checksums**: OK/FAIL/PENDING pour rapidité
 5. **Relie au code**: Cite les fichiers/PR concernés
 

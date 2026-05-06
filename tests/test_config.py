@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Test configuration loading and paths
 """
@@ -24,7 +24,7 @@ def test_config_load():
     for field in required_fields:
         assert field in config, f"Missing required field: {field}"
     
-    assert config["app_name"] == "IAS", "app_name should be 'IAS'"
+    assert config["app_name"] == "WARP", "app_name should be 'WARP'"
     assert config["app_version"].startswith("1."), "app_version should follow SemVer"
     
     print("[OK] Config loading: PASSED")
@@ -78,3 +78,4 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"\n[ERROR] {e}\n")
         sys.exit(1)
+

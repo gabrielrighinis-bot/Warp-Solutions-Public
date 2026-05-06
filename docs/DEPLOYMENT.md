@@ -1,8 +1,8 @@
-# IAS Deployment Guide
+﻿# WARP Deployment Guide
 
 ## Overview
 
-This guide walks through publishing a new version of IAS to distribution.
+This guide walks through publishing a new version of WARP to distribution.
 
 ---
 
@@ -43,13 +43,13 @@ On **Windows** machine (or build machine with NSIS):
 ```bash
 python build_scripts/build-windows.py
 ```
-Output: `dist/IAS-setup-1.0.1.exe`
+Output: `dist/WARP-setup-1.0.1.exe`
 
 On **macOS** machine (or build machine with create-dmg):
 ```bash
 python build_scripts/build-macos.py
 ```
-Output: `dist/IAS-1.0.1.dmg`
+Output: `dist/WARP-1.0.1.dmg`
 
 Or combined (builds appropriate for current platform):
 ```bash
@@ -59,8 +59,8 @@ python build_scripts/build-all.py
 ### 3. Verify Build Artifacts
 
 Check `dist/` folder contains:
-- `IAS-setup-1.0.1.exe` (Windows)
-- `IAS-1.0.1.dmg` (macOS)
+- `WARP-setup-1.0.1.exe` (Windows)
+- `WARP-1.0.1.dmg` (macOS)
 - `manifest.json` (metadata + checksums)
 
 Example manifest.json:
@@ -70,12 +70,12 @@ Example manifest.json:
   "release_date": "2026-05-06T10:30:00Z",
   "files": {
     "windows": {
-      "name": "IAS-setup-1.0.1.exe",
+      "name": "WARP-setup-1.0.1.exe",
       "size_mb": 85.5,
       "sha256": "abc123def456..."
     },
     "macos": {
-      "name": "IAS-1.0.1.dmg",
+      "name": "WARP-1.0.1.dmg",
       "size_mb": 120.2,
       "sha256": "xyz789abc..."
     }
@@ -87,7 +87,7 @@ Example manifest.json:
 
 Option A: **Manual** (for testing):
 1. Navigate to Kdrive releases folder
-2. Upload `dist/IAS-setup-1.0.1.exe` and `dist/IAS-1.0.1.dmg`
+2. Upload `dist/WARP-setup-1.0.1.exe` and `dist/WARP-1.0.1.dmg`
 3. Update or create `versions.json`:
 
 ```json
@@ -98,12 +98,12 @@ Option A: **Manual** (for testing):
       "release_date": "2026-05-06T10:30:00Z",
       "changelog": "Bug fixes and improvements",
       "windows": {
-        "filename": "IAS-setup-1.0.1.exe",
+        "filename": "WARP-setup-1.0.1.exe",
         "size_mb": 85.5,
         "sha256": "abc123def456..."
       },
       "macos": {
-        "filename": "IAS-1.0.1.dmg",
+        "filename": "WARP-1.0.1.dmg",
         "size_mb": 120.2,
         "sha256": "xyz789abc..."
       }
@@ -117,7 +117,7 @@ Option A: **Manual** (for testing):
 
 Option B: **Automated** (once `publish-release.py` implemented):
 ```bash
-python build_scripts/publish-release.py --version 1.0.1 --kdrive-url https://kdrive.example.com/ias
+python build_scripts/publish-release.py --version 1.0.1 --kdrive-url https://kdrive.example.com/WARP
 ```
 
 ### 5. Update config.json Kdrive URL (if needed)
@@ -125,7 +125,7 @@ python build_scripts/publish-release.py --version 1.0.1 --kdrive-url https://kdr
 If this is first release, ensure `config/config.json` has correct `kdrive_releases_url`:
 ```json
 {
-  "kdrive_releases_url": "https://kdrive.example.com/ias-releases",
+  "kdrive_releases_url": "https://kdrive.example.com/WARP-releases",
   ...
 }
 ```
@@ -139,8 +139,8 @@ python build_scripts/build-all.py
 
 1. Install current version (e.g., v1.0.0) locally
 2. Update `versions.json` on Kdrive to list v1.0.1 as `latest`
-3. Launch app → should detect and download new version
-4. Verify `%APPDATA%\IAS\update.log` (Windows) or `~/Library/Application Support/IAS/update.log` (macOS) shows download + install
+3. Launch app â†’ should detect and download new version
+4. Verify `%APPDATA%\WARP\update.log` (Windows) or `~/Library/Application Support/WARP/update.log` (macOS) shows download + install
 
 ### 7. Announce Release
 
@@ -169,8 +169,8 @@ If critical issues found:
 ## Analytics & Monitoring
 
 Monitor app usage/errors:
-- **Windows**: `%APPDATA%\IAS\analytics.log`, `%APPDATA%\IAS\update.log`
-- **macOS**: `~/Library/Application Support/IAS/analytics.log`, `~/Library/Application Support/IAS/update.log`
+- **Windows**: `%APPDATA%\WARP\analytics.log`, `%APPDATA%\WARP\update.log`
+- **macOS**: `~/Library/Application Support/WARP/analytics.log`, `~/Library/Application Support/WARP/update.log`
 
 ---
 
@@ -199,3 +199,4 @@ Monitor app usage/errors:
 - Set up CI/CD to automate build + publish (GitHub Actions, etc.)
 - Implement dashboard for analytics visualization
 - Add staged rollout (gradual % of users get new version)
+

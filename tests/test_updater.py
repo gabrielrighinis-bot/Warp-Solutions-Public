@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Test updater.py functionality
 """
@@ -9,12 +9,12 @@ from pathlib import Path
 # Add src to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from core.updater import IASUpdater
+from core.updater import WARPUpdater
 
 def test_updater_initialization():
     """Test that updater initializes correctly"""
     try:
-        updater = IASUpdater()
+        updater = WARPUpdater()
         
         assert hasattr(updater, 'current_version'), "Updater missing current_version"
         assert hasattr(updater, 'kdrive_url'), "Updater missing kdrive_url"
@@ -32,7 +32,7 @@ def test_updater_initialization():
 def test_version_comparison():
     """Test SemVer version comparison"""
     try:
-        updater = IASUpdater()
+        updater = WARPUpdater()
         
         # Test cases
         test_cases = [
@@ -56,7 +56,7 @@ def test_version_comparison():
 def test_updater_methods():
     """Test that updater methods exist and are callable"""
     try:
-        updater = IASUpdater()
+        updater = WARPUpdater()
         
         # Check methods
         methods = [
@@ -103,3 +103,4 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"[ERROR] {e}\n")
         sys.exit(1)
+

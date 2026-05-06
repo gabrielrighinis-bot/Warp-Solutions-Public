@@ -1,8 +1,8 @@
-# IAS (I Am Speed) - Release Notes
+﻿# WARP (I Am Speed) - Release Notes
 
-## IAS 1.0.0 (2026-05-05)
+## WARP 1.0.0 (2026-05-05)
 
-### Initial Release ✨
+### Initial Release âœ¨
 
 #### Features
 - **Auto-update System**: Checks for new versions on startup and auto-installs silently
@@ -34,8 +34,8 @@
 - **Network**: Optional; updates require internet
 
 #### Installation
-- Windows: Download `IAS-setup-1.0.0.exe` and run installer
-- macOS: Download `IAS-1.0.0.dmg`, mount and drag app to Applications
+- Windows: Download `WARP-setup-1.0.0.exe` and run installer
+- macOS: Download `WARP-1.0.0.dmg`, mount and drag app to Applications
 
 #### Download
 Installers available from Kdrive releases folder (configure `kdrive_releases_url` in config.json).
@@ -57,3 +57,4 @@ This is the initial v1.0.0 release. No migration needed.
 ## Changelog Archive
 
 Previous development history available in `docs/reports/CHANGELOG.md`.
+

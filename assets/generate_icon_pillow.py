@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-Générateur d'icônes IAS - Version Pillow (sans dépendances externes)
-Génère les icônes directement à partir des spécifications de design
+GÃ©nÃ©rateur d'icÃ´nes WARP - Version Pillow (sans dÃ©pendances externes)
+GÃ©nÃ¨re les icÃ´nes directement Ã  partir des spÃ©cifications de design
 """
 
 from PIL import Image, ImageDraw, ImageFont
@@ -11,25 +11,25 @@ import os
 SCRIPT_DIR = Path(__file__).parent.resolve()
 ASSETS_DIR = SCRIPT_DIR
 
-print("🎨 Générateur d'Icônes IAS (I Am Speed) - Version Pillow")
+print("ðŸŽ¨ GÃ©nÃ©rateur d'IcÃ´nes WARP (I Am Speed) - Version Pillow")
 print("=" * 60)
 
 def create_icon_image(size: int) -> Image.Image:
-    """Crée une icône IAS à une taille donnée"""
-    # Créer une image avec gradient bleu→cyan
+    """CrÃ©e une icÃ´ne WARP Ã  une taille donnÃ©e"""
+    # CrÃ©er une image avec gradient bleuâ†’cyan
     img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     
-    # Fond dégradé (simulation): bleu → cyan
+    # Fond dÃ©gradÃ© (simulation): bleu â†’ cyan
     for y in range(size):
-        # Interpolation linéaire bleu → cyan
+        # Interpolation linÃ©aire bleu â†’ cyan
         ratio = y / size
         r = int(0 * (1 - ratio) + 0 * ratio)
-        g = int(102 * (1 - ratio) + 217 * ratio)  # 0x66 → 0xD9
+        g = int(102 * (1 - ratio) + 217 * ratio)  # 0x66 â†’ 0xD9
         b = int(255 * (1 - ratio) + 255 * ratio)
         draw.rectangle([(0, y), (size, y)], fill=(r, g, b, 255))
     
-    # Dessiner le cercle blanc central (éclair stylisé)
+    # Dessiner le cercle blanc central (Ã©clair stylisÃ©)
     margin = size // 8
     draw.ellipse(
         [(margin, margin), (size - margin, size - margin)],
@@ -38,11 +38,11 @@ def create_icon_image(size: int) -> Image.Image:
         width=int(size // 32)
     )
     
-    # Dessiner l'éclair (lightning bolt) blanc
+    # Dessiner l'Ã©clair (lightning bolt) blanc
     bolt_color = (255, 255, 255, 220)
     bolt_width = int(size // 16)
     
-    # Coordonnées de l'éclair (points du polygone)
+    # CoordonnÃ©es de l'Ã©clair (points du polygone)
     center_x, center_y = size // 2, size // 2
     bolt_size = size // 3
     
@@ -60,14 +60,14 @@ def create_icon_image(size: int) -> Image.Image:
     
     draw.polygon(points, fill=bolt_color)
     
-    # Ajouter du texte "IAS" en bas (pour les petites tailles, le texte est difficile)
+    # Ajouter du texte "WARP" en bas (pour les petites tailles, le texte est difficile)
     if size >= 128:
         try:
-            # Essayer d'utiliser une police système
+            # Essayer d'utiliser une police systÃ¨me
             font_size = int(size // 6)
-            # Utiliser une police par défaut
+            # Utiliser une police par dÃ©faut
             font = ImageFont.load_default()
-            text = "IAS"
+            text = "WARP"
             # Centrer le texte
             bbox = draw.textbbox((0, 0), text, font=font)
             text_width = bbox[2] - bbox[0]
@@ -80,10 +80,10 @@ def create_icon_image(size: int) -> Image.Image:
     return img
 
 # ============================================================================
-# GÉNÉRER LES ICÔNES
+# GÃ‰NÃ‰RER LES ICÃ”NES
 # ============================================================================
 
-print("\n📸 Génération des icônes...")
+print("\nðŸ“¸ GÃ©nÃ©ration des icÃ´nes...")
 
 sizes = [512, 256, 128, 64, 32]
 created_files = []
@@ -95,16 +95,16 @@ for size in sizes:
         filepath = ASSETS_DIR / filename
         img.save(filepath, 'PNG')
         file_size = filepath.stat().st_size / 1024
-        print(f"  ✓ {filename} créé ({file_size:.1f} KB)")
+        print(f"  âœ“ {filename} crÃ©Ã© ({file_size:.1f} KB)")
         created_files.append(filepath)
     except Exception as e:
-        print(f"  ✗ Erreur {size}x{size}: {e}")
+        print(f"  âœ— Erreur {size}x{size}: {e}")
 
 # ============================================================================
-# CRÉER L'ICO WINDOWS
+# CRÃ‰ER L'ICO WINDOWS
 # ============================================================================
 
-print("\n🪟 Création du fichier ICO Windows...")
+print("\nðŸªŸ CrÃ©ation du fichier ICO Windows...")
 
 try:
     # Charger les images pour l'ICO
@@ -116,7 +116,7 @@ try:
         if filepath.exists():
             img = Image.open(filepath).convert('RGBA')
             ico_images.append(img)
-            print(f"  ✓ {size}x{size} intégré")
+            print(f"  âœ“ {size}x{size} intÃ©grÃ©")
     
     if ico_images:
         ico_path = ASSETS_DIR / "icon.ico"
@@ -127,16 +127,16 @@ try:
             sizes=[(img.width, img.height) for img in ico_images]
         )
         ico_size = ico_path.stat().st_size / 1024
-        print(f"\n✓ icon.ico créé ({ico_size:.1f} KB)")
+        print(f"\nâœ“ icon.ico crÃ©Ã© ({ico_size:.1f} KB)")
         created_files.append(ico_path)
 except Exception as e:
-    print(f"✗ Erreur création ICO: {e}")
+    print(f"âœ— Erreur crÃ©ation ICO: {e}")
 
 # ============================================================================
-# CRÉER @2X RETINA (macOS)
+# CRÃ‰ER @2X RETINA (macOS)
 # ============================================================================
 
-print("\n🍎 Création du fichier @2x (Retina macOS)...")
+print("\nðŸŽ CrÃ©ation du fichier @2x (Retina macOS)...")
 
 try:
     src = ASSETS_DIR / "icon_512.png"
@@ -145,35 +145,36 @@ try:
         img = Image.open(src)
         img.save(dst, 'PNG')
         size = dst.stat().st_size / 1024
-        print(f"✓ icon@2x.png créé ({size:.1f} KB)")
+        print(f"âœ“ icon@2x.png crÃ©Ã© ({size:.1f} KB)")
         created_files.append(dst)
 except Exception as e:
-    print(f"✗ Erreur @2x: {e}")
+    print(f"âœ— Erreur @2x: {e}")
 
 # ============================================================================
-# RÉSUMÉ
+# RÃ‰SUMÃ‰
 # ============================================================================
 
 print("\n" + "=" * 60)
-print("✅ RÉSUMÉ GÉNÉRATION")
+print("âœ… RÃ‰SUMÃ‰ GÃ‰NÃ‰RATION")
 print("=" * 60)
 
 if created_files:
-    print(f"\n✓ {len(created_files)} fichiers créés:")
+    print(f"\nâœ“ {len(created_files)} fichiers crÃ©Ã©s:")
     total_size = 0
     for f in sorted(created_files):
         size = f.stat().st_size / 1024
         total_size += size
-        print(f"  • {f.name} ({size:.1f} KB)")
+        print(f"  â€¢ {f.name} ({size:.1f} KB)")
     print(f"\n  Taille totale: {total_size:.1f} KB")
 else:
-    print("\n✗ Aucun fichier créé")
+    print("\nâœ— Aucun fichier crÃ©Ã©")
 
-print("\n📋 Fichiers créés:")
+print("\nðŸ“‹ Fichiers crÃ©Ã©s:")
 for f in sorted(created_files):
-    print(f"  • {f.name}")
+    print(f"  â€¢ {f.name}")
 
-print("\n⚠️  NOTE: icon.icns (macOS) doit être créé manuellement:")
+print("\nâš ï¸  NOTE: icon.icns (macOS) doit Ãªtre crÃ©Ã© manuellement:")
 print("   Sur macOS, utiliser: iconutil -c icns Assets.iconset/")
 
 print("\n" + "=" * 60)
+

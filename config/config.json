@@ -1,18 +1,22 @@
 {
-  "app_name": "IAS",
-  "app_version": "1.0.0",
-  "display_name": "IAS - I Am Speed",
+  "app_name": "WARP",
+  "app_version": "1.1.0-PHASE3",
+  "display_name": "WARP - I Am Speed",
   "description": "IA-powered task automation with professional distribution",
   "server_ip": "127.0.0.1",
   "server_port": 5000,
   "ollama_model": "llama3.2-vision",
-  "kdrive_releases_url": "https://kdrive.example.com/ias-releases",
-  "check_update_interval_seconds": 3600,
   "auto_update_enabled": true,
+  "check_update_interval_seconds": 3600,
+  "release_server": {
+    "type": "local_http",
+    "url": "http://localhost:8080/releases",
+    "manifest_path": "manifest.json"
+  },
   "log_analytics": true,
-  "author": "Jesus",
-  "organization": "Substi.ai",
+  "author": "Gabriel Sanchez",
+  "organization": "WARP solutions",
   "release_date": "2025-05-04",
-  "github_repo": "https://github.com/your-org/ias",
-  "support_email": "support@substi.ai"
+  "github_repo": "https://github.com/your-org/warp",
+  "support_email": "support@warpsolutions.io"
 }

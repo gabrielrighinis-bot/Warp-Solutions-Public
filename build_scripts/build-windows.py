@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-Script de build pour Windows - Crée un installateur .exe avec NSIS
+Script de build pour Windows - CrÃ©e un installateur .exe avec NSIS
 Utilise PyInstaller pour compiler interface.py et NSIS pour le packaging
 """
 
@@ -35,17 +35,17 @@ def load_version():
     return "1.0.0"
 
 VERSION = load_version()
-APP_NAME = "IAS"
-DISPLAY_NAME = "IAS - I Am Speed"
+APP_NAME = "WARP"
+DISPLAY_NAME = "WARP - I Am Speed"
 
 # Chemins
 INTERFACE_FILE = PROJECT_ROOT / "src" / "frontend" / "interface.py"
 CONFIG_FILE = PROJECT_ROOT / "config" / "config.json"
 ICON_FILE = ASSETS_DIR / "icon.ico"
 TEMPLATE_FILE = PROJECT_ROOT / "templates" / "template.html"
-NSIS_SCRIPT = SCRIPT_DIR / "ias-installer.nsi"
+NSIS_SCRIPT = SCRIPT_DIR / "WARP-installer.nsi"
 
-print("🪟 IAS Build for Windows")
+print("ðŸªŸ WARP Build for Windows")
 print("="*70)
 print(f"Version: {VERSION}")
 print(f"App Name: {APP_NAME}")
@@ -53,10 +53,10 @@ print(f"Display Name: {DISPLAY_NAME}")
 print("="*70)
 
 # ============================================================================
-# ÉTAPE 1: VÉRIFIER LES DÉPENDANCES
+# Ã‰TAPE 1: VÃ‰RIFIER LES DÃ‰PENDANCES
 # ============================================================================
 
-print("\n✓ ÉTAPE 1: Vérification des dépendances...")
+print("\nâœ“ Ã‰TAPE 1: VÃ©rification des dÃ©pendances...")
 
 dependencies = {
     "PyInstaller": "pyinstaller",
@@ -69,32 +69,32 @@ dependencies = {
 for name, check in dependencies.items():
     if isinstance(check, Path):
         if check.exists():
-            print(f"  ✓ {name} trouvé")
+            print(f"  âœ“ {name} trouvÃ©")
         else:
-            print(f"  ✗ {name} manquant: {check}")
+            print(f"  âœ— {name} manquant: {check}")
             sys.exit(1)
     else:
         try:
             __import__(check)
-            print(f"  ✓ {name} installé")
+            print(f"  âœ“ {name} installÃ©")
         except ImportError:
-            print(f"  ✗ {name} non installé")
+            print(f"  âœ— {name} non installÃ©")
             print(f"     Installer: pip install {check}")
             sys.exit(1)
 
-# Vérifier NSIS
+# VÃ©rifier NSIS
 nsis_path = Path("C:/Program Files (x86)/NSIS/makensis.exe")
 if not nsis_path.exists():
     nsis_path = shutil.which("makensis")
     if not nsis_path:
-        print(f"  ⚠️  NSIS non trouvé - le fichier .exe ne sera pas créé")
+        print(f"  âš ï¸  NSIS non trouvÃ© - le fichier .exe ne sera pas crÃ©Ã©")
         print(f"     Installer NSIS: https://nsis.sourceforge.io/")
 
 # ============================================================================
-# ÉTAPE 2: NETTOYER LES ANCIENS BUILDS
+# Ã‰TAPE 2: NETTOYER LES ANCIENS BUILDS
 # ============================================================================
 
-print("\n✓ ÉTAPE 2: Nettoyage des anciens builds...")
+print("\nâœ“ Ã‰TAPE 2: Nettoyage des anciens builds...")
 
 for directory in [DIST_DIR, BUILD_DIR]:
     if directory.exists():
@@ -103,13 +103,13 @@ for directory in [DIST_DIR, BUILD_DIR]:
 
 DIST_DIR.mkdir(parents=True, exist_ok=True)
 BUILD_DIR.mkdir(parents=True, exist_ok=True)
-print("  ✓ Répertoires de build créés")
+print("  âœ“ RÃ©pertoires de build crÃ©Ã©s")
 
 # ============================================================================
-# ÉTAPE 3: COMPILER AVEC PYINSTALLER
+# Ã‰TAPE 3: COMPILER AVEC PYINSTALLER
 # ============================================================================
 
-print("\n✓ ÉTAPE 3: Compilation avec PyInstaller...")
+print("\nâœ“ Ã‰TAPE 3: Compilation avec PyInstaller...")
 
 pyinstaller_args = [
     "pyinstaller",
@@ -130,44 +130,44 @@ print(f"  Commande: {' '.join(pyinstaller_args[:5])}...")
 
 try:
     result = subprocess.run(pyinstaller_args, check=True, capture_output=False)
-    print("  ✓ Compilation réussie")
+    print("  âœ“ Compilation rÃ©ussie")
 except subprocess.CalledProcessError as e:
-    print(f"  ✗ Erreur de compilation: {e}")
+    print(f"  âœ— Erreur de compilation: {e}")
     sys.exit(1)
 except Exception as e:
-    print(f"  ✗ Erreur: {e}")
+    print(f"  âœ— Erreur: {e}")
     sys.exit(1)
 
-# Vérifier que l'exe a été créé
+# VÃ©rifier que l'exe a Ã©tÃ© crÃ©Ã©
 exe_path = DIST_DIR / f"{APP_NAME}.exe"
 if not exe_path.exists():
-    print(f"  ✗ Erreur: {exe_path} non créé")
+    print(f"  âœ— Erreur: {exe_path} non crÃ©Ã©")
     sys.exit(1)
 
 exe_size_mb = exe_path.stat().st_size / (1024 * 1024)
-print(f"  ✓ Exécutable créé: {exe_path.name} ({exe_size_mb:.1f} MB)")
+print(f"  âœ“ ExÃ©cutable crÃ©Ã©: {exe_path.name} ({exe_size_mb:.1f} MB)")
 
 # ============================================================================
-# ÉTAPE 4: CRÉER LE FICHIER NSIS
+# Ã‰TAPE 4: CRÃ‰ER LE FICHIER NSIS
 # ============================================================================
 
-print("\n✓ ÉTAPE 4: Génération du script NSIS...")
+print("\nâœ“ Ã‰TAPE 4: GÃ©nÃ©ration du script NSIS...")
 
-# Créer le dossier build_scripts s'il n'existe pas
+# CrÃ©er le dossier build_scripts s'il n'existe pas
 build_scripts_dir = PROJECT_ROOT / "build_scripts"
 build_scripts_dir.mkdir(parents=True, exist_ok=True)
 
-# Vérifier si nsis-installer.nsi existe sinon le créer
+# VÃ©rifier si nsis-installer.nsi existe sinon le crÃ©er
 if not NSIS_SCRIPT.exists():
-    print(f"  ! Script NSIS non trouvé, création...")
+    print(f"  ! Script NSIS non trouvÃ©, crÃ©ation...")
     
     nsis_content = f'''
 ; Script d'installation NSIS pour {DISPLAY_NAME}
-; Généré automatiquement
+; GÃ©nÃ©rÃ© automatiquement
 
 !include "MUI2.nsh"
 
-; Définir les variables
+; DÃ©finir les variables
 !define APP_NAME "{APP_NAME}"
 !define DISPLAY_NAME "{DISPLAY_NAME}"
 !define VERSION "{VERSION}"
@@ -184,22 +184,22 @@ if not NSIS_SCRIPT.exists():
 
 ; Nom et fichier de sortie
 Name "${{DISPLAY_NAME}} v${{VERSION}}"
-OutFile "..\\dist\\IAS-setup-${{VERSION}}.exe"
+OutFile "..\\dist\\WARP-setup-${{VERSION}}.exe"
 InstallDir "${{INSTALL_DIR}}"
 
 ; Sections
 Section "Installation"
     SetOutPath "${{INSTALL_DIR}}"
-    File "..\\dist\\IAS.exe"
+    File "..\\dist\\WARP.exe"
     File "..\\config\\config.json"
     File "..\\templates\\template.html"
     
-    ; Créer les raccourcis
+    ; CrÃ©er les raccourcis
     CreateDirectory "$SMPROGRAMS\\${{APP_NAME}}"
-    CreateShortCut "$SMPROGRAMS\\${{APP_NAME}}\\${{APP_NAME}}.lnk" "${{INSTALL_DIR}}\\IAS.exe"
-    CreateShortCut "$DESKTOP\\${{APP_NAME}}.lnk" "${{INSTALL_DIR}}\\IAS.exe"
+    CreateShortCut "$SMPROGRAMS\\${{APP_NAME}}\\${{APP_NAME}}.lnk" "${{INSTALL_DIR}}\\WARP.exe"
+    CreateShortCut "$DESKTOP\\${{APP_NAME}}.lnk" "${{INSTALL_DIR}}\\WARP.exe"
     
-    ; Ajouter à Programs and Features
+    ; Ajouter Ã  Programs and Features
     WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\${{APP_NAME}}" \\
         "DisplayName" "${{DISPLAY_NAME}}"
     WriteRegStr HKLM "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\${{APP_NAME}}" \\
@@ -209,7 +209,7 @@ Section "Installation"
 SectionEnd
 
 Section "Uninstall"
-    Delete "${{INSTALL_DIR}}\\IAS.exe"
+    Delete "${{INSTALL_DIR}}\\WARP.exe"
     Delete "${{INSTALL_DIR}}\\config.json"
     Delete "${{INSTALL_DIR}}\\template.html"
     RMDir "${{INSTALL_DIR}}"
@@ -223,24 +223,24 @@ SectionEnd
 '''
     with open(NSIS_SCRIPT, 'w') as f:
         f.write(nsis_content)
-    print(f"  ✓ Script NSIS créé: {NSIS_SCRIPT}")
+    print(f"  âœ“ Script NSIS crÃ©Ã©: {NSIS_SCRIPT}")
 else:
-    print(f"  ✓ Script NSIS trouvé: {NSIS_SCRIPT}")
+    print(f"  âœ“ Script NSIS trouvÃ©: {NSIS_SCRIPT}")
 
 # ============================================================================
-# ÉTAPE 5: COMPILER AVEC NSIS (OPTIONNEL)
+# Ã‰TAPE 5: COMPILER AVEC NSIS (OPTIONNEL)
 # ============================================================================
 
-print("\n✓ ÉTAPE 5: Création du fichier d'installation avec NSIS...")
+print("\nâœ“ Ã‰TAPE 5: CrÃ©ation du fichier d'installation avec NSIS...")
 
 if nsis_path:
     try:
-        # Télécharger MUI2.nsh si nécessaire
+        # TÃ©lÃ©charger MUI2.nsh si nÃ©cessaire
         nsis_includes = Path("C:/Program Files (x86)/NSIS/Include")
         if nsis_includes.exists():
-            print(f"  NSIS trouvé à: {nsis_path}")
+            print(f"  NSIS trouvÃ© Ã : {nsis_path}")
             
-            # Exécuter makensis
+            # ExÃ©cuter makensis
             cmd = [str(nsis_path), str(NSIS_SCRIPT)]
             print(f"  Commande: makensis ...")
             
@@ -248,25 +248,25 @@ if nsis_path:
             result = subprocess.run(cmd, capture_output=True, text=True)
             
             if result.returncode == 0:
-                installer_path = DIST_DIR / f"IAS-setup-{VERSION}.exe"
+                installer_path = DIST_DIR / f"WARP-setup-{VERSION}.exe"
                 if installer_path.exists():
                     installer_size_mb = installer_path.stat().st_size / (1024 * 1024)
-                    print(f"  ✓ Installateur créé: {installer_path.name} ({installer_size_mb:.1f} MB)")
+                    print(f"  âœ“ Installateur crÃ©Ã©: {installer_path.name} ({installer_size_mb:.1f} MB)")
                 else:
-                    print(f"  ! Installateur non trouvé au chemin attendu")
+                    print(f"  ! Installateur non trouvÃ© au chemin attendu")
             else:
-                print(f"  ⚠️  Erreur NSIS: {result.stderr[:200]}")
+                print(f"  âš ï¸  Erreur NSIS: {result.stderr[:200]}")
     except Exception as e:
-        print(f"  ⚠️  Erreur compilation NSIS: {e}")
+        print(f"  âš ï¸  Erreur compilation NSIS: {e}")
 else:
-    print("  ⚠️  NSIS non installé - installateur .exe non créé")
-    print("     Pour créer l'installateur, installer NSIS et relancer le script")
+    print("  âš ï¸  NSIS non installÃ© - installateur .exe non crÃ©Ã©")
+    print("     Pour crÃ©er l'installateur, installer NSIS et relancer le script")
 
 # ============================================================================
-# ÉTAPE 6: CRÉER LE MANIFEST
+# Ã‰TAPE 6: CRÃ‰ER LE MANIFEST
 # ============================================================================
 
-print("\n✓ ÉTAPE 6: Création du manifest...")
+print("\nâœ“ Ã‰TAPE 6: CrÃ©ation du manifest...")
 
 manifest = {
     "version": VERSION,
@@ -284,24 +284,25 @@ manifest_path = DIST_DIR / "manifest.json"
 with open(manifest_path, 'w') as f:
     json.dump(manifest, f, indent=2)
 
-print(f"  ✓ Manifest créé: {manifest_path.name}")
+print(f"  âœ“ Manifest crÃ©Ã©: {manifest_path.name}")
 
 # ============================================================================
-# RÉSUMÉ
+# RÃ‰SUMÃ‰
 # ============================================================================
 
 print("\n" + "="*70)
-print("✅ BUILD WINDOWS TERMINÉ")
+print("âœ… BUILD WINDOWS TERMINÃ‰")
 print("="*70)
 
-print(f"\n📦 Fichiers générés:")
+print(f"\nðŸ“¦ Fichiers gÃ©nÃ©rÃ©s:")
 for file in sorted(DIST_DIR.glob("*")):
     size = file.stat().st_size / 1024
-    print(f"  • {file.name} ({size:.1f} KB)")
+    print(f"  â€¢ {file.name} ({size:.1f} KB)")
 
-print("\n📋 Prochaines étapes:")
-print(f"  1. Tester l'exécutable: {exe_path}")
-print(f"  2. Si NSIS est installé, générer l'installateur")
+print("\nðŸ“‹ Prochaines Ã©tapes:")
+print(f"  1. Tester l'exÃ©cutable: {exe_path}")
+print(f"  2. Si NSIS est installÃ©, gÃ©nÃ©rer l'installateur")
 print(f"  3. Uploader vers Kdrive pour la distribution")
 
 print("\n" + "="*70)
+

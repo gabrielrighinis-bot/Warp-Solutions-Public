@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Quick validation script"""
 
 import json
 from pathlib import Path
 
-print("\n========== VALIDATION COMPLÈTE ==========\n")
+print("\n========== VALIDATION COMPLÃˆTE ==========\n")
 
 # Test 1: Config
 print("TEST 1: Config validation")
@@ -42,14 +42,14 @@ print("\nTEST 3: Critical imports")
 try:
     import sys
     sys.path.insert(0, 'src')
-    from core.updater import IASUpdater
+    from core.updater import WARPUpdater
     from core.analytics import Analytics
     print("  [OK] core.updater imported")
     print("  [OK] core.analytics imported")
 except Exception as e:
     print(f"  [FAIL] Import error: {e}")
 
-print("\n========== RÉSUMÉ ==========")
+print("\n========== RÃ‰SUMÃ‰ ==========")
 if missing:
     print(f"\n[FAIL] {len(missing)} file(s) missing")
     for f in missing:
@@ -62,3 +62,4 @@ else:
     print("\nProject is ready for production!")
 
 print()
+

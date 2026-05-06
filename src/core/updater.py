@@ -1,4 +1,5 @@
-﻿#!/usr/bin/env python3
+﻿# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """
 SystÃ¨me d'auto-update pour WARP (I Am Speed)
 VÃ©rifie les nouvelles versions sur le serveur de releases et tÃ©lÃ©charge/installe automatiquement

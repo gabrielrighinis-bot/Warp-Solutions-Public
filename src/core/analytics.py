@@ -1,4 +1,5 @@
-﻿#!/usr/bin/env python3
+﻿# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """
 SystÃ¨me d'analytics pour WARP (I Am Speed)
 Enregistre les Ã©vÃ©nements d'utilisation et met Ã  jour Ã  jour l'app

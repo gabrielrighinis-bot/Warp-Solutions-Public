@@ -1,4 +1,5 @@
-﻿#!/usr/bin/env python3
+﻿# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """
 WARP Launcher - Start server + interface simultaneously
 DÃ©marre le serveur et l'interface avec une seule commande
@@ -60,4 +61,5 @@ except Exception as e:
     print(f"\n[ERROR] Erreur dÃ©marrage: {e}")
     print("VÃ©rifiez que le serveur et interface.py sont accessibles")
     sys.exit(1)
+
 

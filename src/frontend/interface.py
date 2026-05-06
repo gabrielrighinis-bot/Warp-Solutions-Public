@@ -1,4 +1,10 @@
-﻿import customtkinter as ctk
+﻿# -*- coding: utf-8 -*-
+"""
+WARP Solutions - Interface Frontend
+Outil de création de brochures avec support multilingue
+"""
+
+import customtkinter as ctk
 import requests
 import os
 import sys

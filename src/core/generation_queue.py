@@ -1,4 +1,5 @@
-﻿#!/usr/bin/env python3
+﻿# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """
 Generation queue manager for WARP
 Permet de mettre en file d'attente plusieurs gÃ©nÃ©rations PDF

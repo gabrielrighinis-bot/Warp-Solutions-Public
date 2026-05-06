@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 WARP Solutions - Interface Frontend
 Outil de création de brochures avec support multilingue
@@ -23,16 +23,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from core.updater import WARPUpdater, check_for_updates, install_update_if_available
 from core.analytics import get_analytics
 
-# Essayer d'importer weasyprint (optionnel - peut avoir des dÃ©pendances systÃ¨me)
+# Essayer d'importer weasyprint (optionnel - peut avoir des dépendances système)
 try:
     from weasyprint import HTML
     WEASYPRINT_AVAILABLE = True
 except (ImportError, OSError) as e:
     WEASYPRINT_AVAILABLE = False
 
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# ═══════════════════════════════════════════════════════════════════════
 # PALETTES DE COULEURS
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# ═══════════════════════════════════════════════════════════════════════
 COLORS = {
     "primary": "#18355d",      # Bleu marine principal
     "primary_light": "#1f4476", # Bleu marine plus clair
@@ -40,22 +40,22 @@ COLORS = {
     "dark_bg": "#0f1419",       # Fond sombre
     "card_bg": "#1a2332",       # Fond des cartes
     "accent": "#e74c3c",        # Rouge/orange accent
-    "success": "#27ae60",       # Vert succÃ¨s
+    "success": "#27ae60",       # Vert succès
     "warning": "#f39c12",       # Orange warning
     "text_light": "#ecf0f1",    # Texte clair
     "text_muted": "#95a5a6",    # Texte muet
     "border": "#2c3e50",        # Bordures
 }
 
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# ═══════════════════════════════════════════════════════════════════════
 # APPLICATION PRINCIPALE
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# ═══════════════════════════════════════════════════════════════════════
 
 class LitosApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         
-        # Configuration de la fenÃªtre
+        # Configuration de la fenêtre
         self.title("WARP Solutions")
         self.geometry("1400x900")
         ctk.set_appearance_mode("dark")
@@ -63,14 +63,14 @@ class LitosApp(ctk.CTk):
         
         # Variables globales
         self.server_url = "http://localhost:5000"
-        self.server_status = {"ok": False, "message": "VÃ©rification..."}
+        self.server_status = {"ok": False, "message": "Vérification..."}
         self.generation_running = False
         self.current_page = "home"  # Page actuelle (home, brochures, etc.)
         self.generated_annonce = None
         self.analytics = get_analytics()
         self.start_time = time.time()
         
-        # DonnÃ©es du bien
+        # Données du bien
         self.property_data = {
             "title": "", "address": "", "rooms": "", "bedrooms": "",
             "bathrooms": "", "habitable_area": "", "plot_area": "",
@@ -82,27 +82,27 @@ class LitosApp(ctk.CTk):
         # Configurer le style global
         self._setup_styles()
         
-        # CrÃ©er l'interface
+        # Créer l'interface
         self._create_ui()
         
-        # VÃ©rifier le serveur (aprÃ¨s crÃ©ation de l'UI)
+        # Vérifier le serveur (après création de l'UI)
         self._check_server()
         
-        # VÃ©rifier les updates en background
+        # Vérifier les updates en background
         threading.Thread(target=self._check_updates_background, daemon=True).start()
         
         # Log app start
         self.analytics.log_app_start("1.0.0")
         
-        # Afficher la page d'accueil par dÃ©faut
+        # Afficher la page d'accueil par défaut
         self.show_home()
     
     def _setup_styles(self):
         """Configure les styles CTK"""
-        pass  # Les styles sont appliquÃ©s directement aux widgets
+        pass  # Les styles sont appliqués directement aux widgets
     
     def _create_ui(self):
-        """CrÃ©e la structure principale de l'interface"""
+        """Crée la structure principale de l'interface"""
         # Container principal
         main_container = ctk.CTkFrame(self, fg_color=COLORS["dark_bg"])
         main_container.pack(fill="both", expand=True)
@@ -126,18 +126,18 @@ class LitosApp(ctk.CTk):
         self._create_footer(main_container)
     
     def _create_header(self, parent):
-        """CrÃ©e le header avec logo et titre"""
+        """Crée le header avec logo et titre"""
         header = ctk.CTkFrame(parent, fg_color=COLORS["primary"], height=80)
         header.pack(fill="x", padx=0, pady=0)
         header.pack_propagate(False)
         
-        # Logo (on simule avec du texte stylisÃ©)
+        # Logo (on simule avec du texte stylisé)
         logo_frame = ctk.CTkFrame(header, fg_color="transparent")
         logo_frame.pack(side="left", padx=20, pady=10)
         
         logo_text = ctk.CTkLabel(
             logo_frame,
-            text="ðŸ ",
+            text="🏠",
             font=("Arial", 28)
         )
         logo_text.pack()
@@ -154,7 +154,7 @@ class LitosApp(ctk.CTk):
         # Statut du serveur
         self.server_status_label = ctk.CTkLabel(
             header,
-            text="âšª Serveur",
+            text="⚪ Serveur",
             font=("Segoe UI", 10),
             text_color=COLORS["white"]
         )
@@ -162,7 +162,7 @@ class LitosApp(ctk.CTk):
         self._update_server_status()
     
     def _create_sidebar(self, parent):
-        """CrÃ©e la barre latÃ©rale de navigation"""
+        """Crée la barre latérale de navigation"""
         sidebar = ctk.CTkFrame(parent, fg_color=COLORS["primary"], width=200)
         sidebar.pack(side="left", fill="y", padx=0, pady=0)
         sidebar.pack_propagate(False)
@@ -180,11 +180,11 @@ class LitosApp(ctk.CTk):
         self.menu_buttons = {}
         
         menu_items = [
-            ("ðŸ  Accueil", "home"),
-            ("ðŸ“‹ Brochures", "brochures"),
-            ("â³ Queue", "queue"),
-            ("âš™ï¸ ParamÃ¨tres", "settings"),
-            ("â„¹ï¸ Ã€ propos", "about"),
+            ("🏠 Accueil", "home"),
+            ("📋 Brochures", "brochures"),
+            ("⏳ Queue", "queue"),
+            ("⚙️ Paramètres", "settings"),
+            ("ℹ️ À propos", "about"),
         ]
         
         for icon_text, page_id in menu_items:
@@ -202,14 +202,14 @@ class LitosApp(ctk.CTk):
             btn.pack(pady=8, padx=10, fill="x")
             self.menu_buttons[page_id] = btn
         
-        # SÃ©parateur
+        # Séparateur
         separator = ctk.CTkFrame(sidebar, fg_color=COLORS["primary_light"], height=1)
         separator.pack(fill="x", pady=20, padx=10)
         
         # Boutons d'action en bas
         btn_quit = ctk.CTkButton(
             sidebar,
-            text="ðŸšª Quitter",
+            text="🚪 Quitter",
             font=("Segoe UI", 11),
             fg_color=COLORS["accent"],
             hover_color="#c0392b",
@@ -220,14 +220,14 @@ class LitosApp(ctk.CTk):
         btn_quit.pack(pady=10, padx=10, fill="x")
     
     def _create_footer(self, parent):
-        """CrÃ©e le footer avec informations et statut"""
+        """Crée le footer avec informations et statut"""
         footer = ctk.CTkFrame(parent, fg_color=COLORS["primary"], height=40)
         footer.pack(fill="x", padx=0, pady=0)
         footer.pack_propagate(False)
         
         self.status_label = ctk.CTkLabel(
             footer,
-            text="SystÃ¨me prÃªt",
+            text="Système prêt",
             font=("Segoe UI", 10),
             text_color=COLORS["white"]
         )
@@ -242,7 +242,7 @@ class LitosApp(ctk.CTk):
         version_label.pack(side="right", padx=15, pady=8)
     
     def show_page(self, page_id):
-        """Affiche la page demandÃ©e"""
+        """Affiche la page demandée"""
         self.current_page = page_id
         
         # Vider le contenu
@@ -279,14 +279,14 @@ class LitosApp(ctk.CTk):
         )
         scroll.pack(fill="both", expand=True, padx=20, pady=20)
         
-        # Card d'accueil avec logo stylisÃ©
+        # Card d'accueil avec logo stylisé
         card_welcome = ctk.CTkFrame(scroll, fg_color=COLORS["card_bg"], corner_radius=12)
         card_welcome.pack(fill="x", pady=20)
         
-        # Logo stylisÃ© ASCII
+        # Logo stylisé ASCII
         logo_large = ctk.CTkLabel(
             card_welcome,
-            text="ðŸ ",
+            text="🏠",
             font=("Arial", 72),
             text_color=COLORS["primary"]
         )
@@ -302,7 +302,7 @@ class LitosApp(ctk.CTk):
         
         subtitle = ctk.CTkLabel(
             card_welcome,
-            text="GÃ©nÃ©rateur de brochures immobiliÃ¨res professionnelles par IA",
+            text="Générateur de brochures immobilières professionnelles par IA",
             font=("Segoe UI", 14),
             text_color=COLORS["text_muted"]
         )
@@ -313,10 +313,10 @@ class LitosApp(ctk.CTk):
         features_frame.pack(fill="x", pady=20)
         
         features = [
-            ("ðŸ¤– IA Locale", "Ollama Llama 3.3 - 100% confidentiel sans cloud"),
-            ("âš¡ Rapide", "GÃ©nÃ©ration: 30s-5min (selon GPU), PDF: 10-20s"),
-            ("ðŸ“„ Professionnel", "Brochures Ã©lÃ©gantes en A4 multi-pages"),
-            ("ðŸŽ¨ Personnalisation", "Modifier les templates HTML pour adapter le design"),
+            ("🤖 IA Locale", "Ollama Llama 3.3 - 100% confidentiel sans cloud"),
+            ("⚡ Rapide", "Génération: 30s-5min (selon GPU), PDF: 10-20s"),
+            ("📄 Professionnel", "Brochures élégantes en A4 multi-pages"),
+            ("🎨 Personnalisation", "Modifier les templates HTML pour adapter le design"),
         ]
         
         for icon_title, description in features:
@@ -345,7 +345,7 @@ class LitosApp(ctk.CTk):
         
         btn_start = ctk.CTkButton(
             cta_frame,
-            text="ðŸš€ Commencer une nouvelle brochure",
+            text="🚀 Commencer une nouvelle brochure",
             font=("Segoe UI", 14, "bold"),
             fg_color=COLORS["success"],
             hover_color="#229954",
@@ -369,7 +369,7 @@ class LitosApp(ctk.CTk):
         # Titre
         title = ctk.CTkLabel(
             scroll,
-            text="CrÃ©er une nouvelle brochure",
+            text="Créer une nouvelle brochure",
             font=("Segoe UI", 24, "bold"),
             text_color=COLORS["white"]
         )
@@ -378,7 +378,7 @@ class LitosApp(ctk.CTk):
         # === SECTION 1: INFORMATIONS DU BIEN ===
         section1_label = ctk.CTkLabel(
             scroll,
-            text="ðŸ“ Informations gÃ©nÃ©rales",
+            text="📍 Informations générales",
             font=("Segoe UI", 16, "bold"),
             text_color=COLORS["primary"]
         )
@@ -391,7 +391,7 @@ class LitosApp(ctk.CTk):
             ("Type de bien", "type"),
             ("Titre de l'annonce", "title"),
             ("Adresse", "address"),
-            ("Prix (â‚¬)", "price")
+            ("Prix (€)", "price")
         ]
         self.entries_1 = {}
         
@@ -404,10 +404,10 @@ class LitosApp(ctk.CTk):
             entry.pack(side="left", fill="x", expand=True, padx=5)
             self.entries_1[key] = entry
         
-        # === SECTION 2: CARACTÃ‰RISTIQUES ===
+        # === SECTION 2: CARACTÉRISTIQUES ===
         section2_label = ctk.CTkLabel(
             scroll,
-            text="ðŸ  CaractÃ©ristiques",
+            text="🏠 Caractéristiques",
             font=("Segoe UI", 16, "bold"),
             text_color=COLORS["primary"]
         )
@@ -420,12 +420,12 @@ class LitosApp(ctk.CTk):
         grid_frame.pack(fill="x", padx=15, pady=15)
         
         fields_grid = [
-            ("PiÃ¨ces", "rooms", 0, 0),
+            ("Pièces", "rooms", 0, 0),
             ("Chambres", "bedrooms", 0, 1),
             ("Salles de bain", "bathrooms", 0, 2),
-            ("Habitable (mÂ²)", "habitable_area", 1, 0),
-            ("Parcelle (mÂ²)", "plot_area", 1, 1),
-            ("AnnÃ©e", "year_built", 1, 2),
+            ("Habitable (m²)", "habitable_area", 1, 0),
+            ("Parcelle (m²)", "plot_area", 1, 1),
+            ("Année", "year_built", 1, 2),
         ]
         self.entries_2 = {}
         
@@ -445,7 +445,7 @@ class LitosApp(ctk.CTk):
         # === SECTION 3: IMAGES ===
         section3_label = ctk.CTkLabel(
             scroll,
-            text="ðŸ“¸ Photos du bien",
+            text="📸 Photos du bien",
             font=("Segoe UI", 16, "bold"),
             text_color=COLORS["primary"]
         )
@@ -459,7 +459,7 @@ class LitosApp(ctk.CTk):
         
         self.image_count_label = ctk.CTkLabel(
             images_frame,
-            text="0 image(s) sÃ©lectionnÃ©e(s)",
+            text="0 image(s) sélectionnée(s)",
             font=("Segoe UI", 12),
             text_color=COLORS["text_muted"]
         )
@@ -467,7 +467,7 @@ class LitosApp(ctk.CTk):
         
         btn_browse = ctk.CTkButton(
             images_frame,
-            text="ðŸ“ SÃ©lectionner les images",
+            text="📁 Sélectionner les images",
             font=("Segoe UI", 12),
             fg_color=COLORS["primary"],
             hover_color=COLORS["primary_light"],
@@ -475,14 +475,14 @@ class LitosApp(ctk.CTk):
         )
         btn_browse.pack(pady=10)
         
-        # === APERÃ‡U DES IMAGES EN MINIATURES ===
+        # === APERÇU DES IMAGES EN MINIATURES ===
         self.preview_images_frame = ctk.CTkFrame(section3_card, fg_color="transparent")
         self.preview_images_frame.pack(fill="x", padx=15, pady=10)
         
         # === SECTION 4: DESCRIPTION ===
         section4_label = ctk.CTkLabel(
             scroll,
-            text="ðŸ“ Description brute du bien",
+            text="📝 Description brute du bien",
             font=("Segoe UI", 16, "bold"),
             text_color=COLORS["primary"]
         )
@@ -500,7 +500,7 @@ class LitosApp(ctk.CTk):
         
         btn_generate = ctk.CTkButton(
             actions_frame,
-            text="ðŸ¤– GÃ©nÃ©rer le texte avec l'IA",
+            text="🤖 Générer le texte avec l'IA",
             font=("Segoe UI", 13, "bold"),
             fg_color=COLORS["success"],
             hover_color="#229954",
@@ -512,7 +512,7 @@ class LitosApp(ctk.CTk):
         
         self.btn_pdf = ctk.CTkButton(
             actions_frame,
-            text="ðŸ“„ GÃ©nÃ©rer le PDF",
+            text="📄 Générer le PDF",
             font=("Segoe UI", 13, "bold"),
             fg_color=COLORS["accent"],
             hover_color="#c0392b",
@@ -524,25 +524,25 @@ class LitosApp(ctk.CTk):
         self.btn_pdf.pack(side="left", padx=5)
     
     def show_settings(self):
-        """Page des paramÃ¨tres"""
+        """Page des paramètres"""
         scroll = ctk.CTkScrollableFrame(self.content_frame, fg_color=COLORS["dark_bg"])
         scroll.pack(fill="both", expand=True, padx=20, pady=20)
         
         title = ctk.CTkLabel(
             scroll,
-            text="âš™ï¸ ParamÃ¨tres",
+            text="⚙️ Paramètres",
             font=("Segoe UI", 24, "bold"),
             text_color=COLORS["white"]
         )
         title.pack(anchor="w", pady=(0, 20))
         
-        # Card paramÃ¨tres serveur
+        # Card paramètres serveur
         card = ctk.CTkFrame(scroll, fg_color=COLORS["card_bg"], corner_radius=10)
         card.pack(fill="x", pady=10)
         
         label = ctk.CTkLabel(
             card,
-            text="ðŸ–¥ï¸ Serveur",
+            text="🖥️ Serveur",
             font=("Segoe UI", 14, "bold"),
             text_color=COLORS["white"]
         )
@@ -559,7 +559,7 @@ class LitosApp(ctk.CTk):
         # Bouton test
         btn_test = ctk.CTkButton(
             card,
-            text="ðŸ”§ Tester la connexion",
+            text="🔧 Tester la connexion",
             font=("Segoe UI", 11),
             fg_color=COLORS["primary"],
             command=lambda: self._check_server()
@@ -567,7 +567,7 @@ class LitosApp(ctk.CTk):
         btn_test.pack(anchor="w", padx=20, pady=10)
     
     def show_queue(self):
-        """Page de gestion de la queue de gÃ©nÃ©rations"""
+        """Page de gestion de la queue de générations"""
         scroll = ctk.CTkScrollableFrame(self.content_frame, fg_color=COLORS["dark_bg"])
         scroll.pack(fill="both", expand=True, padx=20, pady=20)
         
@@ -615,7 +615,7 @@ class LitosApp(ctk.CTk):
         )
         btn_back.pack(side="left", padx=5)
         
-        # List de tÃ¢ches
+        # List de tâches
         self.queue_tasks_frame = ctk.CTkScrollableFrame(
             scroll,
             fg_color=COLORS["dark_bg"]
@@ -636,7 +636,7 @@ class LitosApp(ctk.CTk):
                 for widget in self.queue_tasks_frame.winfo_children():
                     widget.destroy()
                 
-                # Afficher tÃ¢che courante
+                # Afficher tâche courante
                 if data.get("current"):
                     current = data["current"]
                     card = ctk.CTkFrame(
@@ -675,7 +675,7 @@ class LitosApp(ctk.CTk):
                     )
                     queue_label.pack(anchor="w", pady=10, padx=10)
                 
-                # TÃ¢ches rÃ©cemment complÃ©tÃ©es
+                # Tâches récemment complétées
                 completed = data.get("recent_completed", [])
                 if completed:
                     completed_label = ctk.CTkLabel(
@@ -707,13 +707,13 @@ class LitosApp(ctk.CTk):
                         )
                         label.pack(anchor="w", padx=15, pady=10)
                 
-                # Mise Ã  jour label statut
+                # Mise à jour label statut
                 self.queue_status_label.configure(
                     text=f"[STATUS] EN_COURS: {1 if data.get('current') else 0} | EN_ATTENTE: {pending} | TOTAL_QUEUE: {data.get('total_queue', 0)}"
                 )
             else:
                 self.queue_status_label.configure(
-                    text="[ERROR] Erreur serveur - vÃ©rifiez la connexion"
+                    text="[ERROR] Erreur serveur - vérifiez la connexion"
                 )
         except Exception as e:
             self.queue_status_label.configure(
@@ -721,51 +721,51 @@ class LitosApp(ctk.CTk):
             )
 
     def show_about(self):
-        """Page Ã€ propos"""
+        """Page À propos"""
         scroll = ctk.CTkScrollableFrame(self.content_frame, fg_color=COLORS["dark_bg"])
         scroll.pack(fill="both", expand=True, padx=20, pady=20)
         
         title = ctk.CTkLabel(
             scroll,
-            text="â„¹ï¸ Ã€ propos",
+            text="ℹ️ À propos",
             font=("Segoe UI", 24, "bold"),
             text_color=COLORS["white"]
         )
         title.pack(anchor="w", pady=(0, 20))
         
-        # Card Ã  propos
+        # Card à propos
         card = ctk.CTkFrame(scroll, fg_color=COLORS["card_bg"], corner_radius=10)
         card.pack(fill="x", pady=10, padx=20)
         
         about_text = """LITOS - Immobilier Professionnel v3.0
 
-GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
+Générateur de brochures immobilières assisté par IA locale.
 
-ðŸ¢ SystÃ¨me complet :
-â€¢ Interface graphique moderne (CustomTkinter)
-â€¢ Serveur backend Flask
-â€¢ Moteur IA local (Ollama + Llama 3.3 42GB)
-â€¢ GÃ©nÃ©ration PDF via wkhtmltopdf
+🏢 Système complet :
+• Interface graphique moderne (CustomTkinter)
+• Serveur backend Flask
+• Moteur IA local (Ollama + Llama 3.3 42GB)
+• Génération PDF via wkhtmltopdf
 
-âœ¨ CaractÃ©ristiques rÃ©elles :
-â€¢ 100% local - ZÃ©ro donnÃ©es cloud
-â€¢ ConfidentialitÃ© totale des documents
-â€¢ GÃ©nÃ©ration: 30s-5min (selon GPU RTX 5090)
-â€¢ PDF: 10-20 secondes
-â€¢ Brochures de 5-25+ pages
-â€¢ Images intÃ©grÃ©es en Base64
+✨ Caractéristiques réelles :
+• 100% local - Zéro données cloud
+• Confidentialité totale des documents
+• Génération: 30s-5min (selon GPU RTX 5090)
+• PDF: 10-20 secondes
+• Brochures de 5-25+ pages
+• Images intégrées en Base64
 
-ðŸŽ¨ Personnalisation :
-â€¢ Modifier templates/template.html pour le design
-â€¢ Variables CSS : --color-primary, --color-text, etc.
-â€¢ Layouts flexibles selon nombre d'images
+🎨 Personnalisation :
+• Modifier templates/template.html pour le design
+• Variables CSS : --color-primary, --color-text, etc.
+• Layouts flexibles selon nombre d'images
 
-âš ï¸ Limitations :
-â€¢ Requires Ollama running locally
-â€¢ wkhtmltopdf must be installed
-â€¢ GPU recommandÃ© pour la performance
+⚠️ Limitations :
+• Requires Ollama running locally
+• wkhtmltopdf must be installed
+• GPU recommandé pour la performance
 
-Â© 2026 Substi.ai - Tous droits rÃ©servÃ©s"""
+© 2026 Substi.ai - Tous droits réservés"""
         
         about_label = ctk.CTkLabel(
             card,
@@ -777,21 +777,21 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
         about_label.pack(anchor="w", padx=20, pady=20)
     
     def browse_images(self):
-        """Parcourir et sÃ©lectionner des images"""
+        """Parcourir et sélectionner des images"""
         files = filedialog.askopenfilenames(
-            title="SÃ©lectionnez les images",
+            title="Sélectionnez les images",
             filetypes=[("Images", "*.jpg *.jpeg *.png *.gif"), ("Tous", "*.*")]
         )
         if files:
             self.property_data["images"] = list(files)
-            self.image_count_label.configure(text=f"{len(files)} image(s) sÃ©lectionnÃ©e(s)")
-            self.update_status(f"âœ“ {len(files)} image(s) ajoutÃ©e(s)", "success")
+            self.image_count_label.configure(text=f"{len(files)} image(s) sélectionnée(s)")
+            self.update_status(f"✓ {len(files)} image(s) ajoutée(s)", "success")
             
-            # Afficher les aperÃ§us
+            # Afficher les aperçus
             self._display_image_previews(files)
     
     def _display_image_previews(self, image_paths):
-        """Affiche les aperÃ§us des images sÃ©lectionnÃ©es"""
+        """Affiche les aperçus des images sélectionnées"""
         # Vider l'ancienne preview
         for widget in self.preview_images_frame.winfo_children():
             widget.destroy()
@@ -799,7 +799,7 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
         # Label
         preview_label = ctk.CTkLabel(
             self.preview_images_frame,
-            text="AperÃ§u des images :",
+            text="Aperçu des images :",
             font=("Segoe UI", 10),
             text_color=COLORS["text_muted"]
         )
@@ -832,7 +832,7 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
                 
                 # Label avec image
                 img_label = ctk.CTkLabel(img_card, image=photo, text="")
-                img_label.image = photo  # Garder une rÃ©fÃ©rence
+                img_label.image = photo  # Garder une référence
                 img_label.pack(padx=2, pady=2)
                 
                 # Nombre de l'image
@@ -847,7 +847,7 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
                 # En cas d'erreur de chargement
                 error_label = ctk.CTkLabel(
                     preview_container,
-                    text=f"âŒ Erreur\nimg #{idx+1}",
+                    text=f"❌ Erreur\nimg #{idx+1}",
                     font=("Segoe UI", 9),
                     text_color=COLORS["accent"]
                 )
@@ -864,55 +864,55 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
             more_label.pack(side="left", padx=10)
     
     def lancer_generation(self):
-        """Lance la gÃ©nÃ©ration d'annonce"""
+        """Lance la génération d'annonce"""
         if not self.server_status["ok"]:
-            self.update_status("âš ï¸ Serveur non disponible", "warning")
+            self.update_status("⚠️ Serveur non disponible", "warning")
             return
         
         txt = self.description_textbox.get("0.0", "end").strip()
         if not txt:
-            self.update_status("âš ï¸ Entrez une description", "warning")
+            self.update_status("⚠️ Entrez une description", "warning")
             return
         
-        self.update_status("ðŸ¤– GÃ©nÃ©ration en cours... (30s-5min selon le GPU)", "warning")
+        self.update_status("🤖 Génération en cours... (30s-5min selon le GPU)", "warning")
         threading.Thread(target=self.action_generer, args=(txt,), daemon=True).start()
     
     def action_generer(self, txt):
-        """Appelle le serveur pour gÃ©nÃ©rer l'annonce"""
+        """Appelle le serveur pour générer l'annonce"""
         try:
             r = requests.post(
                 f"{self.server_url}/generate",
                 json={"texte": txt},
-                timeout=600  # 10 minutes - augmentÃ© pour les GPU lents
+                timeout=600  # 10 minutes - augmenté pour les GPU lents
             )
             r.raise_for_status()
             data = r.json()
-            annonce = data.get("annonce", "Erreur de gÃ©nÃ©ration")
+            annonce = data.get("annonce", "Erreur de génération")
             
             # Stocker l'annonce pour le PDF
             self.generated_annonce = annonce
             
-            # CrÃ©er une fenÃªtre pour afficher le rÃ©sultat
+            # Créer une fenêtre pour afficher le résultat
             self._show_result_window(annonce)
             
-            self.update_status("âœ“ Texte gÃ©nÃ©rÃ© avec succÃ¨s", "success")
+            self.update_status("✓ Texte généré avec succès", "success")
             self.btn_pdf.configure(state="normal")
         except requests.exceptions.Timeout:
-            self.update_status("âŒ Timeout (>10 min) - RÃ©essayez ou vÃ©rifiez Ollama", "error")
+            self.update_status("❌ Timeout (>10 min) - Réessayez ou vérifiez Ollama", "error")
         except Exception as e:
-            self.update_status(f"âŒ Erreur : {str(e)[:50]}", "error")
+            self.update_status(f"❌ Erreur : {str(e)[:50]}", "error")
     
     def _show_result_window(self, text):
-        """Affiche le rÃ©sultat dans une fenÃªtre"""
+        """Affiche le résultat dans une fenêtre"""
         result_window = ctk.CTkToplevel(self)
-        result_window.title("RÃ©sultat - Annonce gÃ©nÃ©rÃ©e")
+        result_window.title("Résultat - Annonce générée")
         result_window.geometry("800x600")
         result_window.attributes('-topmost', True)
         
         # Label
         label = ctk.CTkLabel(
             result_window,
-            text="âœ¨ Annonce gÃ©nÃ©rÃ©e par l'IA",
+            text="✨ Annonce générée par l'IA",
             font=("Segoe UI", 14, "bold"),
             text_color=COLORS["primary"]
         )
@@ -930,7 +930,7 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
         
         btn_copy = ctk.CTkButton(
             button_frame,
-            text="ðŸ“‹ Copier",
+            text="📋 Copier",
             command=lambda: (result_window.clipboard_clear(), result_window.clipboard_append(text))
         )
         btn_copy.pack(side="left", padx=5)
@@ -943,21 +943,21 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
         btn_close.pack(side="right", padx=5)
     
     def generer_pdf(self):
-        """GÃ©nÃ¨re le PDF"""
+        """Génère le PDF"""
         if self.generated_annonce is None:
-            self.update_status("âš ï¸ GÃ©nÃ©rez d'abord le texte IA", "warning")
+            self.update_status("⚠️ Générez d'abord le texte IA", "warning")
             return
         
         self.btn_pdf.configure(state="disabled")
-        self.update_status("ðŸ“„ GÃ©nÃ©ration du PDF...", "warning")
+        self.update_status("📄 Génération du PDF...", "warning")
         threading.Thread(target=self.action_pdf, daemon=True).start()
     
     def action_pdf(self):
-        """Appelle le serveur pour gÃ©nÃ©rer le PDF"""
+        """Appelle le serveur pour générer le PDF"""
         try:
             ann = self.generated_annonce
             
-            # Sauvegarder les donnÃ©es entrÃ©es
+            # Sauvegarder les données entrées
             for key, entry in self.entries_1.items():
                 self.property_data[key] = entry.get()
             for key, entry in self.entries_2.items():
@@ -965,7 +965,7 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
             
             pdf_data = {
                 "annonce": ann,
-                "title": self.property_data.get("title", "PropriÃ©tÃ©"),
+                "title": self.property_data.get("title", "Propriété"),
                 "address": self.property_data.get("address", ""),
                 "rooms": self.property_data.get("rooms", "N/A"),
                 "habitable": self.property_data.get("habitable_area", "N/A"),
@@ -983,27 +983,27 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
                 with open(output_path, 'wb') as f:
                     f.write(r.content)
                 
-                self.update_status("âœ“ PDF gÃ©nÃ©rÃ© ! Ouverture...", "success")
+                self.update_status("✓ PDF généré ! Ouverture...", "success")
                 try:
                     os.startfile(output_path)
                 except:
                     pass
             else:
-                self.update_status(f"âŒ Erreur PDF", "error")
+                self.update_status(f"❌ Erreur PDF", "error")
         except Exception as e:
-            self.update_status(f"âŒ Erreur : {str(e)[:50]}", "error")
+            self.update_status(f"❌ Erreur : {str(e)[:50]}", "error")
         finally:
             self.btn_pdf.configure(state="normal")
     
     def _check_server(self):
-        """VÃ©rifie la disponibilitÃ© du serveur"""
+        """Vérifie la disponibilité du serveur"""
         try:
             r = requests.get(f"{self.server_url}/health", timeout=3)
             if r.status_code == 200:
                 data = r.json()
                 status = {
                     "ok": True,
-                    "message": f"âœ“ Serveur OK (ModÃ¨le: {data.get('model', 'N/A')})"
+                    "message": f"✓ Serveur OK (Modèle: {data.get('model', 'N/A')})"
                 }
             else:
                 status = {"ok": False, "message": "Serveur indisponible"}
@@ -1013,26 +1013,26 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
         self.server_status = status
         self._update_server_status()
         if not status["ok"]:
-            self.update_status(f"ðŸ”´ {status['message']}", "error")
+            self.update_status(f"🔴 {status['message']}", "error")
         else:
-            self.update_status(f"ðŸŸ¢ {status['message']}", "success")
+            self.update_status(f"🟢 {status['message']}", "success")
         return status
     
     def _update_server_status(self):
-        """Met Ã  jour l'affichage du statut du serveur"""
+        """Met à jour l'affichage du statut du serveur"""
         if self.server_status["ok"]:
             self.server_status_label.configure(
-                text="ðŸŸ¢ Serveur OK",
+                text="🟢 Serveur OK",
                 text_color=COLORS["success"]
             )
         else:
             self.server_status_label.configure(
-                text="ðŸ”´ Serveur âŒ",
+                text="🔴 Serveur ❌",
                 text_color=COLORS["accent"]
             )
     
     def update_status(self, message, color_type="gray"):
-        """Met Ã  jour la barre de statut"""
+        """Met à jour la barre de statut"""
         color_map = {
             "success": COLORS["success"],
             "warning": COLORS["warning"],
@@ -1045,26 +1045,26 @@ GÃ©nÃ©rateur de brochures immobiliÃ¨res assistÃ© par IA locale.
         )
     
     def _check_updates_background(self):
-        """VÃ©rifie les updates en background au dÃ©marrage"""
+        """Vérifie les updates en background au démarrage"""
         try:
-            time.sleep(2)  # Attendre que l'UI soit complÃ¨tement chargÃ©e
+            time.sleep(2)  # Attendre que l'UI soit complètement chargée
             update_available, new_version = check_for_updates()
             
             if update_available:
-                self.update_status(f"ðŸ“¥ Nouvelle version disponible: {new_version}", "warning")
+                self.update_status(f"📥 Nouvelle version disponible: {new_version}", "warning")
                 self.analytics.log_update_available("1.0.0", new_version, False)
                 
-                # Optionnel: auto-install en arriÃ¨re-plan (commentÃ© par dÃ©faut)
+                # Optionnel: auto-install en arrière-plan (commenté par défaut)
                 # result = install_update_if_available()
                 # if result:
-                #     self.update_status("âœ“ Mise Ã  jour installÃ©e. RedÃ©marrage...", "success")
+                #     self.update_status("✓ Mise à jour installée. Redémarrage...", "success")
         except Exception as e:
-            pass  # Silencieux si vÃ©rification fail
+            pass  # Silencieux si vérification fail
 
 
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# POINT D'ENTRÃ‰E
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# ═══════════════════════════════════════════════════════════════════════
+# POINT D'ENTRÉE
+# ═══════════════════════════════════════════════════════════════════════
 
 if __name__ == "__main__":
     app = LitosApp()

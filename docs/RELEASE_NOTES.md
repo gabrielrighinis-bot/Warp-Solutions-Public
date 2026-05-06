@@ -1,8 +1,8 @@
-﻿# WARP (I Am Speed) - Release Notes
+# WARP (I Am Speed) - Release Notes
 
 ## WARP 1.0.0 (2026-05-05)
 
-### Initial Release âœ¨
+### Initial Release ✨
 
 #### Features
 - **Auto-update System**: Checks for new versions on startup and auto-installs silently

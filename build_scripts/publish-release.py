@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Script to publish release to Kdrive
 Uploads installers and updates versions.json
@@ -13,7 +13,7 @@ from pathlib import Path
 from datetime import datetime
 
 print("""
-ðŸš€ WARP Publish Release Script (MVP)
+🚀 WARP Publish Release Script (MVP)
 ====================================
 
 NOTE: This is a MVP (Minimum Viable Product) version.
@@ -48,7 +48,7 @@ def main():
     dist_path = Path(__file__).resolve().parent.parent / "dist"
     
     if not dist_path.exists():
-        print(f"âŒ dist/ folder not found: {dist_path}")
+        print(f"❌ dist/ folder not found: {dist_path}")
         print("   Run: python build_scripts/build-all.py")
         sys.exit(1)
     
@@ -72,11 +72,11 @@ def main():
                 "sha256": sha256,
                 "filepath": filepath
             }
-            print(f"âœ“ {platform_name}: {filepath.name} ({size_mb:.1f} MB)")
+            print(f"✓ {platform_name}: {filepath.name} ({size_mb:.1f} MB)")
             print(f"  SHA256: {sha256}")
     
     if not files_info:
-        print(f"âŒ No installers found for version {version} in {dist_path}")
+        print(f"❌ No installers found for version {version} in {dist_path}")
         sys.exit(1)
     
     # Generate versions.json entry
@@ -89,29 +89,29 @@ def main():
         }
     }
     
-    print(f"\nðŸ“ Version entry to add to versions.json:")
+    print(f"\n📝 Version entry to add to versions.json:")
     print(json.dumps(versions_entry, indent=2))
     
-    print(f"\nðŸ“‹ Next steps (MANUAL - MVP version):")
+    print(f"\n📋 Next steps (MANUAL - MVP version):")
     print(f"1. Upload files to {kdrive_url}/")
     for platform, info in files_info.items():
         print(f"   - {info['filename']} ({info['size_mb']} MB)")
     
     print(f"\n2. Update versions.json on Kdrive with above entry")
     print(f"3. Set 'latest' field to '{version}'")
-    print(f"\n4. Test update: Run app â†’ should detect new version")
+    print(f"\n4. Test update: Run app → should detect new version")
     
     if args.dry_run:
         print("\n(--dry-run mode: no actual upload performed)")
     else:
-        print(f"\nâš ï¸  For automated upload, implement:")
+        print(f"\n⚠️  For automated upload, implement:")
         print(f"   - Kdrive API client (requests library)")
         print(f"   - Authentication (token/credentials)")
         print(f"   - Multipart file upload")
         print(f"   - versions.json merge logic")
     
-    print(f"\nâœ… Manifest ready for release v{version}")
-    print(f"ðŸ“ Files: {len(files_info)} platform(s)")
+    print(f"\n✅ Manifest ready for release v{version}")
+    print(f"📁 Files: {len(files_info)} platform(s)")
     
     return 0
 

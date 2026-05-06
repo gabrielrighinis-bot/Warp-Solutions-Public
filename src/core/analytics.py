@@ -1,8 +1,8 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 #!/usr/bin/env python3
 """
-SystÃ¨me d'analytics pour WARP (I Am Speed)
-Enregistre les Ã©vÃ©nements d'utilisation et met Ã  jour Ã  jour l'app
+Système d'analytics pour WARP (I Am Speed)
+Enregistre les événements d'utilisation et met à jour à jour l'app
 """
 
 import json
@@ -19,7 +19,7 @@ import uuid
 # ============================================================================
 
 def get_analytics_dir() -> Path:
-    """Obtenir le rÃ©pertoire d'analytics"""
+    """Obtenir le répertoire d'analytics"""
     if sys.platform == "win32":
         analytics_dir = Path.home() / "AppData" / "Local" / "WARP"
     else:  # macOS/Linux
@@ -44,7 +44,7 @@ class Analytics:
         # Logging
         self.logger = self._setup_logging()
         
-        self.logger.info(f"Session {self.session_id} dÃ©marrÃ©e")
+        self.logger.info(f"Session {self.session_id} démarrée")
     
     def _setup_logging(self) -> logging.Logger:
         """Configurer le logger"""
@@ -65,7 +65,7 @@ class Analytics:
         return logger
     
     def _get_or_create_user_id(self) -> str:
-        """Obtenir ou crÃ©er un user ID anonyme"""
+        """Obtenir ou créer un user ID anonyme"""
         user_id_file = self.analytics_dir / ".user_id"
         
         if user_id_file.exists():
@@ -75,7 +75,7 @@ class Analytics:
             except:
                 pass
         
-        # CrÃ©er un nouveau user ID (basÃ© sur le hashage de l'hostname)
+        # Créer un nouveau user ID (basé sur le hashage de l'hostname)
         import socket
         hostname = socket.gethostname()
         user_id = hashlib.md5(hostname.encode()).hexdigest()[:12]
@@ -90,11 +90,11 @@ class Analytics:
     
     def log_event(self, event_type: str, data: Dict[str, Any] = None) -> None:
         """
-        Enregistrer un Ã©vÃ©nement
+        Enregistrer un événement
         
         Args:
-            event_type: Type d'Ã©vÃ©nement (app_start, app_close, update_available, etc.)
-            data: DonnÃ©es supplÃ©mentaires
+            event_type: Type d'événement (app_start, app_close, update_available, etc.)
+            data: Données supplémentaires
         """
         if data is None:
             data = {}
@@ -112,11 +112,11 @@ class Analytics:
         self.logger.info(event_json)
     
     # ========================================================================
-    # Ã‰VÃ‰NEMENTS PRÃ‰DÃ‰FINIS
+    # ÉVÉNEMENTS PRÉDÉFINIS
     # ========================================================================
     
     def log_app_start(self, version: str, platform: str = None) -> None:
-        """Enregistrer le dÃ©marrage de l'app"""
+        """Enregistrer le démarrage de l'app"""
         if platform is None:
             platform = sys.platform
         
@@ -141,7 +141,7 @@ class Analytics:
         })
     
     def log_update_started(self, version: str) -> None:
-        """Enregistrer le dÃ©but d'une installation"""
+        """Enregistrer le début d'une installation"""
         self.log_event("update_started", {
             "version": version,
         })
@@ -158,7 +158,7 @@ class Analytics:
         self.log_event("update_completed", data)
     
     def log_feature_used(self, feature_name: str, metadata: Dict = None) -> None:
-        """Enregistrer l'utilisation d'une fonctionnalitÃ©"""
+        """Enregistrer l'utilisation d'une fonctionnalité"""
         data = {"feature_name": feature_name}
         if metadata:
             data["metadata"] = metadata
@@ -179,7 +179,7 @@ class Analytics:
         self.log_event("error", data)
     
     def log_performance(self, operation: str, duration_ms: float) -> None:
-        """Enregistrer les mÃ©triques de performance"""
+        """Enregistrer les métriques de performance"""
         self.log_event("performance", {
             "operation": operation,
             "duration_ms": duration_ms,
@@ -187,7 +187,7 @@ class Analytics:
     
     def log_generation(self, model: str, input_length: int, output_length: int, 
                       duration_seconds: float, success: bool) -> None:
-        """Enregistrer une gÃ©nÃ©ration IA"""
+        """Enregistrer une génération IA"""
         self.log_event("generation", {
             "model": model,
             "input_length": input_length,
@@ -209,14 +209,14 @@ class Analytics:
             events = []
             for line in lines:
                 try:
-                    # Extraire le JSON aprÃ¨s le timestamp et niveau
+                    # Extraire le JSON après le timestamp et niveau
                     json_part = line.split('] ', 1)[-1].strip()
                     event = json.loads(json_part)
                     events.append(event)
                 except:
                     pass
             
-            # Compter les Ã©vÃ©nements par type
+            # Compter les événements par type
             event_counts = {}
             for event in events:
                 event_type = event.get("event", "unknown")
@@ -240,7 +240,7 @@ class Analytics:
             with open(self.log_file, 'r') as f:
                 lines = f.readlines()
             
-            # Filtrer les lignes rÃ©centes
+            # Filtrer les lignes récentes
             recent_lines = [l for l in lines if l.split(']')[0] > cutoff_date]
             
             with open(self.log_file, 'w') as f:
@@ -262,7 +262,7 @@ def get_analytics() -> Analytics:
     return _analytics_instance
 
 # ============================================================================
-# FONCTIONS DE COMMODITÃ‰
+# FONCTIONS DE COMMODITÉ
 # ============================================================================
 
 def log_app_start(version: str) -> None:
@@ -291,30 +291,30 @@ if __name__ == "__main__":
     
     analytics = Analytics()
     
-    print(f"ðŸ“ User ID: {analytics.user_id}")
-    print(f"ðŸ“ Session ID: {analytics.session_id}")
-    print(f"ðŸ“ Log File: {analytics.log_file}")
+    print(f"📝 User ID: {analytics.user_id}")
+    print(f"📝 Session ID: {analytics.session_id}")
+    print(f"📝 Log File: {analytics.log_file}")
     
-    # Tester les Ã©vÃ©nements
-    print("\nðŸ§ª Test d'Ã©vÃ©nements:")
+    # Tester les événements
+    print("\n🧪 Test d'événements:")
     analytics.log_app_start("1.0.0")
-    print("  âœ“ app_start enregistrÃ©")
+    print("  ✓ app_start enregistré")
     
     analytics.log_feature_used("brochure_generation", {"template": "basic"})
-    print("  âœ“ feature_used enregistrÃ©")
+    print("  ✓ feature_used enregistré")
     
     analytics.log_generation("llama3.3", 150, 500, 45.5, True)
-    print("  âœ“ generation enregistrÃ©")
+    print("  ✓ generation enregistré")
     
     analytics.log_app_close(300)
-    print("  âœ“ app_close enregistrÃ©")
+    print("  ✓ app_close enregistré")
     
     # Afficher les stats
-    print("\nðŸ“Š Statistiques:")
+    print("\n📊 Statistiques:")
     stats = analytics.get_session_stats()
-    print(f"  Ã‰vÃ©nements totaux: {stats.get('total_events', 0)}")
+    print(f"  Événements totaux: {stats.get('total_events', 0)}")
     print(f"  Par type: {stats.get('events_by_type', {})}")
     
     print("\n" + "="*60)
-    print("âœ… Test terminÃ© - vÃ©rifier le fichier analytics.log")
+    print("✅ Test terminé - vérifier le fichier analytics.log")
 

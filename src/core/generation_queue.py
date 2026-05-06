@@ -1,8 +1,8 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 #!/usr/bin/env python3
 """
 Generation queue manager for WARP
-Permet de mettre en file d'attente plusieurs gÃ©nÃ©rations PDF
+Permet de mettre en file d'attente plusieurs générations PDF
 """
 
 import threading
@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class GenerationTask:
-    """Une tÃ¢che de gÃ©nÃ©ration en attente"""
+    """Une tâche de génération en attente"""
     task_id: str
     title: str
     description: str
@@ -43,7 +43,7 @@ class GenerationTask:
         }
 
 class GenerationQueue:
-    """Gestionnaire de queue de gÃ©nÃ©rations PDF"""
+    """Gestionnaire de queue de générations PDF"""
     
     def __init__(self, server_url: str = "http://localhost:5000"):
         self.server_url = server_url
@@ -56,7 +56,7 @@ class GenerationQueue:
         
     def add_task(self, title: str, description: str, images: List, 
                  property_data: Dict) -> str:
-        """Ajouter une tÃ¢che Ã  la queue"""
+        """Ajouter une tâche à la queue"""
         task_id = f"task_{int(time.time() * 1000)}"
         task = GenerationTask(
             task_id=task_id,
@@ -74,7 +74,7 @@ class GenerationQueue:
         return task_id
     
     def get_queue_status(self) -> Dict:
-        """Retourne l'Ã©tat actuel de la queue"""
+        """Retourne l'état actuel de la queue"""
         with self.lock:
             return {
                 "current": self.current_task.to_dict() if self.current_task else None,
@@ -84,21 +84,21 @@ class GenerationQueue:
             }
     
     def get_task_status(self, task_id: str) -> Optional[Dict]:
-        """Retourne le statut d'une tÃ¢che spÃ©cifique"""
+        """Retourne le statut d'une tâche spécifique"""
         with self.lock:
             # Chercher dans la queue
             for task in self.queue:
                 if task.task_id == task_id:
                     return task.to_dict()
             
-            # Chercher dans les complÃ©tÃ©es
+            # Chercher dans les complétées
             if task_id in self.completed_tasks:
                 return self.completed_tasks[task_id].to_dict()
         
         return None
     
     def start_processing(self):
-        """DÃ©marre le traitement de la queue en background"""
+        """Démarre le traitement de la queue en background"""
         if self.processing:
             return
         
@@ -111,7 +111,7 @@ class GenerationQueue:
         logger.info("Queue processing started")
     
     def stop_processing(self):
-        """ArrÃªte le traitement de la queue"""
+        """Arrête le traitement de la queue"""
         self.processing = False
         logger.info("Queue processing stopped")
     
@@ -133,19 +133,19 @@ class GenerationQueue:
                 self.current_task.error_message = str(e)
                 logger.error(f"Task {self.current_task.task_id} error: {e}")
             
-            # Archiver la tÃ¢che
+            # Archiver la tâche
             with self.lock:
                 self.completed_tasks[self.current_task.task_id] = self.current_task
                 self.current_task = None
     
     def _process_task(self, task: GenerationTask):
-        """Traiter une tÃ¢che de gÃ©nÃ©ration"""
+        """Traiter une tâche de génération"""
         logger.info(f"Processing task {task.task_id}: {task.title}")
         task.status = "PROCESSING"
         task.progress = 25
         
-        # Attendre et gÃ©nÃ©rer le PDF (placeholder)
-        # En rÃ©alitÃ©, Ã§a appelle serveur.py /export_pdf
+        # Attendre et générer le PDF (placeholder)
+        # En réalité, ça appelle serveur.py /export_pdf
         time.sleep(2)
         
         task.progress = 100

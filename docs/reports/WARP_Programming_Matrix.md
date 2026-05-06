@@ -1,55 +1,55 @@
-﻿# ðŸš€ WARP (I Am Speed) - Programming Matrix
+# 🚀 WARP (I Am Speed) - Programming Matrix
 ## Application IA d'automatisation avec distribution professionnelle
 
 ---
 
-## ðŸ“‹ CONTEXTE DU PROJET
+## 📋 CONTEXTE DU PROJET
 
 ### Vue d'ensemble
 - **Nom de l'app** : WARP (I Am Speed)
 - **Type** : Application de bureau Windows + macOS
-- **Fonction** : Automatisation de tÃ¢ches via IA
+- **Fonction** : Automatisation de tâches via IA
 - **Architecture** : Client-Server (Python)
-  - **Serveur** : `serveur.py` (Ã©coute sur 0.0.0.0:5000)
+  - **Serveur** : `serveur.py` (écoute sur 0.0.0.0:5000)
   - **Client** : `interface.py` (PyQt5/PySimpleGUI)
 - **Distribution** : Installateurs professionnels + auto-updates
-- **HÃ©bergement releases** : Kdrive (URL publique HTTP)
+- **Hébergement releases** : Kdrive (URL publique HTTP)
 
 ### Tech Stack
 - **Python** : 3.10+
 - **Empaquetage** : PyInstaller
 - **Installation Windows** : NSIS
 - **Installation macOS** : create-dmg
-- **Auto-update** : SystÃ¨me maison (check version + download + restart)
-- **Storage de releases** : Kdrive (dossier partagÃ© HTTP)
+- **Auto-update** : Système maison (check version + download + restart)
+- **Storage de releases** : Kdrive (dossier partagé HTTP)
 
 ---
 
-## ðŸŽ¯ OBJECTIVES & DELIVERABLES
+## 🎯 OBJECTIVES & DELIVERABLES
 
-### Phase 1 : IcÃ´ne & Assets (PRIORITÃ‰ 1)
-**CrÃ©er une icÃ´ne professionnelle "I Am Speed"**
-- [ ] IcÃ´ne PNG 512x512 px (transparence RGBA)
+### Phase 1 : Icône & Assets (PRIORITÉ 1)
+**Créer une icône professionnelle "I Am Speed"**
+- [ ] Icône PNG 512x512 px (transparence RGBA)
 - [ ] Variantes : 256x256, 128x128, 64x64, 32x32
-- [ ] Format Windows `.ico` (multi-rÃ©solutions)
+- [ ] Format Windows `.ico` (multi-résolutions)
 - [ ] Format macOS `@2x.png` (Retina support)
-- [ ] Fichier SVG pour Ã©ditions futures
+- [ ] Fichier SVG pour éditions futures
 
-**Style proposÃ©** : Minimaliste tech avec accent de vitesse
-- Fond : dÃ©gradÃ© bleu (#0066FF) â†’ cyan (#00D9FF)
+**Style proposé** : Minimaliste tech avec accent de vitesse
+- Fond : dégradé bleu (#0066FF) → cyan (#00D9FF)
 - Symbole : Lightning bolt blanc ou chevron de vitesse
 - Typo : "WARP" moderne, sans-serif, blanc/clair
 - Feeling : dynamique, confiant, tech-forward
 
 ---
 
-## ðŸ“¦ FILES Ã€ CRÃ‰ER
+## 📦 FILES À CRÉER
 
-### **1. SYSTÃˆME D'ICONE**
+### **1. SYSTÈME D'ICONE**
 
 #### `assets/generate_icon.py`
 ```
-PURPOSE: GÃ©nÃ©rer icones PNG depuis SVG + crÃ©er fichier .ico Windows
+PURPOSE: Générer icones PNG depuis SVG + créer fichier .ico Windows
 INPUTS: icon.svg (base vector)
 OUTPUTS:
   - icon.png (512x512)
@@ -59,46 +59,46 @@ OUTPUTS:
 DEPENDENCIES: Pillow, cairosvg (ou librsvg)
 LOGIC:
   1. Load SVG
-  2. Render Ã  diffÃ©rentes rÃ©solutions
+  2. Render à différentes résolutions
   3. Save PNG files
   4. Create .ico from PNGs
 ```
 
 #### `assets/icon.svg`
 ```
-PURPOSE: Source vector de l'icÃ´ne (Ã©ditable)
+PURPOSE: Source vector de l'icône (éditable)
 STYLE: Minimaliste tech, couleurs vitesse
-EXPORT: UtilisÃ© par generate_icon.py
+EXPORT: Utilisé par generate_icon.py
 ```
 
 ---
 
 ### **2. APPLICATION CLIENT (WINDOWS + macOS)**
 
-#### `interface.py` (MODIFIÃ‰)
+#### `interface.py` (MODIFIÉ)
 ```
 PURPOSE: Interface graphique client + auto-update logic
 MODIFICATIONS REQUISES:
-  1. Charger config.json embarquÃ©e (IP serveur + version)
-  2. Ã€ chaque dÃ©marrage:
+  1. Charger config.json embarquée (IP serveur + version)
+  2. À chaque démarrage:
      - Check si nouvelle version sur Kdrive
      - Si version > LOCAL_VERSION:
-       * TÃ©lÃ©charge installer
+       * Télécharge installer
        * Relance installer
        * Auto-restart app
-  3. Bouton "About" affiche: version, IP serveur, derniÃ¨re update
+  3. Bouton "About" affiche: version, IP serveur, dernière update
   4. Mode offline graceful (continue avec version locale)
   5. Log auto-updates dans: %APPDATA%/WARP/update.log (Windows)
                             ~/Library/Application Support/WARP/update.log (macOS)
 
-ENDPOINTS APPELÃ‰S:
-  - GET http://{SERVER_IP}:5000/api/config â†’ {"version": "1.0.0", "server_ip": "..."}
-  - GET http://{KDRIVE_URL}/versions.json â†’ {"latest": "1.0.1", "..."}
+ENDPOINTS APPELÉS:
+  - GET http://{SERVER_IP}:5000/api/config → {"version": "1.0.0", "server_ip": "..."}
+  - GET http://{KDRIVE_URL}/versions.json → {"latest": "1.0.1", "..."}
 
 DEPENDENCIES: requests, PyQt5 ou PySimpleGUI
 ```
 
-#### `config.json` (EMBARQUÃ‰ DANS EXE)
+#### `config.json` (EMBARQUÉ DANS EXE)
 ```json
 {
   "app_name": "WARP",
@@ -117,13 +117,13 @@ DEPENDENCIES: requests, PyQt5 ou PySimpleGUI
 
 ---
 
-### **3. SERVEUR (MODIFIÃ‰)**
+### **3. SERVEUR (MODIFIÉ)**
 
-#### `serveur.py` (MODIFIÃ‰)
+#### `serveur.py` (MODIFIÉ)
 ```
 PURPOSE: Serveur IA d'automatisation + config endpoint
 MODIFICATIONS:
-  1. Ã‰couter sur 0.0.0.0:5000 (toutes interfaces)
+  1. Écouter sur 0.0.0.0:5000 (toutes interfaces)
   2. Ajouter endpoint: GET /api/config
      RESPONSE: {
        "version": "{VERSION_ACTUELLE}",
@@ -132,9 +132,9 @@ MODIFICATIONS:
        "last_updated": "2025-05-04T10:30:00Z"
      }
   3. Ajouter endpoint: POST /api/analytics (optionnel)
-     ReÃ§oit: {timestamp, event_type, app_version, user_id}
+     Reçoit: {timestamp, event_type, app_version, user_id}
      Store: dans logs
-  4. Logging: tous les Ã©vÃ©nements dans {APP_DATA}/WARP/server.log
+  4. Logging: tous les événements dans {APP_DATA}/WARP/server.log
 
 PORT: 5000
 STARTUP: Affiche "Server running on 0.0.0.0:5000"
@@ -146,7 +146,7 @@ STARTUP: Affiche "Server running on 0.0.0.0:5000"
 
 #### `build_scripts/build-windows.py`
 ```
-PURPOSE: CrÃ©er installateur Windows (.exe) via NSIS
+PURPOSE: Créer installateur Windows (.exe) via NSIS
 INPUTS:
   - interface.py (compiled via PyInstaller)
   - config.json
@@ -165,8 +165,8 @@ STEPS:
      --add-data="config.json:." \
      --name=WARP \
      interface.py
-  3. CrÃ©er dossier build/
-  4. ExÃ©cuter NSIS compiler:
+  3. Créer dossier build/
+  4. Exécuter NSIS compiler:
      makensis /V4 /DVERSION=1.0.0 WARP-installer.nsi
   5. Output: dist/WARP-setup-1.0.0.exe
 
@@ -180,31 +180,31 @@ NSIS FEATURES:
 
 #### `build_scripts/WARP-installer.nsi`
 ```
-PURPOSE: Script NSIS pour crÃ©er installateur Windows
+PURPOSE: Script NSIS pour créer installateur Windows
 FEATURES:
   - Welcome screen
   - License agreement
   - Installation path selection (default: Program Files\WARP)
-  - Desktop shortcut crÃ©ation
-  - Start Menu folder crÃ©ation
+  - Desktop shortcut création
+  - Start Menu folder création
   - Add to "Programs and Features"
   - Uninstaller
   - Registry entries
 
 VARIABLES:
-  - !define VERSION "1.0.0" (injectÃ© par build-windows.py)
+  - !define VERSION "1.0.0" (injecté par build-windows.py)
   - !define ICON "...\assets\icon.ico"
   - !define LICENSE "LICENSE.txt"
 
 POST-INSTALL:
-  - CrÃ©er shortcut desktop
-  - CrÃ©er Start Menu shortcuts
+  - Créer shortcut desktop
+  - Créer Start Menu shortcuts
   - Log installation dans registry
 ```
 
 #### `build_scripts/build-macos.py`
 ```
-PURPOSE: CrÃ©er DMG (image disque) macOS
+PURPOSE: Créer DMG (image disque) macOS
 INPUTS:
   - interface.py (compiled via PyInstaller)
   - config.json
@@ -223,27 +223,27 @@ STEPS:
      --add-data="config.json:." \
      --name=WARP \
      interface.py
-  3. CrÃ©er App Bundle avec metadata (Info.plist)
+  3. Créer App Bundle avec metadata (Info.plist)
   4. npm install -g create-dmg (ou script Python alternative)
   5. create-dmg dist/WARP.app
   6. Output: dist/WARP-1.0.0.dmg
 
 macOS SPECIFICS:
-  - Code signing (optionnel mais recommandÃ© pour Big Sur+)
+  - Code signing (optionnel mais recommandé pour Big Sur+)
   - Gatekeeper bypass instructions dans README
   - App folder -> Applications shortcut dans DMG
 ```
 
 #### `build_scripts/build-all.py`
 ```
-PURPOSE: Master build script - crÃ©e Windows + macOS
+PURPOSE: Master build script - crée Windows + macOS
 WORKFLOW:
   1. Validation: check config.json, icon files, code
   2. Clean: rm -rf dist/ build/
   3. Bump version (optionnel)
   4. Windows: exec build-windows.py
   5. macOS: exec build-macos.py (si sur macOS, sinon skip)
-  6. Checksum: gÃ©nÃ©rer SHA256 pour chaque installer
+  6. Checksum: générer SHA256 pour chaque installer
   7. Create manifest: dist/manifest.json {version, files, checksums}
   8. Output summary: installer paths + sizes
 
@@ -272,14 +272,14 @@ MANIFEST EXAMPLE:
 
 #### `updater.py`
 ```
-PURPOSE: SystÃ¨me auto-update intÃ©grÃ© dans app client
+PURPOSE: Système auto-update intégré dans app client
 LOGIC:
-  1. Ã€ chaque dÃ©marrage (ou tous les N secondes):
+  1. À chaque démarrage (ou tous les N secondes):
      - Fetch http://{KDRIVE_URL}/versions.json
      - Compare remote_version vs LOCAL_VERSION
   
   2. Si remote > local:
-     - TÃ©lÃ©charge installer (Windows .exe ou macOS .dmg)
+     - Télécharge installer (Windows .exe ou macOS .dmg)
      - Verify checksum (SHA256)
      - Affiche notification optionnelle: "New version available. Installing..."
      - Lance installer silencieusement (background)
@@ -311,7 +311,7 @@ LOG EXAMPLE:
   [2025-05-04 10:31:00] INFO Installation complete. Restarting app.
 ```
 
-#### `versions.json` (HÃ‰BERGÃ‰ SUR KDRIVE)
+#### `versions.json` (HÉBERGÉ SUR KDRIVE)
 ```json
 {
   "latest": "1.0.1",
@@ -409,16 +409,16 @@ FORMAT:
 ```
 PURPOSE: Guide pour publier une nouvelle version
 STEPS:
-  1. Modifier version dans config.json (ex: 1.0.0 â†’ 1.0.1)
+  1. Modifier version dans config.json (ex: 1.0.0 → 1.0.1)
   2. Modifier RELEASE_NOTES.md
   3. Commit + tag: git tag v1.0.1
-  4. ExÃ©cuter: python build_scripts/build-all.py
-  5. Upload files Ã  Kdrive:
+  4. Exécuter: python build_scripts/build-all.py
+  5. Upload files à Kdrive:
      - WARP-setup-1.0.1.exe
      - WARP-1.0.1.dmg
      - manifest.json
   6. Update versions.json sur Kdrive
-  7. Test: run app, vÃ©rifie auto-update
+  7. Test: run app, vérifie auto-update
 ```
 
 #### `publish-release.py`
@@ -436,83 +436,83 @@ LOGIC:
   4. Verify uploaded (checksum)
   5. Output: "Release 1.0.1 published!"
 
-OPTIONAL: IntÃ©gration GitHub Actions pour auto-publish
+OPTIONAL: Intégration GitHub Actions pour auto-publish
 ```
 
 ---
 
-## ðŸ”§ STRUCTURE DE DOSSIERS FINALE
+## 🔧 STRUCTURE DE DOSSIERS FINALE
 
 ```
 projet-WARP/
-â”œâ”€â”€ config.json                 # Config app (IP serveur, version, etc.)
-â”œâ”€â”€ serveur.py                  # Serveur Python (modifiÃ©)
-â”œâ”€â”€ interface.py                # Client UI (modifiÃ© + updater intÃ©grÃ©)
-â”œâ”€â”€ analytics.py                # SystÃ¨me d'analytics
-â”œâ”€â”€ updater.py                  # Auto-update logic
-â”‚
-â”œâ”€â”€ assets/
-â”‚   â”œâ”€â”€ icon.svg               # Source vector (Ã©ditable)
-â”‚   â”œâ”€â”€ icon.png               # 512x512
-â”‚   â”œâ”€â”€ icon_256.png
-â”‚   â”œâ”€â”€ icon_128.png
-â”‚   â”œâ”€â”€ icon_64.png
-â”‚   â”œâ”€â”€ icon_32.png
-â”‚   â”œâ”€â”€ icon.ico               # Windows multi-res
-â”‚   â”œâ”€â”€ icon.icns              # macOS
-â”‚   â”œâ”€â”€ icon@2x.png            # Retina
-â”‚   â””â”€â”€ background.png         # DMG background
-â”‚
-â”œâ”€â”€ build_scripts/
-â”‚   â”œâ”€â”€ build-windows.py       # Build Windows installer
-â”‚   â”œâ”€â”€ build-macos.py         # Build macOS DMG
-â”‚   â”œâ”€â”€ build-all.py           # Master build
-â”‚   â”œâ”€â”€ WARP-installer.nsi      # NSIS script Windows
-â”‚   â”œâ”€â”€ generate_icon.py       # CrÃ©e icons depuis SVG
-â”‚   â””â”€â”€ publish-release.py     # Upload vers Kdrive
-â”‚
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ README.md              # User guide
-â”‚   â”œâ”€â”€ DEPLOYMENT.md          # Release guide
-â”‚   â”œâ”€â”€ RELEASE_NOTES.md       # Changelog
-â”‚   â””â”€â”€ TECHNICAL.md           # Architecture doc
-â”‚
-â”œâ”€â”€ tests/
-â”‚   â”œâ”€â”€ test_updater.py        # Test auto-update
-â”‚   â”œâ”€â”€ test_analytics.py      # Test logging
-â”‚   â””â”€â”€ test_config.py         # Test config loading
-â”‚
-â””â”€â”€ dist/                       # Outputs (generated)
-    â”œâ”€â”€ WARP-setup-1.0.0.exe
-    â”œâ”€â”€ WARP-1.0.0.dmg
-    â”œâ”€â”€ manifest.json
-    â””â”€â”€ versions.json
+├── config.json                 # Config app (IP serveur, version, etc.)
+├── serveur.py                  # Serveur Python (modifié)
+├── interface.py                # Client UI (modifié + updater intégré)
+├── analytics.py                # Système d'analytics
+├── updater.py                  # Auto-update logic
+│
+├── assets/
+│   ├── icon.svg               # Source vector (éditable)
+│   ├── icon.png               # 512x512
+│   ├── icon_256.png
+│   ├── icon_128.png
+│   ├── icon_64.png
+│   ├── icon_32.png
+│   ├── icon.ico               # Windows multi-res
+│   ├── icon.icns              # macOS
+│   ├── icon@2x.png            # Retina
+│   └── background.png         # DMG background
+│
+├── build_scripts/
+│   ├── build-windows.py       # Build Windows installer
+│   ├── build-macos.py         # Build macOS DMG
+│   ├── build-all.py           # Master build
+│   ├── WARP-installer.nsi      # NSIS script Windows
+│   ├── generate_icon.py       # Crée icons depuis SVG
+│   └── publish-release.py     # Upload vers Kdrive
+│
+├── docs/
+│   ├── README.md              # User guide
+│   ├── DEPLOYMENT.md          # Release guide
+│   ├── RELEASE_NOTES.md       # Changelog
+│   └── TECHNICAL.md           # Architecture doc
+│
+├── tests/
+│   ├── test_updater.py        # Test auto-update
+│   ├── test_analytics.py      # Test logging
+│   └── test_config.py         # Test config loading
+│
+└── dist/                       # Outputs (generated)
+    ├── WARP-setup-1.0.0.exe
+    ├── WARP-1.0.0.dmg
+    ├── manifest.json
+    └── versions.json
 ```
 
 ---
 
-## ðŸš€ WORKFLOW DE DÃ‰VELOPPEMENT
+## 🚀 WORKFLOW DE DÉVELOPPEMENT
 
-### **Step 1: IcÃ´ne & Assets** â­
-1. CrÃ©er `icon.svg` (minimaliste tech, I Am Speed theme)
-2. GÃ©nÃ©rer PNGs + .ico + .icns via `generate_icon.py`
+### **Step 1: Icône & Assets** ⭐
+1. Créer `icon.svg` (minimaliste tech, I Am Speed theme)
+2. Générer PNGs + .ico + .icns via `generate_icon.py`
 
 ### **Step 2: Modifier Application Existante**
 1. Update `serveur.py` : endpoint `/api/config`
-2. Update `interface.py` : intÃ©grer updater
-3. CrÃ©er `analytics.py` : logging d'events
-4. CrÃ©er `updater.py` : logic auto-update
+2. Update `interface.py` : intégrer updater
+3. Créer `analytics.py` : logging d'events
+4. Créer `updater.py` : logic auto-update
 
 ### **Step 3: Build Scripts**
-1. CrÃ©er `build-windows.py` + `WARP-installer.nsi`
-2. CrÃ©er `build-macos.py` + config DMG
-3. CrÃ©er `build-all.py` : orchestration
+1. Créer `build-windows.py` + `WARP-installer.nsi`
+2. Créer `build-macos.py` + config DMG
+3. Créer `build-all.py` : orchestration
 4. Test local build
 
 ### **Step 4: Release Infrastructure**
-1. CrÃ©er `versions.json` template
-2. CrÃ©er `publish-release.py` : Kdrive upload
-3. CrÃ©er `DEPLOYMENT.md` : guide release
+1. Créer `versions.json` template
+2. Créer `publish-release.py` : Kdrive upload
+3. Créer `DEPLOYMENT.md` : guide release
 
 ### **Step 5: Testing & QA**
 1. Build .exe + .dmg
@@ -522,96 +522,96 @@ projet-WARP/
 5. Verify analytics logging
 
 ### **Step 6: First Release**
-1. Upload Ã  Kdrive
+1. Upload à Kdrive
 2. Share download link
 3. Monitor logs + analytics
 
 ---
 
-## ðŸ“Š CHECKLIST COMPLÃˆTE
+## 📊 CHECKLIST COMPLÈTE
 
 ### Phase 1: Assets
-- [ ] IcÃ´ne SVG crÃ©Ã©e et approuvÃ©e
-- [ ] PNGs gÃ©nÃ©rÃ©es (512, 256, 128, 64, 32)
-- [ ] .ico Windows crÃ©Ã©
-- [ ] .icns macOS crÃ©Ã©
-- [ ] @2x Retina crÃ©Ã©
+- [ ] Icône SVG créée et approuvée
+- [ ] PNGs générées (512, 256, 128, 64, 32)
+- [ ] .ico Windows créé
+- [ ] .icns macOS créé
+- [ ] @2x Retina créé
 
 ### Phase 2: Code Client
-- [ ] config.json template crÃ©Ã©
-- [ ] interface.py modifiÃ©e (updater intÃ©grÃ©)
-- [ ] analytics.py crÃ©Ã©
-- [ ] updater.py crÃ©Ã©
-- [ ] Logging implÃ©mentÃ©
+- [ ] config.json template créé
+- [ ] interface.py modifiée (updater intégré)
+- [ ] analytics.py créé
+- [ ] updater.py créé
+- [ ] Logging implémenté
 
 ### Phase 3: Code Serveur
-- [ ] serveur.py modifiÃ© (/api/config endpoint)
-- [ ] serveur.py Ã©coute 0.0.0.0:5000
+- [ ] serveur.py modifié (/api/config endpoint)
+- [ ] serveur.py écoute 0.0.0.0:5000
 - [ ] Analytics endpoint (optionnel)
 
 ### Phase 4: Build Scripts
-- [ ] build-windows.py crÃ©Ã©
-- [ ] WARP-installer.nsi crÃ©Ã©
-- [ ] build-macos.py crÃ©Ã©
-- [ ] build-all.py crÃ©Ã©
-- [ ] generate_icon.py crÃ©Ã©
+- [ ] build-windows.py créé
+- [ ] WARP-installer.nsi créé
+- [ ] build-macos.py créé
+- [ ] build-all.py créé
+- [ ] generate_icon.py créé
 
 ### Phase 5: Release
-- [ ] versions.json crÃ©Ã© + hÃ©bergÃ© Kdrive
-- [ ] publish-release.py crÃ©Ã©
-- [ ] DEPLOYMENT.md Ã©crit
-- [ ] README.md Ã©crit
+- [ ] versions.json créé + hébergé Kdrive
+- [ ] publish-release.py créé
+- [ ] DEPLOYMENT.md écrit
+- [ ] README.md écrit
 
 ### Phase 6: Testing
-- [ ] Build local rÃ©ussi (Windows)
-- [ ] Build local rÃ©ussi (macOS)
-- [ ] Installer exÃ©cutable
+- [ ] Build local réussi (Windows)
+- [ ] Build local réussi (macOS)
+- [ ] Installer exécutable
 - [ ] Desktop shortcuts fonctionnent
-- [ ] Auto-update dÃ©tecte nouvelle version
-- [ ] Auto-update tÃ©lÃ©charge + installe + redÃ©marre
+- [ ] Auto-update détecte nouvelle version
+- [ ] Auto-update télécharge + installe + redémarre
 - [ ] Offline mode fonctionne
-- [ ] Analytics logs crÃ©Ã©s
+- [ ] Analytics logs créés
 
 ---
 
-## ðŸŽ¯ PRIORITÃ‰S SÃ‰QUENTIELLES
+## 🎯 PRIORITÉS SÉQUENTIELLES
 
 ### URGENT (Commencer par ici)
-1. **IcÃ´ne & Assets** â†’ design + gÃ©nÃ©ration
-2. **Config.json** â†’ valeurs Ã  hardcoder
-3. **updater.py** â†’ logic auto-update
-4. **build-windows.py** â†’ crÃ©er premier .exe
+1. **Icône & Assets** → design + génération
+2. **Config.json** → valeurs à hardcoder
+3. **updater.py** → logic auto-update
+4. **build-windows.py** → créer premier .exe
 
-### IMPORTANT (AprÃ¨s)
-5. **build-macos.py** â†’ crÃ©er .dmg
-6. **Serveur endpoint** â†’ /api/config
-7. **Analytics.py** â†’ logging events
+### IMPORTANT (Après)
+5. **build-macos.py** → créer .dmg
+6. **Serveur endpoint** → /api/config
+7. **Analytics.py** → logging events
 
 ### NICE-TO-HAVE (Optionnel v1.0)
-8. **Gestion avancÃ©e versions**
+8. **Gestion avancée versions**
 9. **Dashboard web analytics**
 10. **Signature code (codesign)**
 
 ---
 
-## ðŸ’¡ NOTES IMPORTANTES
+## 💡 NOTES IMPORTANTES
 
 1. **IP Serveur Dynamique ?**
-   - Ton IP peut changer Ã  chaque redÃ©marrage routeur
+   - Ton IP peut changer à chaque redémarrage routeur
    - Solution 1: Dur-coder IP dans config.json (simplest)
    - Solution 2: Impl mDNS (bonjour) auto-discovery
    - Solution 3: Cloud proxy (plus tard)
    - **POUR V1.0**: Garde IP statique ou change manuellement config.json
 
 2. **Kdrive Shared Folder**
-   - Doit Ãªtre accessible via URL publique (HTTP/HTTPS)
-   - Updater tÃ©lÃ©charge desde internet
-   - Si Kdrive nÃ©cessite auth â†’ implÃ©menter dans updater.py
+   - Doit être accessible via URL publique (HTTP/HTTPS)
+   - Updater télécharge desde internet
+   - Si Kdrive nécessite auth → implémenter dans updater.py
 
 3. **Auto-update Background**
-   - TÃ©lÃ©charge en arriÃ¨re-plan
+   - Télécharge en arrière-plan
    - Lance installer silencieusement (--quiet flag)
-   - App se relance automatiquement aprÃ¨s
+   - App se relance automatiquement après
    - User voit mini-notification optionnelle
 
 4. **Versioning**
@@ -620,20 +620,20 @@ projet-WARP/
    - Version dans versions.json = releases disponibles
 
 5. **Gatekeeper macOS**
-   - PremiÃ¨re install: user doit "Allow" app (SystÃ¨me Preferences)
-   - Code signing (optionnel mais recommandÃ©)
+   - Première install: user doit "Allow" app (Système Preferences)
+   - Code signing (optionnel mais recommandé)
    - Instructions dans README
 
 6. **Logging & Persistence**
-   - CrÃ©er automatiquement: %APPDATA%\WARP\ (Windows)
-   - CrÃ©er automatiquement: ~/Library/Application Support/WARP/ (macOS)
-   - Logs ne pas trop volumineux (rotation recommandÃ©e)
+   - Créer automatiquement: %APPDATA%\WARP\ (Windows)
+   - Créer automatiquement: ~/Library/Application Support/WARP/ (macOS)
+   - Logs ne pas trop volumineux (rotation recommandée)
 
 ---
 
-## ðŸ“ž SUPPORT & QUESTIONS
+## 📞 SUPPORT & QUESTIONS
 
-Si durant la dev tu as des questions spÃ©cifiques:
+Si durant la dev tu as des questions spécifiques:
 1. Architecture: check TECHNICAL.md
 2. Build issues: check build logs
 3. Update bugs: check update.log
@@ -644,5 +644,5 @@ Si durant la dev tu as des questions spÃ©cifiques:
 **DOCUMENT CREATED**: 2025-05-04
 **PROJECT**: WARP (I Am Speed)
 **STATUS**: Ready for development
-**NEXT STEP**: Start with Phase 1 (IcÃ´ne & Assets)
+**NEXT STEP**: Start with Phase 1 (Icône & Assets)
 

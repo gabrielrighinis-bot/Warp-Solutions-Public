@@ -1,10 +1,10 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Quick validation script"""
 
 import json
 from pathlib import Path
 
-print("\n========== VALIDATION COMPLÃˆTE ==========\n")
+print("\n========== VALIDATION COMPLÈTE ==========\n")
 
 # Test 1: Config
 print("TEST 1: Config validation")
@@ -49,7 +49,7 @@ try:
 except Exception as e:
     print(f"  [FAIL] Import error: {e}")
 
-print("\n========== RÃ‰SUMÃ‰ ==========")
+print("\n========== RÉSUMÉ ==========")
 if missing:
     print(f"\n[FAIL] {len(missing)} file(s) missing")
     for f in missing:

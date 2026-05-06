@@ -1,8 +1,8 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 #!/usr/bin/env python3
 """
-SystÃ¨me d'auto-update pour WARP (I Am Speed)
-VÃ©rifie les nouvelles versions sur le serveur de releases et tÃ©lÃ©charge/installe automatiquement
+Système d'auto-update pour WARP (I Am Speed)
+Vérifie les nouvelles versions sur le serveur de releases et télécharge/installe automatiquement
 Support de multiples backends: Local HTTP, GitHub, GitLab, AWS S3, etc.
 """
 
@@ -25,8 +25,8 @@ import time
 # ============================================================================
 
 def setup_logging() -> logging.Logger:
-    """Configure le systÃ¨me de logging"""
-    # CrÃ©er le dossier de logs s'il n'existe pas
+    """Configure le système de logging"""
+    # Créer le dossier de logs s'il n'existe pas
     if sys.platform == "win32":
         log_dir = Path.home() / "AppData" / "Local" / "WARP"
     else:  # macOS/Linux
@@ -66,7 +66,7 @@ class ReleaseProvider(ABC):
     
     @abstractmethod
     def get_latest_release(self) -> Optional[Dict[str, Any]]:
-        """RÃ©cupÃ¨re la derniÃ¨re release disponible
+        """Récupère la dernière release disponible
         
         Retourne:
             {
@@ -81,7 +81,7 @@ class ReleaseProvider(ABC):
     
     @abstractmethod
     def download_release(self, url: str, destination: Path) -> bool:
-        """TÃ©lÃ©charge une release"""
+        """Télécharge une release"""
         pass
 
 
@@ -92,10 +92,10 @@ class LocalHTTPProvider(ReleaseProvider):
         self.base_url = config.get('url', 'http://localhost:8080/releases')
         self.manifest_path = config.get('manifest_path', 'manifest.json')
         self.full_url = f"{self.base_url}/{self.manifest_path}".rstrip('/')
-        logger.info(f"LocalHTTPProvider initialisÃ©: {self.full_url}")
+        logger.info(f"LocalHTTPProvider initialisé: {self.full_url}")
     
     def get_latest_release(self) -> Optional[Dict[str, Any]]:
-        """RÃ©cupÃ¨re la release depuis le serveur HTTP local"""
+        """Récupère la release depuis le serveur HTTP local"""
         try:
             response = requests.get(self.full_url, timeout=10)
             response.raise_for_status()
@@ -117,7 +117,7 @@ class LocalHTTPProvider(ReleaseProvider):
         return None
     
     def download_release(self, url: str, destination: Path) -> bool:
-        """TÃ©lÃ©charge depuis HTTP"""
+        """Télécharge depuis HTTP"""
         try:
             response = requests.get(url, timeout=300, stream=True)
             response.raise_for_status()
@@ -132,12 +132,12 @@ class LocalHTTPProvider(ReleaseProvider):
                         downloaded += len(chunk)
                         if total_size:
                             progress = (downloaded / total_size) * 100
-                            logger.debug(f"TÃ©lÃ©chargement: {progress:.1f}%")
+                            logger.debug(f"Téléchargement: {progress:.1f}%")
             
-            logger.info(f"TÃ©lÃ©chargement rÃ©ussi: {destination}")
+            logger.info(f"Téléchargement réussi: {destination}")
             return True
         except Exception as e:
-            logger.error(f"Erreur tÃ©lÃ©chargement: {e}")
+            logger.error(f"Erreur téléchargement: {e}")
             return False
 
 
@@ -148,10 +148,10 @@ class GitHubProvider(ReleaseProvider):
         self.repo = config.get('repo', '')  # format: 'owner/repo'
         self.token = config.get('token', '')  # optional for rate limits
         self.api_url = f"https://api.github.com/repos/{self.repo}/releases/latest"
-        logger.info(f"GitHubProvider initialisÃ©: {self.repo}")
+        logger.info(f"GitHubProvider initialisé: {self.repo}")
     
     def get_latest_release(self) -> Optional[Dict[str, Any]]:
-        """RÃ©cupÃ¨re la release depuis GitHub"""
+        """Récupère la release depuis GitHub"""
         try:
             headers = {}
             if self.token:
@@ -172,7 +172,7 @@ class GitHubProvider(ReleaseProvider):
                 return {
                     'version': data.get('tag_name', '').lstrip('v'),
                     'url': setup_asset['browser_download_url'],
-                    'sha256': '',  # Ã€ implÃ©menter selon GitHub
+                    'sha256': '',  # À implémenter selon GitHub
                     'notes': data.get('body', ''),
                     'date': data.get('published_at', '')
                 }
@@ -181,7 +181,7 @@ class GitHubProvider(ReleaseProvider):
         return None
     
     def download_release(self, url: str, destination: Path) -> bool:
-        """TÃ©lÃ©charge depuis GitHub"""
+        """Télécharge depuis GitHub"""
         try:
             response = requests.get(url, timeout=300, stream=True)
             response.raise_for_status()
@@ -191,10 +191,10 @@ class GitHubProvider(ReleaseProvider):
                     if chunk:
                         f.write(chunk)
             
-            logger.info(f"TÃ©lÃ©chargement GitHub rÃ©ussi: {destination}")
+            logger.info(f"Téléchargement GitHub réussi: {destination}")
             return True
         except Exception as e:
-            logger.error(f"Erreur tÃ©lÃ©chargement GitHub: {e}")
+            logger.error(f"Erreur téléchargement GitHub: {e}")
             return False
 
 
@@ -206,10 +206,10 @@ class GitLabProvider(ReleaseProvider):
         self.domain = config.get('domain', 'gitlab.com')
         self.token = config.get('token', '')
         self.api_url = f"https://{self.domain}/api/v4/projects/{self.project_id}/releases"
-        logger.info(f"GitLabProvider initialisÃ©: {self.api_url}")
+        logger.info(f"GitLabProvider initialisé: {self.api_url}")
     
     def get_latest_release(self) -> Optional[Dict[str, Any]]:
-        """RÃ©cupÃ¨re la release depuis GitLab"""
+        """Récupère la release depuis GitLab"""
         try:
             headers = {}
             if self.token:
@@ -241,7 +241,7 @@ class GitLabProvider(ReleaseProvider):
         return None
     
     def download_release(self, url: str, destination: Path) -> bool:
-        """TÃ©lÃ©charge depuis GitLab"""
+        """Télécharge depuis GitLab"""
         try:
             response = requests.get(url, timeout=300, stream=True)
             response.raise_for_status()
@@ -251,10 +251,10 @@ class GitLabProvider(ReleaseProvider):
                     if chunk:
                         f.write(chunk)
             
-            logger.info(f"TÃ©lÃ©chargement GitLab rÃ©ussi: {destination}")
+            logger.info(f"Téléchargement GitLab réussi: {destination}")
             return True
         except Exception as e:
-            logger.error(f"Erreur tÃ©lÃ©chargement GitLab: {e}")
+            logger.error(f"Erreur téléchargement GitLab: {e}")
             return False
 
 
@@ -275,7 +275,7 @@ class WARPUpdater:
         self.provider = self._init_provider()
         
         logger.info("="*60)
-        logger.info(f"ðŸš€ WARP Updater initialisÃ© (version: {self.current_version})")
+        logger.info(f"🚀 WARP Updater initialisé (version: {self.current_version})")
         logger.info(f"   Backend: {type(self.provider).__name__}")
         logger.info(f"   Auto-update: {self.auto_update_enabled}")
     
@@ -297,7 +297,7 @@ class WARPUpdater:
     def _load_config(self, config_path: Optional[str] = None) -> Dict:
         """Charger la configuration"""
         if not config_path:
-            # Chercher config.json dans le rÃ©pertoire de l'app
+            # Chercher config.json dans le répertoire de l'app
             possible_paths = [
                 Path(__file__).resolve().parents[2] / "config" / "config.json",
                 Path.home() / "AppData" / "Local" / "WARP" / "config.json",
@@ -321,21 +321,21 @@ class WARPUpdater:
     
     def check_for_updates(self) -> Tuple[bool, str]:
         """
-        VÃ©rifier s'il y a une nouvelle version disponible
+        Vérifier s'il y a une nouvelle version disponible
         Retourne: (update_available, new_version)
         """
         try:
-            logger.info("ðŸ” VÃ©rification des mises Ã  jour...")
+            logger.info("🔍 Vérification des mises à jour...")
             
             if not self.auto_update_enabled:
-                logger.info("Auto-update dÃ©sactivÃ©")
+                logger.info("Auto-update désactivé")
                 return False, ""
             
-            # Utiliser le provider pour rÃ©cupÃ©rer la derniÃ¨re release
+            # Utiliser le provider pour récupérer la dernière release
             release_info = self.provider.get_latest_release()
             
             if not release_info:
-                logger.warning("Impossible de rÃ©cupÃ©rer les informations de release")
+                logger.warning("Impossible de récupérer les informations de release")
                 return False, ""
             
             latest_version = release_info.get('version', '')
@@ -343,17 +343,17 @@ class WARPUpdater:
             logger.info(f"   Version locale: {self.current_version}")
             logger.info(f"   Version distante: {latest_version}")
             
-            # Comparer les versions (simple comparaison de chaÃ®nes - SemVer)
+            # Comparer les versions (simple comparaison de chaînes - SemVer)
             if self._version_greater(latest_version, self.current_version):
-                logger.info(f"âœ“ Nouvelle version disponible: {latest_version}")
+                logger.info(f"✓ Nouvelle version disponible: {latest_version}")
                 self.latest_release_info = release_info
                 return True, latest_version
             else:
-                logger.info("âœ“ Vous avez la derniÃ¨re version")
+                logger.info("✓ Vous avez la dernière version")
                 return False, ""
         
         except Exception as e:
-            logger.error(f"Erreur vÃ©rification updates: {e}")
+            logger.error(f"Erreur vérification updates: {e}")
             return False, ""
     
     def _version_greater(self, v1: str, v2: str) -> bool:
@@ -367,13 +367,13 @@ class WARPUpdater:
     
     def download_update(self, version: str = None) -> Optional[str]:
         """
-        TÃ©lÃ©charger la mise Ã  jour
-        Retourne le chemin du fichier tÃ©lÃ©chargÃ© ou None
+        Télécharger la mise à jour
+        Retourne le chemin du fichier téléchargé ou None
         """
         try:
-            logger.info(f"ðŸ“¥ TÃ©lÃ©chargement de la version...")
+            logger.info(f"📥 Téléchargement de la version...")
             
-            # Utiliser les infos de release rÃ©cupÃ©rÃ©es prÃ©cÃ©demment
+            # Utiliser les infos de release récupérées précédemment
             if not hasattr(self, 'latest_release_info') or not self.latest_release_info:
                 logger.error("Aucune info de release disponible")
                 return None
@@ -383,7 +383,7 @@ class WARPUpdater:
                 logger.error("URL de release non disponible")
                 return None
             
-            # CrÃ©er le dossier de destination
+            # Créer le dossier de destination
             if sys.platform == "win32":
                 download_dir = Path.home() / "AppData" / "Local" / "WARP" / "updates"
             else:
@@ -391,36 +391,36 @@ class WARPUpdater:
             
             download_dir.mkdir(parents=True, exist_ok=True)
             
-            # DÃ©terminer le nom du fichier
+            # Déterminer le nom du fichier
             filename = f"WARP-setup-{version or self.latest_release_info.get('version')}.exe"
             download_path = download_dir / filename
             
             logger.info(f"   URL: {release_url}")
             logger.info(f"   Destination: {download_path}")
             
-            # TÃ©lÃ©charger via le provider
+            # Télécharger via le provider
             if not self.provider.download_release(release_url, download_path):
-                logger.error("TÃ©lÃ©chargement Ã©chouÃ©")
+                logger.error("Téléchargement échoué")
                 return None
             
-            logger.info(f"âœ“ TÃ©lÃ©chargement terminÃ©: {download_path}")
+            logger.info(f"✓ Téléchargement terminé: {download_path}")
             
-            # VÃ©rifier le checksum si disponible
+            # Vérifier le checksum si disponible
             expected_sha256 = self.latest_release_info.get('sha256')
             if expected_sha256:
                 if not self._verify_checksum(str(download_path), expected_sha256):
-                    logger.warning("âš ï¸  Checksum non vÃ©rifiÃ© - installation risquÃ©e")
+                    logger.warning("⚠️  Checksum non vérifié - installation risquée")
             
             return str(download_path)
         
         except Exception as e:
-            logger.error(f"Erreur tÃ©lÃ©chargement: {e}")
+            logger.error(f"Erreur téléchargement: {e}")
             return None
     
     def _verify_checksum(self, filepath: str, expected_sha256: str = None) -> bool:
-        """VÃ©rifier l'intÃ©gritÃ© du fichier tÃ©lÃ©chargÃ©"""
+        """Vérifier l'intégrité du fichier téléchargé"""
         try:
-            logger.info("ðŸ” VÃ©rification du checksum...")
+            logger.info("🔐 Vérification du checksum...")
             
             if not expected_sha256:
                 logger.warning("Pas de checksum fourni")
@@ -435,50 +435,50 @@ class WARPUpdater:
             actual_sha256 = sha256_hash.hexdigest()
             
             if actual_sha256 == expected_sha256:
-                logger.info("âœ“ Checksum vÃ©rifiÃ©")
+                logger.info("✓ Checksum vérifié")
                 return True
             else:
-                logger.error(f"âœ— Checksum invalide: attendu {expected_sha256}, got {actual_sha256}")
+                logger.error(f"✗ Checksum invalide: attendu {expected_sha256}, got {actual_sha256}")
                 return False
         
         except Exception as e:
-            logger.error(f"Erreur vÃ©rification checksum: {e}")
+            logger.error(f"Erreur vérification checksum: {e}")
             return False
     
     def install_update(self, installer_path: str, restart_app: bool = True) -> bool:
         """
-        Installer la mise Ã  jour
-        ExÃ©cute l'installer et redÃ©marre l'application
+        Installer la mise à jour
+        Exécute l'installer et redémarre l'application
         """
         try:
-            logger.info(f"ðŸ“¦ Installation de la mise Ã  jour...")
+            logger.info(f"📦 Installation de la mise à jour...")
             logger.info(f"   Installer: {installer_path}")
             
             if not Path(installer_path).exists():
-                logger.error(f"Fichier installer non trouvÃ©: {installer_path}")
+                logger.error(f"Fichier installer non trouvé: {installer_path}")
                 return False
             
-            # ExÃ©cuter l'installer (mode silencieux)
+            # Exécuter l'installer (mode silencieux)
             if sys.platform == "win32":
                 # Windows: .exe installer
                 cmd = [installer_path, "/S", "/D=%ProgramFiles%\\WARP"]
                 logger.info(f"   Commande: {' '.join(cmd)}")
                 
-                # Lancer l'installer en arriÃ¨re-plan
+                # Lancer l'installer en arrière-plan
                 subprocess.Popen(cmd)
-                logger.info("âœ“ Installer lancÃ©")
+                logger.info("✓ Installer lancé")
             else:
                 # macOS: .dmg
                 cmd = ["hdiutil", "attach", installer_path]
                 subprocess.run(cmd, check=True)
-                logger.info("âœ“ DMG montÃ©")
+                logger.info("✓ DMG monté")
             
-            # Attendre un peu et redÃ©marrer l'app
+            # Attendre un peu et redémarrer l'app
             if restart_app:
-                logger.info("ðŸ”„ RedÃ©marrage de l'application dans 3 secondes...")
+                logger.info("🔄 Redémarrage de l'application dans 3 secondes...")
                 time.sleep(3)
                 
-                # RedÃ©marrer l'app
+                # Redémarrer l'app
                 if sys.platform == "win32":
                     os.execv(sys.executable, [sys.executable] + sys.argv)
                 else:
@@ -493,34 +493,34 @@ class WARPUpdater:
     def run_auto_update(self, show_notification: bool = True) -> bool:
         """
         Workflow complet d'auto-update
-        VÃ©rifie, tÃ©lÃ©charge et installe une nouvelle version
+        Vérifie, télécharge et installe une nouvelle version
         """
         if not self.auto_update_enabled:
-            logger.info("Auto-update dÃ©sactivÃ©")
+            logger.info("Auto-update désactivé")
             return False
         
-        logger.info("ðŸš€ DÃ©marrage du workflow auto-update")
+        logger.info("🚀 Démarrage du workflow auto-update")
         
-        # Ã‰tape 1: VÃ©rifier les updates
+        # Étape 1: Vérifier les updates
         update_available, new_version = self.check_for_updates()
         
         if not update_available:
-            logger.info("âœ“ Pas de nouvelle version")
+            logger.info("✓ Pas de nouvelle version")
             return False
         
-        # Ã‰tape 2: TÃ©lÃ©charger
+        # Étape 2: Télécharger
         installer_path = self.download_update(new_version)
         
         if not installer_path:
-            logger.error("âŒ Ã‰chec du tÃ©lÃ©chargement")
+            logger.error("❌ Échec du téléchargement")
             return False
         
-        # Ã‰tape 3: Installer
+        # Étape 3: Installer
         if self.install_update(installer_path):
-            logger.info(f"âœ… Mise Ã  jour vers {new_version} installÃ©e avec succÃ¨s")
+            logger.info(f"✅ Mise à jour vers {new_version} installée avec succès")
             return True
         else:
-            logger.error("âŒ Ã‰chec de l'installation")
+            logger.error("❌ Échec de l'installation")
             return False
 
 # ============================================================================
@@ -528,7 +528,7 @@ class WARPUpdater:
 # ============================================================================
 
 def check_for_updates():
-    """Interface publique pour vÃ©rifier les updates"""
+    """Interface publique pour vérifier les updates"""
     updater = WARPUpdater()
     update_available, version = updater.check_for_updates()
     return update_available, version
@@ -548,15 +548,15 @@ if __name__ == "__main__":
     
     updater = WARPUpdater()
     
-    # Test 1: VÃ©rifier les updates
-    print("\n1ï¸âƒ£  VÃ©rification des updates...")
+    # Test 1: Vérifier les updates
+    print("\n1️⃣  Vérification des updates...")
     update_available, version = updater.check_for_updates()
-    print(f"   RÃ©sultat: {update_available}, Version: {version}")
+    print(f"   Résultat: {update_available}, Version: {version}")
     
-    # Test 2: Logger un Ã©vÃ©nement
-    print("\n2ï¸âƒ£  Enregistrement d'Ã©vÃ©nements...")
-    logger.info("Test: cet Ã©vÃ©nement a Ã©tÃ© enregistrÃ©")
-    print("   âœ“ Ã‰vÃ©nement enregistrÃ© dans update.log")
+    # Test 2: Logger un événement
+    print("\n2️⃣  Enregistrement d'événements...")
+    logger.info("Test: cet événement a été enregistré")
+    print("   ✓ Événement enregistré dans update.log")
     
     print("\n" + "="*60)
 

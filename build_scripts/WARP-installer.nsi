@@ -1,6 +1,6 @@
-﻿; ============================================================================
+; ============================================================================
 ; Script d'installation NSIS pour WARP (I Am Speed)
-; CrÃ©e un installateur Windows professionnel avec dÃ©sinstallateur
+; Crée un installateur Windows professionnel avec désinstallateur
 ; ============================================================================
 
 ; Inclure les headers MUI
@@ -9,7 +9,7 @@
 !include "LogicLib.nsh"
 
 ; ============================================================================
-; DÃ‰FINITIONS
+; DÉFINITIONS
 ; ============================================================================
 
 !define APP_NAME "WARP"
@@ -30,10 +30,10 @@
 ; Page de licence (optionnel)
 ;!insertmacro MUI_PAGE_LICENSE "LICENSE.txt"
 
-; Page de sÃ©lection du rÃ©pertoire d'installation
+; Page de sélection du répertoire d'installation
 !insertmacro MUI_PAGE_DIRECTORY
 
-; Page de sÃ©lection des composants
+; Page de sélection des composants
 !insertmacro MUI_PAGE_COMPONENTS
 
 ; Page de progression d'installation
@@ -43,7 +43,7 @@
 !insertmacro MUI_PAGE_FINISH
 
 ; ============================================================================
-; PAGES DE DÃ‰SINSTALLATION
+; PAGES DE DÉSINSTALLATION
 ; ============================================================================
 
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -80,7 +80,7 @@ Section "$(NAME_SecInstall)" SecInstall
     
     SetOutPath "${INSTALL_DIR}"
     
-    ; Copier l'exÃ©cutable
+    ; Copier l'exécutable
     File "..\dist\WARP.exe"
     
     ; Copier la configuration
@@ -95,12 +95,12 @@ Section "$(NAME_SecInstall)" SecInstall
     File "..\assets\icon.ico"
     File "..\assets\icon.png"
     
-    ; CrÃ©er le rÃ©pertoire pour les logs/data
+    ; Créer le répertoire pour les logs/data
     CreateDirectory "$APPDATA\WARP"
     CreateDirectory "$APPDATA\WARP\logs"
     CreateDirectory "$APPDATA\WARP\updates"
     
-    ; CrÃ©er les raccourcis
+    ; Créer les raccourcis
     CreateDirectory "$SMPROGRAMS\${APP_NAME}"
     CreateShortCut "$SMPROGRAMS\${APP_NAME}\${APP_DISPLAY_NAME}.lnk" \
         "${INSTALL_DIR}\WARP.exe" "" "${INSTALL_DIR}\assets\icon.ico" 0
@@ -113,7 +113,7 @@ Section "$(NAME_SecInstall)" SecInstall
     SetOutPath "${INSTALL_DIR}"
     WriteUninstaller "${INSTALL_DIR}\uninstall.exe"
     
-    ; Ajouter Ã  la liste Programs and Features
+    ; Ajouter à la liste Programs and Features
     WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayName" "${APP_DISPLAY_NAME}"
     WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayVersion" "${VERSION}"
     WriteRegStr HKLM "${UNINSTALL_KEY}" "Publisher" "${PUBLISHER}"
@@ -122,21 +122,21 @@ Section "$(NAME_SecInstall)" SecInstall
     WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoModify" 1
     WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoRepair" 1
     
-    ; CrÃ©er un fichier de version
+    ; Créer un fichier de version
     FileOpen $0 "${INSTALL_DIR}\version.txt" w
     FileWrite $0 "WARP v${VERSION}$\r$\nInstalled: $\d$\t$\T$\r$\nInstall Dir: ${INSTALL_DIR}"
     FileClose $0
     
-    MessageBox MB_OK "Installation complÃ¨te!$\n$\n${APP_DISPLAY_NAME} a Ã©tÃ© installÃ© avec succÃ¨s.$\nVous pouvez le lancer depuis le menu DÃ©marrer ou le bureau."
+    MessageBox MB_OK "Installation complète!$\n$\n${APP_DISPLAY_NAME} a été installé avec succès.$\nVous pouvez le lancer depuis le menu Démarrer ou le bureau."
 SectionEnd
 
-Section /o "CrÃ©er un raccourci Quick Launch" SecQuickLaunch
+Section /o "Créer un raccourci Quick Launch" SecQuickLaunch
     CreateShortCut "$QUICKLAUNCH\${APP_DISPLAY_NAME}.lnk" \
         "${INSTALL_DIR}\WARP.exe" "" "${INSTALL_DIR}\assets\icon.ico" 0
 SectionEnd
 
-Section /o "Options AvancÃ©es" SecAdvanced
-    ; Section vide pour l'instant - peut Ãªtre utilisÃ©e pour des options supplÃ©mentaires
+Section /o "Options Avancées" SecAdvanced
+    ; Section vide pour l'instant - peut être utilisée pour des options supplémentaires
 SectionEnd
 
 ; ============================================================================
@@ -145,7 +145,7 @@ SectionEnd
 
 LangString NAME_SecInstall ${LANG_FRENCH} "Installation Principale"
 LangString DESC_SecInstall ${LANG_FRENCH} "Installe ${APP_DISPLAY_NAME} et ses composants essentiels."
-LangString DESC_SecQuickLaunch ${LANG_FRENCH} "CrÃ©e un raccourci dans la barre Quick Launch."
+LangString DESC_SecQuickLaunch ${LANG_FRENCH} "Crée un raccourci dans la barre Quick Launch."
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
     !insertmacro MUI_DESCRIPTION_TEXT ${SecInstall} $(DESC_SecInstall)
@@ -153,11 +153,11 @@ LangString DESC_SecQuickLaunch ${LANG_FRENCH} "CrÃ©e un raccourci dans la barr
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 ; ============================================================================
-; SECTION DE DÃ‰SINSTALLATION
+; SECTION DE DÉSINSTALLATION
 ; ============================================================================
 
 Section "Uninstall"
-    ; ArrÃªter l'application si elle est en cours d'exÃ©cution
+    ; Arrêter l'application si elle est en cours d'exécution
     ;ExecWait "taskkill /IM WARP.exe /F"
     
     ; Supprimer les fichiers
@@ -169,11 +169,11 @@ Section "Uninstall"
     Delete "${INSTALL_DIR}\assets\icon.ico"
     Delete "${INSTALL_DIR}\assets\icon.png"
     
-    ; Supprimer les rÃ©pertoires vides
+    ; Supprimer les répertoires vides
     RMDir "${INSTALL_DIR}\assets"
     RMDir "${INSTALL_DIR}"
     
-    ; Supprimer les raccourcis du menu DÃ©marrer
+    ; Supprimer les raccourcis du menu Démarrer
     Delete "$SMPROGRAMS\${APP_NAME}\${APP_DISPLAY_NAME}.lnk"
     Delete "$SMPROGRAMS\${APP_NAME}\Uninstall.lnk"
     RMDir "$SMPROGRAMS\${APP_NAME}"
@@ -184,10 +184,10 @@ Section "Uninstall"
     ; Supprimer le raccourci Quick Launch
     Delete "$QUICKLAUNCH\${APP_DISPLAY_NAME}.lnk"
     
-    ; Supprimer les entrÃ©es de registre
+    ; Supprimer les entrées de registre
     DeleteRegKey HKLM "${UNINSTALL_KEY}"
     
-    MessageBox MB_OK "DÃ©sinstallation terminÃ©e.$\n$\n${APP_DISPLAY_NAME} a Ã©tÃ© supprimÃ© de votre ordinateur."
+    MessageBox MB_OK "Désinstallation terminée.$\n$\n${APP_DISPLAY_NAME} a été supprimé de votre ordinateur."
 SectionEnd
 
 ; ============================================================================
@@ -195,16 +195,16 @@ SectionEnd
 ; ============================================================================
 
 Function .onInit
-    ; Afficher un message si dÃ©jÃ  installÃ©
+    ; Afficher un message si déjà installé
     ReadRegStr $0 HKLM "${UNINSTALL_KEY}" "DisplayVersion"
     ${If} $0 != ""
-        MessageBox MB_OKCANCEL "Une version de ${APP_NAME} est dÃ©jÃ  installÃ©e.$\n$\nVoulez-vous la remplacer?" IDOK +2
+        MessageBox MB_OKCANCEL "Une version de ${APP_NAME} est déjà installée.$\n$\nVoulez-vous la remplacer?" IDOK +2
         Abort
     ${EndIf}
 FunctionEnd
 
 Function un.onInit
-    MessageBox MB_OKCANCEL "ÃŠtes-vous sÃ»r de vouloir dÃ©sinstaller ${APP_DISPLAY_NAME}?" IDOK +2
+    MessageBox MB_OKCANCEL "Êtes-vous sûr de vouloir désinstaller ${APP_DISPLAY_NAME}?" IDOK +2
     Abort
 FunctionEnd
 

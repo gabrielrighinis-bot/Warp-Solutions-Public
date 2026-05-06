@@ -1,4 +1,4 @@
-﻿# WARP Deployment Guide
+# WARP Deployment Guide
 
 ## Overview
 
@@ -139,7 +139,7 @@ python build_scripts/build-all.py
 
 1. Install current version (e.g., v1.0.0) locally
 2. Update `versions.json` on Kdrive to list v1.0.1 as `latest`
-3. Launch app â†’ should detect and download new version
+3. Launch app → should detect and download new version
 4. Verify `%APPDATA%\WARP\update.log` (Windows) or `~/Library/Application Support/WARP/update.log` (macOS) shows download + install
 
 ### 7. Announce Release

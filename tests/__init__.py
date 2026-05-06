@@ -1,2 +1,2 @@
-﻿# Tests for WARP (I Am Speed)
+# Tests for WARP (I Am Speed)
 

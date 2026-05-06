@@ -1,5 +1,5 @@
-﻿@echo off
-REM Script pour crÃ©er un raccourci sur le bureau
+@echo off
+REM Script pour créer un raccourci sur le bureau
 REM Execute avec: create_shortcut.bat
 
 setlocal enabledelayedexpansion
@@ -12,7 +12,7 @@ set ICON_PATH=%PROJECT_ROOT%assets\WARP_launcher_icon.png
 
 echo.
 echo ========================================
-echo CrÃ©ation du raccourci WARP
+echo Création du raccourci WARP
 echo ========================================
 echo.
 
@@ -31,20 +31,20 @@ echo oLink.WindowStyle = 1
 echo oLink.Save
 ) > "%VBS_FILE%"
 
-echo [*] ExÃ©cution script crÃ©ation raccourci...
+echo [*] Exécution script création raccourci...
 cscript.exe "%VBS_FILE%"
 
 if exist "%SHORTCUT_PATH%" (
     echo.
-    echo [SUCCESS] Raccourci crÃ©Ã© sur le bureau!
+    echo [SUCCESS] Raccourci créé sur le bureau!
     echo Chemin: %SHORTCUT_PATH%
     echo.
     echo Vous pouvez maintenant double-cliquer sur "WARP" sur le bureau
-    echo pour dÃ©marrer serveur + interface.
+    echo pour démarrer serveur + interface.
     echo.
 ) else (
     echo.
-    echo [ERROR] Erreur crÃ©ation raccourci
+    echo [ERROR] Erreur création raccourci
     echo.
 )
 

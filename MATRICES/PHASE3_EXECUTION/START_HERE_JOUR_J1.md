@@ -1,61 +1,61 @@
-﻿# ðŸŒ… BIENVENUE JOUR J+1 (MERCREDI 6 MAI 2026)
+# 🌅 BIENVENUE JOUR J+1 (MERCREDI 6 MAI 2026)
 
-**Ce fichier s'affiche au dÃ©marrage de Cursor demain matin.**
+**Ce fichier s'affiche au démarrage de Cursor demain matin.**
 
 ---
 
-## ðŸŽ¯ OBJECTIF JOUR J+1
+## 🎯 OBJECTIF JOUR J+1
 
-ExÃ©cuter la **PHASE 3** du projet WARP:
-- Corrections dÃ©pendances (15 min)
+Exécuter la **PHASE 3** du projet WARP:
+- Corrections dépendances (15 min)
 - Build Windows (10 min)
 - Tests (50 min)
 - **Total**: 1h30-2h
 
 ---
 
-## ðŸ“– LIRE EN PREMIER (5 min)
+## 📖 LIRE EN PREMIER (5 min)
 
 **Ouvre ce fichier EN PREMIER**:
 ```
 MATRICES/PHASE3_EXECUTION/JOUR_J1_QUICK_START.md
 ```
 
-C'est le rÃ©sumÃ© complet et rapide de ce qu'il faut faire.
+C'est le résumé complet et rapide de ce qu'il faut faire.
 
 ---
 
-## âœ… PENDANT LA SESSION (2h)
+## ✅ PENDANT LA SESSION (2h)
 
-Garde ce fichier OUVERT Ã  cÃ´tÃ©:
+Garde ce fichier OUVERT à côté:
 ```
 MATRICES/PHASE3_EXECUTION/CHECKLIST_JOUR_J1.md
 ```
 
-Tous les commandes sont prÃªtes Ã  copier-coller.
+Tous les commandes sont prêtes à copier-coller.
 
 ---
 
-## ðŸ”§ 3 CHOSES Ã€ CORRIGER EN PREMIER
+## 🔧 3 CHOSES À CORRIGER EN PREMIER
 
 ```bash
 # 1. Installer PyInstaller
 pip install pyinstaller
 
 # 2. Installer NSIS
-# TÃ©lÃ©charger: https://nsis.sourceforge.io/Download
+# Télécharger: https://nsis.sourceforge.io/Download
 # Installer dans: C:\Program Files (x86)\NSIS\
 
 # 3. Update config.json
 # Fichier: config/config.json
-# Ligne 3: "app_version": "1.0.0" â†’ "1.1.0-PHASE3"
+# Ligne 3: "app_version": "1.0.0" → "1.1.0-PHASE3"
 ```
 
-**AprÃ¨s ces 3 Ã©tapes** â†’ PrÃªt pour build
+**Après ces 3 étapes** → Prêt pour build
 
 ---
 
-## ðŸš€ COMMANDE PRINCIPALE (Build Windows)
+## 🚀 COMMANDE PRINCIPALE (Build Windows)
 
 ```bash
 cd build_scripts
@@ -66,7 +66,7 @@ Attendre 5-10 minutes...
 
 ---
 
-## ðŸ“Š SI PROBLÃˆME
+## 📊 SI PROBLÈME
 
 1. Relire: `MATRICES/PHASE3_EXECUTION/JOUR_J1_QUICK_START.md`
 2. Consulter: `MATRICES/PHASE3_EXECUTION/CHECKLIST_JOUR_J1.md`
@@ -74,18 +74,18 @@ Attendre 5-10 minutes...
 
 ---
 
-## ðŸŽ¯ SUCCESS = Tous ces fichiers crÃ©Ã©s
+## 🎯 SUCCESS = Tous ces fichiers créés
 
 ```
-âœ… dist/WARP.exe (50-100 MB)
-âœ… dist/WARP-setup-1.1.0.exe (30-50 MB)
-âœ… dist/manifest.json
-âœ… Tests passed (serveur, interface, PDF)
+✅ dist/WARP.exe (50-100 MB)
+✅ dist/WARP-setup-1.1.0.exe (30-50 MB)
+✅ dist/manifest.json
+✅ Tests passed (serveur, interface, PDF)
 ```
 
 ---
 
-**Let's go! ðŸš€ C'est le moment!**
+**Let's go! 🚀 C'est le moment!**
 
-ðŸ‘‡ **OUVRE: JOUR_J1_QUICK_START.md maintenant**
+👇 **OUVRE: JOUR_J1_QUICK_START.md maintenant**
 

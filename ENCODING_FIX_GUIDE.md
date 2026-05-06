@@ -1,7 +1,7 @@
 # Fix Encodage UTF-8 - WARP Solutions
 
 ## Problème Détecté
-L'interface affichait des caractères mal codés (par exemple "CrÃ©er" au lieu de "Créer").
+L'interface affichait des caractères mal codés (par exemple "Créer" au lieu de "Créer").
 
 ## Solutions Appliquées
 

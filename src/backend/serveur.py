@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 import ollama
@@ -46,15 +46,15 @@ def load_config():
 
 APP_CONFIG = load_config()
 
-# ModÃ¨le Ollama
+# Modèle Ollama
 MODEL = os.getenv('OLLAMA_MODEL', APP_CONFIG.get('ollama_model', 'llama3.3'))
-MAX_TEXT_LENGTH = 5000  # Limite de caractÃ¨res pour l'input
+MAX_TEXT_LENGTH = 5000  # Limite de caractères pour l'input
 APP_VERSION = APP_CONFIG.get('app_version', '1.0.0')
 APP_NAME = APP_CONFIG.get('app_name', 'WARP')
 
-# DÃ©tection du GPU
+# Détection du GPU
 def detect_gpu():
-    """DÃ©tecte si Ollama utilise le GPU et retourne les infos"""
+    """Détecte si Ollama utilise le GPU et retourne les infos"""
     try:
         result = subprocess.run(
             ['ollama', 'list'],
@@ -63,7 +63,7 @@ def detect_gpu():
             text=True
         )
         if result.returncode == 0:
-            # VÃ©rifier si nvidia est disponible
+            # Vérifier si nvidia est disponible
             try:
                 nvidia_result = subprocess.run(
                     ['nvidia-smi', '--query-gpu=index,name,memory.total,memory.used,memory.free'],
@@ -80,12 +80,12 @@ def detect_gpu():
                 pass
         return {
             "gpu_available": False,
-            "gpu_info": "Pas de GPU dÃ©tectÃ© ou nvidia-smi non disponible"
+            "gpu_info": "Pas de GPU détecté ou nvidia-smi non disponible"
         }
     except:
         return {
             "gpu_available": False,
-            "gpu_info": "Impossible de dÃ©tecter le GPU"
+            "gpu_info": "Impossible de détecter le GPU"
         }
 
 GPU_INFO = detect_gpu()
@@ -94,25 +94,25 @@ GPU_INFO = detect_gpu()
 config = None
 if os.path.exists(PATH_WKHTML):
     config = pdfkit.configuration(wkhtmltopdf=PATH_WKHTML)
-    logger.info("âœ“ wkhtmltopdf dÃ©tectÃ©")
+    logger.info("✓ wkhtmltopdf détecté")
 else:
-    logger.warning("âš ï¸  wkhtmltopdf non trouvÃ© - tentative de recherche dans PATH systÃ¨me")
+    logger.warning("⚠️  wkhtmltopdf non trouvé - tentative de recherche dans PATH système")
     try:
         config = pdfkit.configuration()
-        logger.info("âœ“ wkhtmltopdf trouvÃ© dans PATH systÃ¨me")
+        logger.info("✓ wkhtmltopdf trouvé dans PATH système")
     except Exception as e:
-        logger.error(f"âŒ Erreur configuration PDF : {str(e)}")
+        logger.error(f"❌ Erreur configuration PDF : {str(e)}")
         config = None
 
 @app.route('/generate', methods=['POST'])
 def generate():
     try:
         data = request.json
-        logger.info("RequÃªte /generate reÃ§ue")
+        logger.info("Requête /generate reçue")
         
         if not data:
-            logger.warning("Erreur : donnÃ©es JSON non reÃ§ues")
-            return jsonify({"annonce": "Erreur : donnÃ©es JSON requises"}), 1000
+            logger.warning("Erreur : données JSON non reçues")
+            return jsonify({"annonce": "Erreur : données JSON requises"}), 1000
         
         prompt = data.get('texte', '').strip()
         
@@ -122,10 +122,10 @@ def generate():
         
         if len(prompt) > MAX_TEXT_LENGTH:
             logger.warning(f"Texte trop long : {len(prompt)} chars (max {MAX_TEXT_LENGTH})")
-            return jsonify({"annonce": f"Erreur : texte limitÃ© Ã  {MAX_TEXT_LENGTH} caractÃ¨res"}), 1000
+            return jsonify({"annonce": f"Erreur : texte limité à {MAX_TEXT_LENGTH} caractères"}), 1000
         
-        # Appel Ollama (timeout augmentÃ© pour les gÃ©nÃ©rations longues)
-        logger.info(f"Appel Ollama avec modÃ¨le '{MODEL}'...")
+        # Appel Ollama (timeout augmenté pour les générations longues)
+        logger.info(f"Appel Ollama avec modèle '{MODEL}'...")
         try:
             response = ollama.chat(
                 model=MODEL,
@@ -137,16 +137,16 @@ def generate():
             )
         except Exception as e:
             if 'timeout' in str(e).lower():
-                logger.warning("Timeout Ollama - la gÃ©nÃ©ration prend plus de temps")
+                logger.warning("Timeout Ollama - la génération prend plus de temps")
             raise
         
         annonce = response.get('message', {}).get('content', '')
         
         if not annonce:
-            logger.error("RÃ©ponse vide d'Ollama")
-            return jsonify({"annonce": "Erreur : rÃ©ponse vide d'Ollama"}), 1000
+            logger.error("Réponse vide d'Ollama")
+            return jsonify({"annonce": "Erreur : réponse vide d'Ollama"}), 1000
         
-        logger.info(f"âœ“ Annonce gÃ©nÃ©rÃ©e ({len(annonce)} chars)")
+        logger.info(f"✓ Annonce générée ({len(annonce)} chars)")
         return jsonify({"annonce": annonce})
     
     except Exception as e:
@@ -155,17 +155,17 @@ def generate():
 
 @app.route('/export_pdf', methods=['POST'])
 def export_pdf():
-    """GÃ©nÃ¨re une brochure PDF avec l'annonce"""
+    """Génère une brochure PDF avec l'annonce"""
     try:
-        logger.info("RequÃªte /export_pdf reÃ§ue")
+        logger.info("Requête /export_pdf reçue")
         if config is None:
-            logger.error("wkhtmltopdf non configurÃ©")
-            return jsonify({"status": "error", "message": "wkhtmltopdf non configurÃ©"}), 1000
+            logger.error("wkhtmltopdf non configuré")
+            return jsonify({"status": "error", "message": "wkhtmltopdf non configuré"}), 1000
         
         data = request.json
         
         if not data:
-            return jsonify({"status": "error", "message": "donnÃ©es JSON requises"}), 1000
+            return jsonify({"status": "error", "message": "données JSON requises"}), 1000
         
         annonce = data.get('annonce', '').strip()
         
@@ -183,28 +183,28 @@ def export_pdf():
         # Remplir les placeholders de l'annonce
         html_content = html_content.replace('{{TEXTE_IA}}', annonce)
         
-        # Remplir les placeholders optionnels pour les caractÃ©ristiques du bien
+        # Remplir les placeholders optionnels pour les caractéristiques du bien
         placeholder_defaults = {
-            'SUBTITLE': 'Au cÅ“ur de la campagne',
-            'TITLE': 'PropriÃ©tÃ© de prestige',
-            'ADDRESS': 'Ã€ proximitÃ© de Chavannes-sur-Moudon (VD)',
+            'SUBTITLE': 'Au cœur de la campagne',
+            'TITLE': 'Propriété de prestige',
+            'ADDRESS': 'À proximité de Chavannes-sur-Moudon (VD)',
             'ROOMS': 'N/A',
             'HABITABLE': 'N/A',
             'PARCELLE': 'N/A'
         }
         
-        # Remplacer les placeholders avec les valeurs fournies ou par dÃ©faut
+        # Remplacer les placeholders avec les valeurs fournies ou par défaut
         for key, default_value in placeholder_defaults.items():
             value = data.get(key.lower(), default_value)
             html_content = html_content.replace(f'{{{{{key}}}}}', str(value))
         
-        # GÃ©nÃ©rer le PDF
+        # Générer le PDF
         output_dir = PROJECT_ROOT / "output"
         output_dir.mkdir(parents=True, exist_ok=True)
         output_path = str(output_dir / "Brochure_Litos.pdf")
-        logger.info("GÃ©nÃ©ration du PDF...")
+        logger.info("Génération du PDF...")
         pdfkit.from_string(html_content, output_path, configuration=config)
-        logger.info(f"âœ“ PDF gÃ©nÃ©rÃ© : {output_path}")
+        logger.info(f"✓ PDF généré : {output_path}")
         
         return send_file(output_path, as_attachment=True, download_name="Brochure_Litos.pdf", mimetype='application/pdf')
     
@@ -214,7 +214,7 @@ def export_pdf():
 
 @app.route('/api/queue/status', methods=['GET'])
 def get_queue_status():
-    """Retourne l'Ã©tat de la queue de gÃ©nÃ©rations"""
+    """Retourne l'état de la queue de générations"""
     queue = get_generation_queue()
     status = queue.get_queue_status()
     
@@ -230,7 +230,7 @@ def get_queue_status():
 
 @app.route('/api/queue/add', methods=['POST'])
 def add_to_queue():
-    """Ajoute une tÃ¢che de gÃ©nÃ©ration Ã  la queue"""
+    """Ajoute une tâche de génération à la queue"""
     data = request.json
     
     try:
@@ -242,14 +242,14 @@ def add_to_queue():
             property_data=data.get("property_data", {})
         )
         
-        # DÃ©marrer processing si pas dÃ©jÃ  en cours
+        # Démarrer processing si pas déjà en cours
         if not queue.processing:
             queue.start_processing()
         
         return jsonify({
             "success": True,
             "task_id": task_id,
-            "message": "TÃ¢che ajoutÃ©e Ã  la queue"
+            "message": "Tâche ajoutée à la queue"
         })
     except Exception as e:
         logger.error(f"Erreur ajout queue: {e}")
@@ -257,7 +257,7 @@ def add_to_queue():
 
 @app.route('/api/queue/task/<task_id>', methods=['GET'])
 def get_task_status(task_id):
-    """Retourne le statut d'une tÃ¢che spÃ©cifique"""
+    """Retourne le statut d'une tâche spécifique"""
     queue = get_generation_queue()
     task = queue.get_task_status(task_id)
     
@@ -268,7 +268,7 @@ def get_task_status(task_id):
 
 @app.route('/health', methods=['GET'])
 def health():
-    """Endpoint pour vÃ©rifier que le serveur est actif"""
+    """Endpoint pour vérifier que le serveur est actif"""
     return jsonify({
         "status": "OK",
         "model": MODEL,
@@ -279,7 +279,7 @@ def health():
 
 @app.route('/api/config', methods=['GET'])
 def api_config():
-    """Endpoint API pour rÃ©cupÃ©rer la configuration de l'app"""
+    """Endpoint API pour récupérer la configuration de l'app"""
     import socket
     
     try:
@@ -303,12 +303,12 @@ def api_config():
 
 @app.route('/api/analytics', methods=['POST'])
 def api_analytics():
-    """Endpoint pour recevoir les Ã©vÃ©nements d'analytics du client"""
+    """Endpoint pour recevoir les événements d'analytics du client"""
     try:
         data = request.json
         
         if not data:
-            return jsonify({"status": "error", "message": "donnÃ©es JSON requises"}), 1000
+            return jsonify({"status": "error", "message": "données JSON requises"}), 1000
         
         event_type = data.get("event")
         user_id = data.get("user_id", "unknown")
@@ -324,7 +324,7 @@ def api_analytics():
         except:
             pass
         
-        return jsonify({"status": "OK", "message": "Ã‰vÃ©nement enregistrÃ©"})
+        return jsonify({"status": "OK", "message": "Événement enregistré"})
     
     except Exception as e:
         logger.error(f"Erreur analytics: {e}")
@@ -338,34 +338,34 @@ def info():
         "version": "1.0",
         "endpoints": {
             "POST /generate": {
-                "description": "GÃ©nÃ¨re une annonce immobiliÃ¨re via IA Ollama",
+                "description": "Génère une annonce immobilière via IA Ollama",
                 "parametres": {
                     "texte": "Description brute du bien (max 5000 chars)"
                 },
                 "reponse": {
-                    "annonce": "Texte rÃ©digÃ© par l'IA"
+                    "annonce": "Texte rédigé par l'IA"
                 }
             },
             "POST /export_pdf": {
-                "description": "GÃ©nÃ¨re un PDF avec l'annonce et les caractÃ©ristiques du bien",
+                "description": "Génère un PDF avec l'annonce et les caractéristiques du bien",
                 "parametres": {
                     "annonce": "Texte de l'annonce (requis)",
-                    "subtitle": "Sous-titre du bien (optionnel, dÃ©faut: 'Au cÅ“ur de la campagne')",
-                    "title": "Titre du bien (optionnel, dÃ©faut: 'PropriÃ©tÃ© de prestige')",
+                    "subtitle": "Sous-titre du bien (optionnel, défaut: 'Au cœur de la campagne')",
+                    "title": "Titre du bien (optionnel, défaut: 'Propriété de prestige')",
                     "address": "Adresse du bien (optionnel)",
-                    "rooms": "Nombre de piÃ¨ces (optionnel)",
+                    "rooms": "Nombre de pièces (optionnel)",
                     "habitable": "Surface habitable (optionnel)",
                     "parcelle": "Surface de la parcelle (optionnel)"
                 },
                 "reponse": "Fichier PDF binaire"
             },
             "GET /health": {
-                "description": "VÃ©rification de l'Ã©tat du serveur",
+                "description": "Vérification de l'état du serveur",
                 "reponse": {
                     "status": "OK",
-                    "model": "ModÃ¨le IA utilisÃ©",
-                    "pdf_configured": "Ã‰tat de wkhtmltopdf",
-                    "template_found": "PrÃ©sence du template HTML"
+                    "model": "Modèle IA utilisé",
+                    "pdf_configured": "État de wkhtmltopdf",
+                    "template_found": "Présence du template HTML"
                 }
             }
         }
@@ -373,20 +373,20 @@ def info():
 
 if __name__ == '__main__':
     logger.info("="*60)
-    logger.info("ðŸš€ Serveur Litos Immobilier dÃ©marrÃ©")
-    logger.info(f"ðŸ“ URL : http://0.0.0.0:5000")
-    logger.info(f"ðŸ“‹ ModÃ¨le IA : {MODEL}")
-    logger.info(f"ðŸ“„ Template : {TEMPLATE_PATH}")
-    logger.info(f"ðŸ“Š Limite texte : {MAX_TEXT_LENGTH} caractÃ¨res")
+    logger.info("🚀 Serveur Litos Immobilier démarré")
+    logger.info(f"📍 URL : http://0.0.0.0:5000")
+    logger.info(f"📋 Modèle IA : {MODEL}")
+    logger.info(f"📄 Template : {TEMPLATE_PATH}")
+    logger.info(f"📊 Limite texte : {MAX_TEXT_LENGTH} caractères")
     
     # Afficher les infos du GPU
     if GPU_INFO.get("gpu_available"):
-        logger.info("ðŸŽ® GPU NVIDIA dÃ©tectÃ© :")
+        logger.info("🎮 GPU NVIDIA détecté :")
         for line in GPU_INFO.get("gpu_info", "").split('\n'):
             if line.strip():
                 logger.info(f"   {line}")
     else:
-        logger.warning(f"âš ï¸  {GPU_INFO.get('gpu_info', 'GPU non dÃ©tectÃ©')}")
+        logger.warning(f"⚠️  {GPU_INFO.get('gpu_info', 'GPU non détecté')}")
     
     logger.info("="*60)
     app.run(host='0.0.0.0', port=5000, debug=False)

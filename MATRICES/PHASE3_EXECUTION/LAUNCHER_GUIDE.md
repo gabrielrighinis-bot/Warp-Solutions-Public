@@ -1,37 +1,37 @@
-﻿# ðŸš€ Guide Launcher WARP - Desktop Shortcut
+# 🚀 Guide Launcher WARP - Desktop Shortcut
 
 ## Objectif
-CrÃ©er un raccourci sur le bureau qui lance le serveur et l'interface d'un seul clic.
+Créer un raccourci sur le bureau qui lance le serveur et l'interface d'un seul clic.
 
 ---
 
-## Fichiers CrÃ©Ã©s
+## Fichiers Créés
 
-### 1. `launcher.py` (ContrÃ´leur principal)
-Lance simultanÃ©ment:
-- **Serveur** (http://localhost:5000) dans une fenÃªtre console
-- **Interface** (CustomTkinter GUI) dans une deuxiÃ¨me fenÃªtre
+### 1. `launcher.py` (Contrôleur principal)
+Lance simultanément:
+- **Serveur** (http://localhost:5000) dans une fenêtre console
+- **Interface** (CustomTkinter GUI) dans une deuxième fenêtre
 
-**FonctionnalitÃ©s:**
-- DÃ©marre serveur d'abord (attend 3s)
-- Puis dÃ©marre interface
+**Fonctionnalités:**
+- Démarre serveur d'abord (attend 3s)
+- Puis démarre interface
 - Logs de progression
 - Gestion d'erreurs
 
 ### 2. `LANCER_WARP.bat` (Batch launcher)
 Wrapper batch qui:
-- ExÃ©cute `launcher.py`
+- Exécute `launcher.py`
 - Affiche messages de statut
 - Compatible Windows CMD
 
-### 3. `create_shortcut.bat` (CrÃ©ation du raccourci)
+### 3. `create_shortcut.bat` (Création du raccourci)
 Script qui:
-- CrÃ©e raccourci `WARP.lnk` sur le bureau
+- Crée raccourci `WARP.lnk` sur le bureau
 - Pointe vers `LANCER_WARP.bat`
-- Utilise icÃ´ne `assets/WARP_launcher_icon.png`
-- DirectoryDÃ©marrage: projet root
+- Utilise icône `assets/WARP_launcher_icon.png`
+- DirectoryDémarrage: projet root
 
-### 4. `assets/WARP_launcher_icon.png` (IcÃ´ne)
+### 4. `assets/WARP_launcher_icon.png` (Icône)
 Logo WARP bleu + blanc avec lightning bolt
 - 256x256 pixels PNG
 - Professional look
@@ -39,21 +39,21 @@ Logo WARP bleu + blanc avec lightning bolt
 
 ---
 
-## ðŸŽ¯ COMMENT L'UTILISER
+## 🎯 COMMENT L'UTILISER
 
-### MÃ©thode 1: CrÃ©ation Automatique du Raccourci (RECOMMANDÃ‰E)
+### Méthode 1: Création Automatique du Raccourci (RECOMMANDÉE)
 
-**Ã‰tape 1**: Double-clic sur `create_shortcut.bat`
+**Étape 1**: Double-clic sur `create_shortcut.bat`
 ```
-Cela crÃ©era automatiquement le raccourci sur votre bureau
-```
-
-**Ã‰tape 2**: Chercher `WARP` sur le bureau
-```
-Vous verrez un raccourci avec l'icÃ´ne bleu WARP
+Cela créera automatiquement le raccourci sur votre bureau
 ```
 
-**Ã‰tape 3**: Double-clic sur `WARP`
+**Étape 2**: Chercher `WARP` sur le bureau
+```
+Vous verrez un raccourci avec l'icône bleu WARP
+```
+
+**Étape 3**: Double-clic sur `WARP`
 ```
 Lance automatiquement:
 - Console 1: Serveur (http://localhost:5000)
@@ -62,33 +62,33 @@ Lance automatiquement:
 
 ---
 
-### MÃ©thode 2: CrÃ©ation Manuelle du Raccourci
+### Méthode 2: Création Manuelle du Raccourci
 
-**Ã‰tape 1**: Naviguer au dossier projet
+**Étape 1**: Naviguer au dossier projet
 ```
 C:\Users\[VotreNom]\Desktop\WARP_SW\project_WARP
 ```
 
-**Ã‰tape 2**: CrÃ©er raccourci vers `LANCER_WARP.bat`
+**Étape 2**: Créer raccourci vers `LANCER_WARP.bat`
 ```
-Clic-droit -> CrÃ©er raccourci
-```
-
-**Ã‰tape 3**: Changer icÃ´ne
-```
-Clic-droit raccourci -> PropriÃ©tÃ©s
--> Changer d'icÃ´ne
--> Naviguer Ã  assets/WARP_launcher_icon.png
+Clic-droit -> Créer raccourci
 ```
 
-**Ã‰tape 4**: DÃ©placer vers Bureau
+**Étape 3**: Changer icône
+```
+Clic-droit raccourci -> Propriétés
+-> Changer d'icône
+-> Naviguer à assets/WARP_launcher_icon.png
+```
+
+**Étape 4**: Déplacer vers Bureau
 ```
 Couper-Coller vers C:\Users\[VotreNom]\Desktop
 ```
 
 ---
 
-### MÃ©thode 3: Lancer Direct depuis Terminal
+### Méthode 3: Lancer Direct depuis Terminal
 
 **PowerShell:**
 ```powershell
@@ -104,88 +104,88 @@ LANCER_WARP.bat
 
 ---
 
-## ðŸ“Š Flux d'ExÃ©cution
+## 📊 Flux d'Exécution
 
 ```
 Utilisateur double-clic "WARP" sur Bureau
-        â†“
-        LANCER_WARP.bat exÃ©cutÃ©
-        â†“
-        launcher.py dÃ©marre
-        â†“
-    â”Œâ”€â”€â”€â”´â”€â”€â”€â”
-    â†“       â†“
+        ↓
+        LANCER_WARP.bat exécuté
+        ↓
+        launcher.py démarre
+        ↓
+    ┌───┴───┐
+    ↓       ↓
 Serveur  Interface
 (Console1) (Console2)
-    â†“       â†“
+    ↓       ↓
     localhost:5000
     Flask API
     Queue, Generate, etc.
-    â†“
+    ↓
 GUI CustomTkinter
 Menu: Accueil, Brochures, Queue, Settings
 ```
 
 ---
 
-## ðŸ”§ Configuration
+## 🔧 Configuration
 
 ### Ports
 - **Serveur**: http://localhost:5000 (fixe)
 - **Interface**: GUI natif (pas web)
 
 ### Chemins
-- **Projet root**: DÃ©tectÃ© automatiquement depuis `launcher.py`
+- **Projet root**: Détecté automatiquement depuis `launcher.py`
 - **Serveur**: `src/backend/serveur.py`
 - **Interface**: `src/frontend/interface.py`
 
-### ModÃ¨le IA
+### Modèle IA
 - **Actuellement**: llama3.2-vision (voir config.json)
 - **Changeable via**: env var ou config.json
 
 ---
 
-## ðŸš¨ Troubleshooting
+## 🚨 Troubleshooting
 
-### ProblÃ¨me: "Python not found"
+### Problème: "Python not found"
 **Solution**: 
-- VÃ©rifiez que Python 3.10+ est dans PATH
+- Vérifiez que Python 3.10+ est dans PATH
 - Ou modifiez `LANCER_WARP.bat` pour utiliser chemin complet Python
 
-### ProblÃ¨me: "Erreur dÃ©marrage serveur"
-**VÃ©rifier**:
-- Flask est installÃ©: `pip install flask`
-- Ollama est en cours d'exÃ©cution: `ollama serve`
+### Problème: "Erreur démarrage serveur"
+**Vérifier**:
+- Flask est installé: `pip install flask`
+- Ollama est en cours d'exécution: `ollama serve`
 - Port 5000 libre: `netstat -an | find "5000"`
 
-### ProblÃ¨me: "Interface ne s'affiche pas"
-**VÃ©rifier**:
-- CustomTkinter installÃ©: `pip install customtkinter`
+### Problème: "Interface ne s'affiche pas"
+**Vérifier**:
+- CustomTkinter installé: `pip install customtkinter`
 - Affichage disponible (pas en SSH)
-- Pas de fond d'Ã©cran 3D interfering
+- Pas de fond d'écran 3D interfering
 
-### ProblÃ¨me: Raccourci ne lance rien
+### Problème: Raccourci ne lance rien
 **Solution**:
-- VÃ©rifier chemin batch dans propriÃ©tÃ©s raccourci
+- Vérifier chemin batch dans propriétés raccourci
 - Double-clic sur `LANCER_WARP.bat` directement (test)
-- VÃ©rifier permissions dossier projet
+- Vérifier permissions dossier projet
 
 ---
 
-## ðŸ“ Personnalisation
+## 📝 Personnalisation
 
-### Changer le Texte de DÃ©marrage
-Ã‰diter `LANCER_WARP.bat`:
+### Changer le Texte de Démarrage
+Éditer `LANCER_WARP.bat`:
 ```batch
-echo Mon Message PersonnalisÃ©
+echo Mon Message Personnalisé
 ```
 
-### Changer l'IcÃ´ne
+### Changer l'Icône
 1. Remplacer `assets/WARP_launcher_icon.png`
-2. RecrÃ©er raccourci avec `create_shortcut.bat`
+2. Recréer raccourci avec `create_shortcut.bat`
 
-### Ajouter ParamÃ¨tres au Launcher
-Ã‰diter `launcher.py`, section `server_process = subprocess.Popen(...)`:
+### Ajouter Paramètres au Launcher
+Éditer `launcher.py`, section `server_process = subprocess.Popen(...)`:
 ```python
 # Ajouter environment variables
 env = os.environ.copy()
@@ -195,58 +195,58 @@ env['OLLAMA_MODEL'] = 'llama3.2-vision'
 
 ---
 
-## âœ… VÃ©rification
+## ✅ Vérification
 
-Avant de dÃ©ployer le raccourci, tester manuellement:
+Avant de déployer le raccourci, tester manuellement:
 
-**Test 1**: ExÃ©cuter batch
+**Test 1**: Exécuter batch
 ```
 Double-clic LANCER_WARP.bat
-Devrait voir deux consoles dÃ©marrer
-Ctrl+C pour arrÃªter
+Devrait voir deux consoles démarrer
+Ctrl+C pour arrêter
 ```
 
-**Test 2**: ExÃ©cuter Python direct
+**Test 2**: Exécuter Python direct
 ```
 python launcher.py
-MÃªme comportement que test 1
+Même comportement que test 1
 ```
 
-**Test 3**: CrÃ©er raccourci
+**Test 3**: Créer raccourci
 ```
-ExÃ©cuter create_shortcut.bat
-VÃ©rifier WARP.lnk apparaÃ®t sur bureau
+Exécuter create_shortcut.bat
+Vérifier WARP.lnk apparaît sur bureau
 Double-clic -> fonctionne
 ```
 
 ---
 
-## ðŸŽ¯ RÃ©sumÃ© d'Utilisation
+## 🎯 Résumé d'Utilisation
 
 ```
-1. ExÃ©cuter:    create_shortcut.bat
-2. Attendre:    SuccÃ¨s message
+1. Exécuter:    create_shortcut.bat
+2. Attendre:    Succès message
 3. Chercher:    WARP sur bureau
 4. Double-clic: Lance tout automatiquement
-5. Profiter!    Serveur + Interface prÃªts
+5. Profiter!    Serveur + Interface prêts
 ```
 
-**C'est tout!** Un raccourci = dÃ©marrage complet en 1 click.
+**C'est tout!** Un raccourci = démarrage complet en 1 click.
 
 ---
 
-## ðŸ“‹ Fichiers CrÃ©Ã©s/ModifiÃ©s
+## 📋 Fichiers Créés/Modifiés
 
-| Fichier | Type | RÃ´le |
+| Fichier | Type | Rôle |
 |---------|------|------|
-| `launcher.py` | NOUVEAU | ContrÃ´leur principal (Python) |
+| `launcher.py` | NOUVEAU | Contrôleur principal (Python) |
 | `LANCER_WARP.bat` | NOUVEAU | Wrapper batch |
-| `create_shortcut.bat` | NOUVEAU | CrÃ©ation raccourci |
-| `assets/WARP_launcher_icon.png` | NOUVEAU | IcÃ´ne bureau |
+| `create_shortcut.bat` | NOUVEAU | Création raccourci |
+| `assets/WARP_launcher_icon.png` | NOUVEAU | Icône bureau |
 
 ---
 
 **Version**: 1.0  
-**CrÃ©Ã©**: 2026-05-05  
-**TestÃ© sur**: Windows 10/11, Python 3.10+
+**Créé**: 2026-05-05  
+**Testé sur**: Windows 10/11, Python 3.10+
 

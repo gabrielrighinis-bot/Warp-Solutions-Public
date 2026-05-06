@@ -1,7 +1,7 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
-Script d'orchestration WARP Build - CrÃ©e les builds Windows et macOS
-Lance les scripts de build appropriÃ©s selon la plateforme
+Script d'orchestration WARP Build - Crée les builds Windows et macOS
+Lance les scripts de build appropriés selon la plateforme
 """
 
 import os
@@ -36,19 +36,19 @@ CONFIG = load_config()
 VERSION = CONFIG.get("app_version", "1.0.0")
 APP_NAME = "WARP"
 
-print("ðŸš€ WARP Master Build Script")
+print("🚀 WARP Master Build Script")
 print("="*70)
 print(f"Version: {VERSION}")
 print(f"Platform: {sys.platform}")
 print("="*70)
 
 # ============================================================================
-# Ã‰TAPE 1: VALIDATION
+# ÉTAPE 1: VALIDATION
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 1: Validation...")
+print("\n✓ ÉTAPE 1: Validation...")
 
-# VÃ©rifier les fichiers essentiels
+# Vérifier les fichiers essentiels
 required_files = [
     PROJECT_ROOT / "config" / "config.json",
     PROJECT_ROOT / "src" / "frontend" / "interface.py",
@@ -58,18 +58,18 @@ required_files = [
 
 for file in required_files:
     if file.exists():
-        print(f"  âœ“ {file.relative_to(PROJECT_ROOT)}")
+        print(f"  ✓ {file.relative_to(PROJECT_ROOT)}")
     else:
-        print(f"  âœ— {file.relative_to(PROJECT_ROOT)} MANQUANT")
+        print(f"  ✗ {file.relative_to(PROJECT_ROOT)} MANQUANT")
         sys.exit(1)
 
-print("  âœ“ Tous les fichiers requis prÃ©sents")
+print("  ✓ Tous les fichiers requis présents")
 
 # ============================================================================
-# Ã‰TAPE 2: NETTOYER LES ANCIENS BUILDS
+# ÉTAPE 2: NETTOYER LES ANCIENS BUILDS
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 2: Nettoyage des anciens builds...")
+print("\n✓ ÉTAPE 2: Nettoyage des anciens builds...")
 
 for directory in [DIST_DIR, BUILD_DIR]:
     if directory.exists():
@@ -81,15 +81,15 @@ DIST_DIR.mkdir(parents=True, exist_ok=True)
 BUILD_DIR.mkdir(parents=True, exist_ok=True)
 
 # ============================================================================
-# Ã‰TAPE 3: LANCER LES BUILDS APPROPRIÃ‰S
+# ÉTAPE 3: LANCER LES BUILDS APPROPRIÉS
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 3: Lancement des builds...")
+print("\n✓ ÉTAPE 3: Lancement des builds...")
 
 builds_to_run = []
 
-# Build Windows (toutes les plateformes peuvent crÃ©er un .exe pour Windows)
-if True:  # Toujours crÃ©er le build Windows
+# Build Windows (toutes les plateformes peuvent créer un .exe pour Windows)
+if True:  # Toujours créer le build Windows
     builds_to_run.append(("Windows", SCRIPT_DIR / "build-windows.py"))
 
 # Build macOS (seulement sur macOS pour l'app bundle)
@@ -99,7 +99,7 @@ if sys.platform == "darwin":
 build_results = {}
 
 for platform_name, build_script in builds_to_run:
-    print(f"\nðŸ”¨ Compilation pour {platform_name}...")
+    print(f"\n🔨 Compilation pour {platform_name}...")
     print(f"   Script: {build_script.name}")
     
     try:
@@ -111,24 +111,24 @@ for platform_name, build_script in builds_to_run:
         )
         
         if result.returncode == 0:
-            print(f"  âœ“ Build {platform_name} rÃ©ussi")
+            print(f"  ✓ Build {platform_name} réussi")
             build_results[platform_name] = "SUCCESS"
         else:
-            print(f"  âš ï¸  Build {platform_name} partiel (exit code: {result.returncode})")
+            print(f"  ⚠️  Build {platform_name} partiel (exit code: {result.returncode})")
             build_results[platform_name] = "PARTIAL"
     
     except subprocess.TimeoutExpired:
-        print(f"  âœ— Build {platform_name} TIMEOUT (>10 min)")
+        print(f"  ✗ Build {platform_name} TIMEOUT (>10 min)")
         build_results[platform_name] = "TIMEOUT"
     except Exception as e:
-        print(f"  âœ— Build {platform_name} ERROR: {e}")
+        print(f"  ✗ Build {platform_name} ERROR: {e}")
         build_results[platform_name] = "ERROR"
 
 # ============================================================================
-# Ã‰TAPE 4: GÃ‰NÃ‰RER LES CHECKSUMS
+# ÉTAPE 4: GÉNÉRER LES CHECKSUMS
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 4: GÃ©nÃ©ration des checksums...")
+print("\n✓ ÉTAPE 4: Génération des checksums...")
 
 checksums = {}
 
@@ -147,15 +147,15 @@ for file in sorted(DIST_DIR.glob("*")):
                 "sha256": checksum,
                 "size_bytes": file.stat().st_size,
             }
-            print(f"âœ“ {checksum[:16]}...")
+            print(f"✓ {checksum[:16]}...")
         except Exception as e:
-            print(f"âœ— Erreur: {e}")
+            print(f"✗ Erreur: {e}")
 
 # ============================================================================
-# Ã‰TAPE 5: CRÃ‰ER LE MANIFEST GLOBAL
+# ÉTAPE 5: CRÉER LE MANIFEST GLOBAL
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 5: CrÃ©ation du manifest global...")
+print("\n✓ ÉTAPE 5: Création du manifest global...")
 
 global_manifest = {
     "version": VERSION,
@@ -173,13 +173,13 @@ manifest_path = DIST_DIR / "manifest.json"
 with open(manifest_path, 'w') as f:
     json.dump(global_manifest, f, indent=2)
 
-print(f"  âœ“ Manifest crÃ©Ã©: manifest.json")
+print(f"  ✓ Manifest créé: manifest.json")
 
 # ============================================================================
-# Ã‰TAPE 6: CRÃ‰ER LE FICHIER VERSIONS.JSON POUR KDRIVE
+# ÉTAPE 6: CRÉER LE FICHIER VERSIONS.JSON POUR KDRIVE
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 6: CrÃ©ation du fichier versions.json pour Kdrive...")
+print("\n✓ ÉTAPE 6: Création du fichier versions.json pour Kdrive...")
 
 versions_json = {
     "latest": VERSION,
@@ -217,48 +217,48 @@ versions_path = DIST_DIR / "versions.json"
 with open(versions_path, 'w') as f:
     json.dump(versions_json, f, indent=2)
 
-print(f"  âœ“ versions.json crÃ©Ã©: {versions_path.name}")
+print(f"  ✓ versions.json créé: {versions_path.name}")
 
 # ============================================================================
-# RÃ‰SUMÃ‰ FINAL
+# RÉSUMÉ FINAL
 # ============================================================================
 
 print("\n" + "="*70)
-print("âœ… BUILD COMPLET TERMINÃ‰")
+print("✅ BUILD COMPLET TERMINÉ")
 print("="*70)
 
-print(f"\nðŸ“¦ FICHIERS GÃ‰NÃ‰RÃ‰S ({len(checksums)} fichiers):")
+print(f"\n📦 FICHIERS GÉNÉRÉS ({len(checksums)} fichiers):")
 total_size = 0
 for filename, hash_info in checksums.items():
     size_mb = hash_info["size_bytes"] / (1024 * 1024)
     total_size += size_mb
     checksum = hash_info["sha256"][:16] + "..."
-    print(f"  â€¢ {filename:<40} {size_mb:>7.1f} MB  {checksum}")
+    print(f"  • {filename:<40} {size_mb:>7.1f} MB  {checksum}")
 
-print(f"\n  ðŸ“Š Taille totale: {total_size:.1f} MB")
+print(f"\n  📊 Taille totale: {total_size:.1f} MB")
 
-print(f"\nðŸ”¨ RÃ‰SULTAT DES BUILDS:")
+print(f"\n🔨 RÉSULTAT DES BUILDS:")
 for platform, status in build_results.items():
-    icon = "âœ“" if status == "SUCCESS" else "âš ï¸" if status == "PARTIAL" else "âœ—"
+    icon = "✓" if status == "SUCCESS" else "⚠️" if status == "PARTIAL" else "✗"
     print(f"  {icon} {platform:<15} {status}")
 
-print(f"\nðŸ“‹ FICHIERS DE DISTRIBUTION:")
-print(f"  â€¢ manifest.json     - Informations dÃ©taillÃ©es du build")
-print(f"  â€¢ versions.json     - Configuration pour Kdrive (auto-update)")
+print(f"\n📋 FICHIERS DE DISTRIBUTION:")
+print(f"  • manifest.json     - Informations détaillées du build")
+print(f"  • versions.json     - Configuration pour Kdrive (auto-update)")
 
-print(f"\nâœ… PROCHAINES Ã‰TAPES:")
-print(f"  1. VÃ©rifier les fichiers dans: {DIST_DIR}")
-print(f"  2. Tester les exÃ©cutables/apps")
+print(f"\n✅ PROCHAINES ÉTAPES:")
+print(f"  1. Vérifier les fichiers dans: {DIST_DIR}")
+print(f"  2. Tester les exécutables/apps")
 print(f"  3. Uploader vers Kdrive:")
 print(f"     - WARP-setup-{VERSION}.exe (Windows)")
 print(f"     - WARP-{VERSION}.dmg (macOS)")
 print(f"     - versions.json")
-print(f"  4. Mettre Ã  jour config/config.json avec l'URL Kdrive")
+print(f"  4. Mettre à jour config/config.json avec l'URL Kdrive")
 
-print(f"\nðŸ“Œ COMMANDES UTILES:")
-print(f"  â€¢ Voir les fichiers: ls -lah {DIST_DIR}")
-print(f"  â€¢ VÃ©rifier le manifest: cat {DIST_DIR}/manifest.json")
-print(f"  â€¢ Upload vers Kdrive: [Ã  implÃ©menter avec publish-release.py]")
+print(f"\n📌 COMMANDES UTILES:")
+print(f"  • Voir les fichiers: ls -lah {DIST_DIR}")
+print(f"  • Vérifier le manifest: cat {DIST_DIR}/manifest.json")
+print(f"  • Upload vers Kdrive: [à implémenter avec publish-release.py]")
 
 print("\n" + "="*70)
 

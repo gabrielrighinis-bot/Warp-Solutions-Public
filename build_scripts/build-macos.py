@@ -1,6 +1,6 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
-Script de build pour macOS - CrÃ©e une image DMG (.dmg)
+Script de build pour macOS - Crée une image DMG (.dmg)
 Utilise PyInstaller pour compiler interface.py et create-dmg pour le packaging
 """
 
@@ -44,7 +44,7 @@ CONFIG_FILE = PROJECT_ROOT / "config" / "config.json"
 ICON_FILE = ASSETS_DIR / "icon.ico"
 TEMPLATE_FILE = PROJECT_ROOT / "templates" / "template.html"
 
-print("ðŸŽ WARP Build for macOS")
+print("🍎 WARP Build for macOS")
 print("="*70)
 print(f"Version: {VERSION}")
 print(f"App Name: {APP_NAME}")
@@ -52,49 +52,49 @@ print(f"Display Name: {DISPLAY_NAME}")
 print("="*70)
 
 # ============================================================================
-# Ã‰TAPE 1: VÃ‰RIFIER LES DÃ‰PENDANCES
+# ÉTAPE 1: VÉRIFIER LES DÉPENDANCES
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 1: VÃ©rification des dÃ©pendances...")
+print("\n✓ ÉTAPE 1: Vérification des dépendances...")
 
-# VÃ©rifier que nous sommes sur macOS
+# Vérifier que nous sommes sur macOS
 if sys.platform != "darwin":
-    print("âŒ Ce script doit Ãªtre exÃ©cutÃ© sur macOS")
-    print(f"   Plateforme dÃ©tectÃ©e: {sys.platform}")
+    print("❌ Ce script doit être exécuté sur macOS")
+    print(f"   Plateforme détectée: {sys.platform}")
     sys.exit(1)
 
-print("  âœ“ Plateforme: macOS")
+print("  ✓ Plateforme: macOS")
 
-# VÃ©rifier les dÃ©pendances
+# Vérifier les dépendances
 try:
     __import__("PyInstaller")
-    print("  âœ“ PyInstaller installÃ©")
+    print("  ✓ PyInstaller installé")
 except ImportError:
-    print("  âœ— PyInstaller non installÃ©")
+    print("  ✗ PyInstaller non installé")
     print("     Installer: pip install PyInstaller")
     sys.exit(1)
 
-# VÃ©rifier create-dmg
+# Vérifier create-dmg
 create_dmg_path = shutil.which("create-dmg")
 if not create_dmg_path:
-    print("  âš ï¸  create-dmg non trouvÃ©")
+    print("  ⚠️  create-dmg non trouvé")
     print("     Installation: npm install -g create-dmg")
 else:
-    print("  âœ“ create-dmg trouvÃ©")
+    print("  ✓ create-dmg trouvé")
 
-# VÃ©rifier les fichiers source
+# Vérifier les fichiers source
 for name, path in [("config/config.json", CONFIG_FILE), ("src/frontend/interface.py", INTERFACE_FILE)]:
     if path.exists():
-        print(f"  âœ“ {name} trouvÃ©")
+        print(f"  ✓ {name} trouvé")
     else:
-        print(f"  âœ— {name} manquant")
+        print(f"  ✗ {name} manquant")
         sys.exit(1)
 
 # ============================================================================
-# Ã‰TAPE 2: NETTOYER LES ANCIENS BUILDS
+# ÉTAPE 2: NETTOYER LES ANCIENS BUILDS
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 2: Nettoyage des anciens builds...")
+print("\n✓ ÉTAPE 2: Nettoyage des anciens builds...")
 
 for directory in [DIST_DIR, BUILD_DIR]:
     if directory.exists():
@@ -103,15 +103,15 @@ for directory in [DIST_DIR, BUILD_DIR]:
 
 DIST_DIR.mkdir(parents=True, exist_ok=True)
 BUILD_DIR.mkdir(parents=True, exist_ok=True)
-print("  âœ“ RÃ©pertoires de build crÃ©Ã©s")
+print("  ✓ Répertoires de build créés")
 
 # ============================================================================
-# Ã‰TAPE 3: COMPILER AVEC PYINSTALLER
+# ÉTAPE 3: COMPILER AVEC PYINSTALLER
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 3: Compilation avec PyInstaller...")
+print("\n✓ ÉTAPE 3: Compilation avec PyInstaller...")
 
-# CrÃ©er un fichier .icns depuis le PNG (macOS doit le faire)
+# Créer un fichier .icns depuis le PNG (macOS doit le faire)
 # Pour l'instant, utiliser le PNG directement (PyInstaller peut s'adapter)
 
 pyinstaller_args = [
@@ -131,37 +131,37 @@ print(f"  Commande: {' '.join(pyinstaller_args[:5])}...")
 
 try:
     result = subprocess.run(pyinstaller_args, check=True, capture_output=False)
-    print("  âœ“ Compilation rÃ©ussie")
+    print("  ✓ Compilation réussie")
 except subprocess.CalledProcessError as e:
-    print(f"  âœ— Erreur de compilation: {e}")
+    print(f"  ✗ Erreur de compilation: {e}")
     sys.exit(1)
 except Exception as e:
-    print(f"  âœ— Erreur: {e}")
+    print(f"  ✗ Erreur: {e}")
     sys.exit(1)
 
-# VÃ©rifier que l'app bundle a Ã©tÃ© crÃ©Ã©
+# Vérifier que l'app bundle a été créé
 app_bundle = DIST_DIR / f"{APP_NAME}.app"
 if not app_bundle.exists():
-    print(f"  âœ— Erreur: {app_bundle} non crÃ©Ã©")
+    print(f"  ✗ Erreur: {app_bundle} non créé")
     sys.exit(1)
 
 bundle_size_mb = sum(f.stat().st_size for f in app_bundle.rglob('*')) / (1024 * 1024)
-print(f"  âœ“ App Bundle crÃ©Ã©: {app_bundle.name} ({bundle_size_mb:.1f} MB)")
+print(f"  ✓ App Bundle créé: {app_bundle.name} ({bundle_size_mb:.1f} MB)")
 
 # ============================================================================
-# Ã‰TAPE 4: CRÃ‰ER L'IMAGE DMG
+# ÉTAPE 4: CRÉER L'IMAGE DMG
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 4: CrÃ©ation de l'image DMG...")
+print("\n✓ ÉTAPE 4: Création de l'image DMG...")
 
 if not create_dmg_path:
-    print("  âš ï¸  create-dmg non installÃ© - DMG non crÃ©Ã©")
-    print("     Pour crÃ©er le DMG, installer: npm install -g create-dmg")
+    print("  ⚠️  create-dmg non installé - DMG non créé")
+    print("     Pour créer le DMG, installer: npm install -g create-dmg")
 else:
     try:
         dmg_path = DIST_DIR / f"{APP_NAME}-{VERSION}.dmg"
         
-        # CrÃ©er le DMG avec create-dmg
+        # Créer le DMG avec create-dmg
         cmd = [
             "create-dmg",
             "--volname", f"{DISPLAY_NAME}",
@@ -180,19 +180,19 @@ else:
         
         if dmg_path.exists():
             dmg_size_mb = dmg_path.stat().st_size / (1024 * 1024)
-            print(f"  âœ“ Image DMG crÃ©Ã©e: {dmg_path.name} ({dmg_size_mb:.1f} MB)")
+            print(f"  ✓ Image DMG créée: {dmg_path.name} ({dmg_size_mb:.1f} MB)")
         else:
-            print(f"  âœ— Image DMG non crÃ©Ã©e")
+            print(f"  ✗ Image DMG non créée")
     except subprocess.CalledProcessError as e:
-        print(f"  âš ï¸  Erreur create-dmg: {e.stderr[:200]}")
+        print(f"  ⚠️  Erreur create-dmg: {e.stderr[:200]}")
     except Exception as e:
-        print(f"  âš ï¸  Erreur: {e}")
+        print(f"  ⚠️  Erreur: {e}")
 
 # ============================================================================
-# Ã‰TAPE 5: CRÃ‰ER LE MANIFEST
+# ÉTAPE 5: CRÉER LE MANIFEST
 # ============================================================================
 
-print("\nâœ“ Ã‰TAPE 5: CrÃ©ation du manifest...")
+print("\n✓ ÉTAPE 5: Création du manifest...")
 
 manifest = {
     "version": VERSION,
@@ -207,7 +207,7 @@ manifest = {
     }
 }
 
-# Ajouter DMG si crÃ©Ã©
+# Ajouter DMG si créé
 dmg_path = DIST_DIR / f"{APP_NAME}-{VERSION}.dmg"
 if dmg_path.exists():
     dmg_size_mb = dmg_path.stat().st_size / (1024 * 1024)
@@ -221,33 +221,33 @@ manifest_path = DIST_DIR / "manifest.json"
 with open(manifest_path, 'w') as f:
     json.dump(manifest, f, indent=2)
 
-print(f"  âœ“ Manifest crÃ©Ã©: {manifest_path.name}")
+print(f"  ✓ Manifest créé: {manifest_path.name}")
 
 # ============================================================================
-# RÃ‰SUMÃ‰
+# RÉSUMÉ
 # ============================================================================
 
 print("\n" + "="*70)
-print("âœ… BUILD macOS TERMINÃ‰")
+print("✅ BUILD macOS TERMINÉ")
 print("="*70)
 
-print(f"\nðŸ“¦ Fichiers gÃ©nÃ©rÃ©s:")
+print(f"\n📦 Fichiers générés:")
 for file in sorted(DIST_DIR.glob("*")):
     if file.is_file():
         size = file.stat().st_size / 1024
-        print(f"  â€¢ {file.name} ({size:.1f} KB)")
+        print(f"  • {file.name} ({size:.1f} KB)")
     elif file.is_dir():
         size = sum(f.stat().st_size for f in file.rglob('*')) / (1024 * 1024)
-        print(f"  â€¢ {file.name}/ ({size:.1f} MB)")
+        print(f"  • {file.name}/ ({size:.1f} MB)")
 
-print("\nâš ï¸  NOTES macOS:")
-print("  â€¢ Ã€ la premiÃ¨re utilisation, macOS demandera de vÃ©rifier l'app (Gatekeeper)")
-print("  â€¢ Pour Ã©viter cela, signer l'app avec codesign (optionnel)")
-print("  â€¢ Pour crÃ©er le DMG, s'assurer que create-dmg est installÃ©")
+print("\n⚠️  NOTES macOS:")
+print("  • À la première utilisation, macOS demandera de vérifier l'app (Gatekeeper)")
+print("  • Pour éviter cela, signer l'app avec codesign (optionnel)")
+print("  • Pour créer le DMG, s'assurer que create-dmg est installé")
 
-print("\nðŸ“‹ Prochaines Ã©tapes:")
+print("\n📋 Prochaines étapes:")
 print(f"  1. Tester l'app: {app_bundle.name}")
-print(f"  2. CrÃ©er l'image DMG si nÃ©cessaire")
+print(f"  2. Créer l'image DMG si nécessaire")
 print(f"  3. Uploader vers Kdrive pour la distribution")
 
 print("\n" + "="*70)

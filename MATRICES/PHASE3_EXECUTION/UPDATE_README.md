@@ -1,149 +1,149 @@
-﻿# Auto-Update WARP - Documentation ComplÃ¨te
+# Auto-Update WARP - Documentation Complète
 
-## ðŸŽ¯ RÃ©ponse Ã  Votre Question
+## 🎯 Réponse à Votre Question
 
 **Q:** "Y a-t-il une autre solution que Kdrive pour l'instant ? Solution qui me permettra de migrer plus tard ?"
 
-**A:** âœ… **OUI!** Nous avons crÃ©Ã© un systÃ¨me 100% flexible qui:
+**A:** ✅ **OUI!** Nous avons créé un système 100% flexible qui:
 
-1. âœ… **Fonctionne SANS Kdrive**
-2. âœ… **Supporte 4 backends** (Local HTTP, GitHub, GitLab, AWS S3)
-3. âœ… **Permet de migrer facilement** en changeant juste `config.json`
-4. âœ… **ZÃ©ro downtime** pour les utilisateurs pendant la migration
-5. âœ… **PrÃªt pour production** dÃ¨s maintenant
+1. ✅ **Fonctionne SANS Kdrive**
+2. ✅ **Supporte 4 backends** (Local HTTP, GitHub, GitLab, AWS S3)
+3. ✅ **Permet de migrer facilement** en changeant juste `config.json`
+4. ✅ **Zéro downtime** pour les utilisateurs pendant la migration
+5. ✅ **Prêt pour production** dès maintenant
 
 ---
 
-## ðŸ“š Documentation Disponible
+## 📚 Documentation Disponible
 
-### ðŸš€ Pour Commencer Rapidement (5 minutes)
+### 🚀 Pour Commencer Rapidement (5 minutes)
 
 **Fichier:** `UPDATE_QUICK_START.md`
 
 Contient:
-- Setup Local HTTP en 5 Ã©tapes
-- CrÃ©er first release
+- Setup Local HTTP en 5 étapes
+- Créer first release
 - Tester auto-update
-- Checklists de dÃ©ploiement
+- Checklists de déploiement
 
-ðŸ‘‰ **Commencez par celui-ci si vous Ãªtes impatient!**
+👉 **Commencez par celui-ci si vous êtes impatient!**
 
 ---
 
-### ðŸ“– Pour Naviguer la Documentation
+### 📖 Pour Naviguer la Documentation
 
 **Fichier:** `UPDATE_INDEX.md`
 
 Contient:
 - Guide par profil (Developer, Manager, Architect, Security)
-- Parcours recommandÃ©s
+- Parcours recommandés
 - Guide par question
 - Checklist par jour
 
-ðŸ‘‰ **Utilisez celui-ci pour trouver ce que vous cherchez**
+👉 **Utilisez celui-ci pour trouver ce que vous cherchez**
 
 ---
 
-### ðŸŽ“ Pour Comprendre L'Architecture
+### 🎓 Pour Comprendre L'Architecture
 
 **Fichier:** `UPDATE_ARCHITECTURE.md`
 
 Contient:
 - Diagrammes d'architecture
-- Flux de vÃ©rification d'update
-- Flux de dÃ©ploiement
+- Flux de vérification d'update
+- Flux de déploiement
 - Migration sans downtime
 - Ajout de nouveaux backends
 
-ðŸ‘‰ **Lisez si vous voulez comprendre le design**
+👉 **Lisez si vous voulez comprendre le design**
 
 ---
 
-### ðŸ“‹ Pour Choisir Le Bon Backend
+### 📋 Pour Choisir Le Bon Backend
 
 **Fichier:** `UPDATE_BACKENDS_COMPARISON.md`
 
 Contient:
 - Tableau comparatif (5 backends)
-- Matrice de sÃ©lection par profil
-- Cas d'usage dÃ©taillÃ©s
+- Matrice de sélection par profil
+- Cas d'usage détaillés
 - Plan d'action progressif
-- Checklist de dÃ©cision
+- Checklist de décision
 
-ðŸ‘‰ **Consultez pour dÃ©cider quel backend utiliser**
+👉 **Consultez pour décider quel backend utiliser**
 
 ---
 
-### ðŸ“š Pour Tous Les DÃ©tails
+### 📚 Pour Tous Les Détails
 
 **Fichier:** `UPDATE_BACKENDS_GUIDE.md`
 
 Contient:
 - Configuration de chaque backend
-- Avantages et inconvÃ©nients
-- Ã‰tapes dÃ©taillÃ©es par backend
-- DÃ©pannage complet
+- Avantages et inconvénients
+- Étapes détaillées par backend
+- Dépannage complet
 - FAQ
 
-ðŸ‘‰ **RÃ©fÃ©rence complÃ¨te de tous les backends**
+👉 **Référence complète de tous les backends**
 
 ---
 
-### ðŸ’» Pour Des Exemples Pratiques
+### 💻 Pour Des Exemples Pratiques
 
 **Fichier:** `UPDATE_BACKENDS_EXAMPLES.md`
 
 Contient:
 - 5 configurations exemple (Local, GitHub, GitLab, VPS, S3)
-- Scripts de dÃ©ploiement prÃªts Ã  utiliser
-- Commandes shell Ã  copier-coller
+- Scripts de déploiement prêts à utiliser
+- Commandes shell à copier-coller
 - Structure de fichiers
 - Automatisation
 
-ðŸ‘‰ **Copiez-collez et adaptez pour votre cas**
+👉 **Copiez-collez et adaptez pour votre cas**
 
 ---
 
-## ðŸŽ¯ Parcours RecommandÃ©
+## 🎯 Parcours Recommandé
 
-### Si Vous ÃŠtes PressÃ© â±ï¸
+### Si Vous Êtes Pressé ⏱️
 
 1. Lire: `UPDATE_QUICK_START.md` (5 min)
-2. ExÃ©cuter: Local HTTP setup (5 min)
+2. Exécuter: Local HTTP setup (5 min)
 3. Tester: Auto-update (10 min)
-4. Vous avez: Un systÃ¨me opÃ©rationnel!
+4. Vous avez: Un système opérationnel!
 
 **Total: 20 minutes**
 
 ---
 
-### Si Vous Voulez Bien Faire ðŸŽ“
+### Si Vous Voulez Bien Faire 🎓
 
 1. Lire: `UPDATE_BACKENDS_COMPARISON.md` (15 min)
 2. Lire: `UPDATE_QUICK_START.md` (5 min)
-3. ImplÃ©menter: Local HTTP (10 min)
+3. Implémenter: Local HTTP (10 min)
 4. Tester: Auto-update (10 min)
 5. Lire: `UPDATE_BACKENDS_GUIDE.md` - partie choisie (20 min)
-6. Vous avez: Vision complÃ¨te + systÃ¨me opÃ©rationnel
+6. Vous avez: Vision complète + système opérationnel
 
 **Total: 60 minutes**
 
 ---
 
-### Si Vous ÃŠtes Architecte ðŸ—ï¸
+### Si Vous Êtes Architecte 🏗️
 
 1. Lire: `UPDATE_ARCHITECTURE.md` (30 min)
 2. Lire: `UPDATE_BACKENDS_COMPARISON.md` (20 min)
 3. Lire: `UPDATE_BACKENDS_GUIDE.md` (30 min)
 4. Planifier: Migration progressive (30 min)
-5. ImplÃ©menter: Phase 1 (60 min)
-6. Vous avez: Vision technique + plan stratÃ©gique
+5. Implémenter: Phase 1 (60 min)
+6. Vous avez: Vision technique + plan stratégique
 
 **Total: ~2.5 heures**
 
 ---
 
-## ðŸ”„ Migration Progressive (RecommandÃ©e)
+## 🔄 Migration Progressive (Recommandée)
 
 ### Phase 1: Tests Locaux (Semaine 1)
 
@@ -154,11 +154,11 @@ Backend: **Local HTTP Server**
 2. Copy WARP-setup-1.1.0.exe
 3. python -m http.server 8080
 4. Tester auto-update
-5. âœ… SystÃ¨me opÃ©rationnel
+5. ✅ Système opérationnel
 ```
 
-**DurÃ©e:** 1-2 heures  
-**CoÃ»t:** 0â‚¬  
+**Durée:** 1-2 heures  
+**Coût:** 0€  
 **Risque:** Aucun (local seulement)
 
 ---
@@ -168,45 +168,45 @@ Backend: **Local HTTP Server**
 Backend: **GitHub Releases**
 
 ```
-1. CrÃ©er repo: github.com/new â†’ WARP
+1. Créer repo: github.com/new → WARP
 2. git push + tags
 3. Modifier config.json: type = "github"
 4. Recompiler WARP.exe
-5. CrÃ©er setup 1.1.1
-6. âœ… Utilisateurs reÃ§oivent updates
+5. Créer setup 1.1.1
+6. ✅ Utilisateurs reçoivent updates
 ```
 
-**DurÃ©e:** 1-2 heures  
-**CoÃ»t:** 0â‚¬  
-**BÃ©nÃ©fice:** Professionnel, fiable, versionning intÃ©grÃ©
+**Durée:** 1-2 heures  
+**Coût:** 0€  
+**Bénéfice:** Professionnel, fiable, versionning intégré
 
 ---
 
-### Phase 3: ScalabilitÃ© (Semaine 6+)
+### Phase 3: Scalabilité (Semaine 6+)
 
 Backend: **AWS S3** (optionnel, si besoin)
 
 ```
-1. CrÃ©er bucket S3
+1. Créer bucket S3
 2. Modifier config.json: type = "s3"
 3. Recompiler WARP.exe
-4. âœ… Utilisateurs migrent automatiquement
+4. ✅ Utilisateurs migrent automatiquement
 ```
 
-**DurÃ©e:** 2-3 heures  
-**CoÃ»t:** $5-100/mois  
-**BÃ©nÃ©fice:** CDN global, ultra-performance
+**Durée:** 2-3 heures  
+**Coût:** $5-100/mois  
+**Bénéfice:** CDN global, ultra-performance
 
 ---
 
-## ðŸ’¾ Fichiers ModifiÃ©s
+## 💾 Fichiers Modifiés
 
 ### 1. src/core/updater.py
 
 **Changements:**
-- AjoutÃ© classes abstraites `ReleaseProvider`
-- ImplÃ©mentÃ© `LocalHTTPProvider`, `GitHubProvider`, `GitLabProvider`
-- RefactorisÃ© `WARPUpdater` pour Ãªtre agnostique
+- Ajouté classes abstraites `ReleaseProvider`
+- Implémenté `LocalHTTPProvider`, `GitHubProvider`, `GitLabProvider`
+- Refactorisé `WARPUpdater` pour être agnostique
 
 **Usage:**
 ```python
@@ -230,7 +230,7 @@ if has_update:
 }
 ```
 
-**AprÃ¨s:**
+**Après:**
 ```json
 {
   "release_server": {
@@ -245,103 +245,103 @@ if has_update:
 
 ---
 
-## ðŸš€ Commencer MAINTENANT
+## 🚀 Commencer MAINTENANT
 
-### Ã‰tape 1: Lire la Doc AppropriÃ©e
+### Étape 1: Lire la Doc Appropriée
 
-Choisissez votre point d'entrÃ©e:
+Choisissez votre point d'entrée:
 
 - **Impatient:** `UPDATE_QUICK_START.md`
 - **Prudent:** `UPDATE_INDEX.md`
 - **Architecte:** `UPDATE_ARCHITECTURE.md`
-- **DÃ©cision:** `UPDATE_BACKENDS_COMPARISON.md`
+- **Décision:** `UPDATE_BACKENDS_COMPARISON.md`
 
 ---
 
-### Ã‰tape 2: Choisir Un Backend
+### Étape 2: Choisir Un Backend
 
 Local HTTP Server? GitHub? AWS S3?
 
-â†’ Consultez `UPDATE_BACKENDS_COMPARISON.md` pour dÃ©cider
+→ Consultez `UPDATE_BACKENDS_COMPARISON.md` pour décider
 
 ---
 
-### Ã‰tape 3: ImplÃ©menter
+### Étape 3: Implémenter
 
 Suivez le guide du backend choisi:
 
-â†’ Utilisez `UPDATE_QUICK_START.md` ou `UPDATE_BACKENDS_EXAMPLES.md`
+→ Utilisez `UPDATE_QUICK_START.md` ou `UPDATE_BACKENDS_EXAMPLES.md`
 
 ---
 
-### Ã‰tape 4: Tester
+### Étape 4: Tester
 
-VÃ©rifier que:
+Vérifier que:
 - [ ] Serveur de releases accessible
 - [ ] manifest.json valide
-- [ ] Auto-updater dÃ©tecte les changements
+- [ ] Auto-updater détecte les changements
 - [ ] Notification utilisateur fonctionne
-- [ ] Installation silencieuse rÃ©ussit
-- [ ] RedÃ©marrage automatique fonctionne
+- [ ] Installation silencieuse réussit
+- [ ] Redémarrage automatique fonctionne
 
 ---
 
-### Ã‰tape 5: Deployer
+### Étape 5: Deployer
 
 Notifier vos utilisateurs et monitorer les logs.
 
-**Logs localisÃ©s:**
+**Logs localisés:**
 - Windows: `C:\Users\[user]\AppData\Local\WARP\update.log`
 - macOS: `~/Library/Application Support/WARP/update.log`
 
 ---
 
-## âœ… Checklist Finale
+## ✅ Checklist Finale
 
-Avant de dÃ©ployer:
+Avant de déployer:
 
-- [ ] Backend choisi et testÃ© localement
-- [ ] manifest.json crÃ©ation et validation
-- [ ] Serveur de releases configurÃ©
-- [ ] config.json modifiÃ©
-- [ ] WARP.exe recompilÃ©
-- [ ] Setup crÃ©Ã© et validÃ©
-- [ ] Auto-update testÃ©
-- [ ] Logs consultÃ©s et normaux
-- [ ] Documentation d'Ã©quipe prÃªte
-- [ ] Notificatifs utilisateurs prÃªts
+- [ ] Backend choisi et testé localement
+- [ ] manifest.json création et validation
+- [ ] Serveur de releases configuré
+- [ ] config.json modifié
+- [ ] WARP.exe recompilé
+- [ ] Setup créé et validé
+- [ ] Auto-update testé
+- [ ] Logs consultés et normaux
+- [ ] Documentation d'équipe prête
+- [ ] Notificatifs utilisateurs prêts
 
 ---
 
-## ðŸŽ‰ Vous ÃŠtes PrÃªt!
+## 🎉 Vous Êtes Prêt!
 
 Avec cette solution:
 
-âœ… Vous n'avez **pas besoin de Kdrive**  
-âœ… Vous pouvez **commencer en 5 minutes**  
-âœ… Vous pouvez **migrer Ã  tout moment**  
-âœ… Vous avez **zÃ©ro downtime**  
-âœ… Vous Ãªtes **production-ready**  
+✅ Vous n'avez **pas besoin de Kdrive**  
+✅ Vous pouvez **commencer en 5 minutes**  
+✅ Vous pouvez **migrer à tout moment**  
+✅ Vous avez **zéro downtime**  
+✅ Vous êtes **production-ready**  
 
-**Bon dÃ©ploiement! ðŸš€**
+**Bon déploiement! 🚀**
 
 ---
 
-## ðŸ“ž Questions?
+## 📞 Questions?
 
 Consultez les fichiers correspondants:
 
-- "Comment commencer?" â†’ `UPDATE_QUICK_START.md`
-- "Quel backend choisir?" â†’ `UPDATE_BACKENDS_COMPARISON.md`
-- "Comment Ã§a marche?" â†’ `UPDATE_ARCHITECTURE.md`
-- "Tous les dÃ©tails?" â†’ `UPDATE_BACKENDS_GUIDE.md`
-- "Exemples?" â†’ `UPDATE_BACKENDS_EXAMPLES.md`
-- "Je suis perdu?" â†’ `UPDATE_INDEX.md`
+- "Comment commencer?" → `UPDATE_QUICK_START.md`
+- "Quel backend choisir?" → `UPDATE_BACKENDS_COMPARISON.md`
+- "Comment ça marche?" → `UPDATE_ARCHITECTURE.md`
+- "Tous les détails?" → `UPDATE_BACKENDS_GUIDE.md`
+- "Exemples?" → `UPDATE_BACKENDS_EXAMPLES.md`
+- "Je suis perdu?" → `UPDATE_INDEX.md`
 
 ---
 
-**CrÃ©Ã© le:** 2026-05-06  
+**Créé le:** 2026-05-06  
 **Version:** 1.0  
-**Statut:** âœ… Production-Ready  
+**Statut:** ✅ Production-Ready  
 **Auteur:** WARP Development Team
 

@@ -1,8 +1,8 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 #!/usr/bin/env python3
 """
 WARP Launcher - Start server + interface simultaneously
-DÃ©marre le serveur et l'interface avec une seule commande
+Démarre le serveur et l'interface avec une seule commande
 """
 
 import subprocess
@@ -18,48 +18,48 @@ print("\n" + "="*60)
 print("WARP - I Am Speed Launcher")
 print("="*60 + "\n")
 
-print("[*] DÃ©marrage du serveur et interface...")
+print("[*] Démarrage du serveur et interface...")
 print("[*] Cela prendra quelques secondes...\n")
 
 try:
     # Start server in background
-    print("[1] DÃ©marrage serveur (http://localhost:5000)...")
+    print("[1] Démarrage serveur (http://localhost:5000)...")
     server_process = subprocess.Popen(
         [sys.executable, str(PROJECT_ROOT / "src" / "backend" / "serveur.py")],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NEW_CONSOLE if sys.platform == "win32" else 0
     )
-    print("    [OK] Serveur lancÃ© (PID: {})".format(server_process.pid))
+    print("    [OK] Serveur lancé (PID: {})".format(server_process.pid))
     
     # Wait for server to start
-    print("[2] Attente dÃ©marrage serveur (3 secondes)...")
+    print("[2] Attente démarrage serveur (3 secondes)...")
     time.sleep(3)
     
     # Start interface
-    print("[3] DÃ©marrage interface...")
+    print("[3] Démarrage interface...")
     interface_process = subprocess.Popen(
         [sys.executable, str(PROJECT_ROOT / "src" / "frontend" / "interface.py")],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NEW_CONSOLE if sys.platform == "win32" else 0
     )
-    print("    [OK] Interface lancÃ©e (PID: {})".format(interface_process.pid))
+    print("    [OK] Interface lancée (PID: {})".format(interface_process.pid))
     
     print("\n" + "="*60)
-    print("[SUCCESS] WARP DÃ©marrÃ© avec succÃ¨s!")
+    print("[SUCCESS] WARP Démarré avec succès!")
     print("="*60)
     print("\nServeur: http://localhost:5000")
     print("Interface: CustomTkinter GUI")
-    print("\nFermer cette fenÃªtre pour arrÃªter.\n")
+    print("\nFermer cette fenêtre pour arrêter.\n")
     
     # Wait for both processes
     server_process.wait()
     interface_process.wait()
     
 except Exception as e:
-    print(f"\n[ERROR] Erreur dÃ©marrage: {e}")
-    print("VÃ©rifiez que le serveur et interface.py sont accessibles")
+    print(f"\n[ERROR] Erreur démarrage: {e}")
+    print("Vérifiez que le serveur et interface.py sont accessibles")
     sys.exit(1)
 
 

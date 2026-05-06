@@ -1,4 +1,4 @@
-﻿# WARP Technical Architecture
+# WARP Technical Architecture
 
 ## Overview
 
@@ -14,38 +14,38 @@ WARP (I Am Speed) is a cross-platform desktop application (Windows + macOS) with
 ## System Architecture
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    End User Machine                         â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚                                                             â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
-â”‚  â”‚  WARP GUI Client    â”‚â—„â”€HTTPâ”€â”€â–ºâ”‚  Flask REST Server   â”‚  â”‚
-â”‚  â”‚  (CustomTkinter)   â”‚ :5000   â”‚  (localhost:5000)    â”‚  â”‚
-â”‚  â”‚  - Check updates   â”‚         â”‚  - /api/config       â”‚  â”‚
-â”‚  â”‚  - Analytics log   â”‚         â”‚  - /api/analytics    â”‚  â”‚
-â”‚  â”‚  - User input      â”‚         â”‚  - /health           â”‚  â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜         â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
-â”‚         â–²                                                   â”‚
-â”‚         â”‚                                                   â”‚
-â”‚         â”‚ On startup:                                       â”‚
-â”‚         â”‚ 1. Check updates from Kdrive                      â”‚
-â”‚         â”‚ 2. Log app_start event                            â”‚
-â”‚         â”‚                                                   â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
-â”‚  â”‚          Local Storage (%APPDATA%/WARP)               â”‚  â”‚
-â”‚  â”‚  â”œâ”€ analytics.log (JSON lines)                       â”‚  â”‚
-â”‚  â”‚  â”œâ”€ update.log (timestamped)                         â”‚  â”‚
-â”‚  â”‚  â””â”€ .user_id (anonymous device hash)                â”‚  â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
-â”‚                                                             â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌─────────────────────────────────────────────────────────────┐
+│                    End User Machine                         │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ┌────────────────────┐         ┌──────────────────────┐  │
+│  │  WARP GUI Client    │◄─HTTP──►│  Flask REST Server   │  │
+│  │  (CustomTkinter)   │ :5000   │  (localhost:5000)    │  │
+│  │  - Check updates   │         │  - /api/config       │  │
+│  │  - Analytics log   │         │  - /api/analytics    │  │
+│  │  - User input      │         │  - /health           │  │
+│  └────────────────────┘         └──────────────────────┘  │
+│         ▲                                                   │
+│         │                                                   │
+│         │ On startup:                                       │
+│         │ 1. Check updates from Kdrive                      │
+│         │ 2. Log app_start event                            │
+│         │                                                   │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │          Local Storage (%APPDATA%/WARP)               │  │
+│  │  ├─ analytics.log (JSON lines)                       │  │
+│  │  ├─ update.log (timestamped)                         │  │
+│  │  └─ .user_id (anonymous device hash)                │  │
+│  └──────────────────────────────────────────────────────┘  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
                           â–²
-                          â”‚ On update available:
-                          â”‚ 1. Download .exe/.dmg
-                          â”‚ 2. Verify checksum
-                          â”‚ 3. Run installer
-                          â”‚ 4. Restart app
-                          â”‚
+                          │ On update available:
+                          │ 1. Download .exe/.dmg
+                          │ 2. Verify checksum
+                          │ 3. Run installer
+                          │ 4. Restart app
+                          │
                     Kdrive Releases
                     (versions.json)
 ```
@@ -56,21 +56,21 @@ WARP (I Am Speed) is a cross-platform desktop application (Windows + macOS) with
 
 ```
 src/
-â”œâ”€â”€ backend/
-â”‚   â””â”€â”€ serveur.py          # Flask API server
-â”œâ”€â”€ frontend/
-â”‚   â””â”€â”€ interface.py        # CustomTkinter GUI (main entry point)
-â””â”€â”€ core/
-    â”œâ”€â”€ updater.py          # Auto-update logic
-    â””â”€â”€ analytics.py        # Usage tracking + logging
+├── backend/
+│   └── serveur.py          # Flask API server
+├── frontend/
+│   └── interface.py        # CustomTkinter GUI (main entry point)
+└── core/
+    ├── updater.py          # Auto-update logic
+    └── analytics.py        # Usage tracking + logging
 ```
 
 ### backend/serveur.py
 - **Port**: 0.0.0.0:5000 (all interfaces)
 - **Key Endpoints**:
-  - `GET /api/config` â†’ version, server_ip, server_name
-  - `POST /api/analytics` â†’ receive analytics events
-  - `GET /health` â†’ server status
+  - `GET /api/config` → version, server_ip, server_name
+  - `POST /api/analytics` → receive analytics events
+  - `GET /health` → server status
 - **Logging**: `{APP_DATA}/WARP/server.log`
 
 ### frontend/interface.py
@@ -90,10 +90,10 @@ src/
 ### core/updater.py
 - **Class**: `WARPUpdater`
 - **Key Methods**:
-  - `check_for_updates()` â†’ (bool update_available, str new_version)
-  - `download_update(version)` â†’ str installer_path
-  - `install_update(installer_path)` â†’ bool success
-  - `run_auto_update()` â†’ full workflow
+  - `check_for_updates()` → (bool update_available, str new_version)
+  - `download_update(version)` → str installer_path
+  - `install_update(installer_path)` → bool success
+  - `run_auto_update()` → full workflow
 - **Config Sources** (priority):
   1. `config/config.json` (local)
   2. `%APPDATA%/WARP/config.json` (installed)
@@ -104,15 +104,15 @@ src/
 ### core/analytics.py
 - **Class**: `Analytics`
 - **Events Tracked**:
-  - `app_start` â†’ version, os, platform
-  - `app_close` â†’ session_duration_seconds
-  - `update_available` â†’ old_version, new_version, accepted
-  - `update_started` â†’ version
-  - `update_completed` â†’ version, success, error
-  - `feature_used` â†’ feature_name, metadata
-  - `error` â†’ error_type, message, version
-  - `generation` â†’ model, input_length, output_length, duration_seconds, success
-  - `performance` â†’ operation, duration_ms
+  - `app_start` → version, os, platform
+  - `app_close` → session_duration_seconds
+  - `update_available` → old_version, new_version, accepted
+  - `update_started` → version
+  - `update_completed` → version, success, error
+  - `feature_used` → feature_name, metadata
+  - `error` → error_type, message, version
+  - `generation` → model, input_length, output_length, duration_seconds, success
+  - `performance` → operation, duration_ms
 - **Storage**: JSON lines format, local file
   ```json
   {"timestamp": "2026-05-06T10:30:15Z", "session_id": "abc123", "user_id": "xyz789", "event": "app_start", "version": "1.0.0", "os": "Windows"}
@@ -158,10 +158,10 @@ Located in: `config/config.json` (embedded in executable)
 
 ### build-windows.py
 1. Read version from `config/config.json`
-2. PyInstaller compile `interface.py` â†’ `dist/WARP.exe`
+2. PyInstaller compile `interface.py` → `dist/WARP.exe`
 3. Include `config/config.json`, `templates/template.html` in exe
 4. Generate NSI script from template
-5. NSIS compile â†’ `dist/WARP-setup-{VERSION}.exe` (installer)
+5. NSIS compile → `dist/WARP-setup-{VERSION}.exe` (installer)
 6. Create `manifest.json` with checksums
 
 ### build-macos.py
@@ -185,43 +185,43 @@ Orchestrator:
 
 ```
 App Startup
-    â†“
-    â”œâ”€ MainThread: Setup UI
-    â”‚
-    â”œâ”€ BackgroundThread: Check Updates
-    â”‚    â”œâ”€ GET https://kdrive.../versions.json
-    â”‚    â”œâ”€ Parse remote_version
-    â”‚    â”œâ”€ Compare with local_version
-    â”‚    â”‚
-    â”‚    â”œâ”€ IF remote > local:
-    â”‚    â”‚    â”œâ”€ Log update_available event
-    â”‚    â”‚    â”œâ”€ Display notification
-    â”‚    â”‚    â”‚
-    â”‚    â”‚    â”œâ”€ IF auto_update_enabled:
-    â”‚    â”‚    â”‚    â”œâ”€ Download installer (.exe/.dmg)
-    â”‚    â”‚    â”‚    â”œâ”€ Verify SHA256 checksum
-    â”‚    â”‚    â”‚    â”‚    â”œâ”€ IF valid:
-    â”‚    â”‚    â”‚    â”‚    â”‚    â”œâ”€ Log update_started
-    â”‚    â”‚    â”‚    â”‚    â”‚    â”œâ”€ Run installer (silent)
-    â”‚    â”‚    â”‚    â”‚    â”‚    â”œâ”€ Wait for completion
-    â”‚    â”‚    â”‚    â”‚    â”‚    â”œâ”€ Log update_completed (success=true)
-    â”‚    â”‚    â”‚    â”‚    â”‚    â”œâ”€ Restart app
-    â”‚    â”‚    â”‚    â”‚    â”‚
-    â”‚    â”‚    â”‚    â”‚    â””â”€ ELSE (invalid):
-    â”‚    â”‚    â”‚    â”‚         â”œâ”€ Log error (checksum mismatch)
-    â”‚    â”‚    â”‚    â”‚         â””â”€ Continue with current version
-    â”‚    â”‚    â”‚    â”‚
-    â”‚    â”‚    â”‚    â””â”€ IF download fails:
-    â”‚    â”‚    â”‚         â”œâ”€ Log error (network/404)
-    â”‚    â”‚    â”‚         â””â”€ Continue with current version
-    â”‚    â”‚    â”‚
-    â”‚    â”‚    â””â”€ ELSE (manual):
-    â”‚    â”‚         â””â”€ Show "Update available" button/menu
-    â”‚    â”‚
-    â”‚    â””â”€ IF network error or offline:
-    â”‚         â””â”€ Continue with current version (graceful)
-    â”‚
-    â””â”€ Log app_start event
+    ↓
+    ├─ MainThread: Setup UI
+    │
+    ├─ BackgroundThread: Check Updates
+    │    ├─ GET https://kdrive.../versions.json
+    │    ├─ Parse remote_version
+    │    ├─ Compare with local_version
+    │    │
+    │    ├─ IF remote > local:
+    │    │    ├─ Log update_available event
+    │    │    ├─ Display notification
+    │    │    │
+    │    │    ├─ IF auto_update_enabled:
+    │    │    │    ├─ Download installer (.exe/.dmg)
+    │    │    │    ├─ Verify SHA256 checksum
+    │    │    │    │    ├─ IF valid:
+    │    │    │    │    │    ├─ Log update_started
+    │    │    │    │    │    ├─ Run installer (silent)
+    │    │    │    │    │    ├─ Wait for completion
+    │    │    │    │    │    ├─ Log update_completed (success=true)
+    │    │    │    │    │    ├─ Restart app
+    │    │    │    │    │
+    │    │    │    │    └─ ELSE (invalid):
+    │    │    │    │         ├─ Log error (checksum mismatch)
+    │    │    │    │         └─ Continue with current version
+    │    │    │    │
+    │    │    │    └─ IF download fails:
+    │    │    │         ├─ Log error (network/404)
+    │    │    │         └─ Continue with current version
+    │    │    │
+    │    │    └─ ELSE (manual):
+    │    │         └─ Show "Update available" button/menu
+    │    │
+    │    └─ IF network error or offline:
+    │         └─ Continue with current version (graceful)
+    │
+    └─ Log app_start event
 ```
 
 ---
@@ -283,9 +283,9 @@ Currently no rotation. Recommended to implement:
 ## Testing
 
 See `tests/` folder for automated tests:
-- `test_updater.py` â†’ Version comparison, download, install
-- `test_analytics.py` â†’ Event logging, storage
-- `test_config.py` â†’ Config loading, fallback paths
+- `test_updater.py` → Version comparison, download, install
+- `test_analytics.py` → Event logging, storage
+- `test_config.py` → Config loading, fallback paths
 
 Run tests:
 ```bash

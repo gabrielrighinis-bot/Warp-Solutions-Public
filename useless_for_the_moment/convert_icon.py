@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Convert star speed icon PNG to .ico format with transparency
 """
@@ -28,10 +28,10 @@ try:
     print("[2] Conversion mode RGBA (transparence)...")
     if img.mode != 'RGBA':
         img = img.convert('RGBA')
-    print("    [OK] Mode RGBA activÃ©")
+    print("    [OK] Mode RGBA activé")
     
     # Create multiple sizes for ICO
-    print("[3] CrÃ©ation sizes ICO standards...")
+    print("[3] Création sizes ICO standards...")
     sizes = [(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
     
     icons = []
@@ -47,18 +47,18 @@ try:
         format='ICO',
         sizes=sizes
     )
-    print(f"    [OK] Fichier sauvegardÃ©: {output_ico}")
+    print(f"    [OK] Fichier sauvegardé: {output_ico}")
     
     # Verify
-    print("[5] VÃ©rification...")
+    print("[5] Vérification...")
     if os.path.exists(output_ico):
         size_mb = os.path.getsize(output_ico) / 1024
-        print(f"    [OK] Fichier prÃ©sent ({size_mb:.1f} KB)")
+        print(f"    [OK] Fichier présent ({size_mb:.1f} KB)")
     
     print("\n" + "="*60)
-    print("[SUCCESS] Conversion terminÃ©e!")
+    print("[SUCCESS] Conversion terminée!")
     print("="*60)
-    print(f"\nFichier ICO crÃ©Ã©: {output_ico}")
+    print(f"\nFichier ICO créé: {output_ico}")
     print(f"Transparence: OUI")
     print(f"Tailles incluses: {', '.join([f'{s[0]}x{s[1]}' for s in sizes])}")
     print()

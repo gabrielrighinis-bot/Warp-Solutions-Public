@@ -1,18 +1,18 @@
-﻿# ðŸ“‹ Guide des Matrices de Programmation
+# 📋 Guide des Matrices de Programmation
 
 ## Objectif
 
-Les **matrices de programmation** sont des documents de suivi du contexte et de l'Ã©tat du projet. Elles conservent:
-- L'historique des dÃ©cisions
-- Les tÃ¢ches complÃ©tÃ©es et en cours
-- Les dÃ©pendances et prioritÃ©s
+Les **matrices de programmation** sont des documents de suivi du contexte et de l'état du projet. Elles conservent:
+- L'historique des décisions
+- Les tâches complétées et en cours
+- Les dépendances et priorités
 - Les points bloquants
 - Les validations
 
-Quand tu dis **"lis les matrices"** ou **"consulte la derniÃ¨re matrice"**, je dois:
+Quand tu dis **"lis les matrices"** ou **"consulte la dernière matrice"**, je dois:
 1. Lire ce guide
-2. Lire la matrice la plus rÃ©cente du dossier
-3. RÃ©diger une nouvelle matrice basÃ©e sur l'Ã©tat actuel + tÃ¢ches demandÃ©es
+2. Lire la matrice la plus récente du dossier
+3. Rédiger une nouvelle matrice basée sur l'état actuel + tâches demandées
 
 ---
 
@@ -25,7 +25,7 @@ MATRICE_YYYYMMDD_HHMM.md
 
 Exemple: `MATRICE_20260505_1805.md`
 
-### En-tÃªte (obligatoire)
+### En-tête (obligatoire)
 ```markdown
 # Matrice de Programmation - WARP
 **Date**: 2026-05-05  
@@ -34,51 +34,51 @@ Exemple: `MATRICE_20260505_1805.md`
 **Statut Global**: [INITIAL / IN_PROGRESS / REVIEW / COMPLETE]
 ```
 
-### Sections Ã  inclure
+### Sections à inclure
 
 #### 1. Contexte Actuel
-RÃ©sumÃ© court de l'Ã©tat du projet:
-- Milestones complÃ©tÃ©s
-- Ã‰tat des modules clÃ©s
+Résumé court de l'état du projet:
+- Milestones complétés
+- État des modules clés
 - Blocages connus
 
-#### 2. TÃ¢ches DemandÃ©es
-Ce qui a Ã©tÃ© demandÃ© dans cette session:
-- [ ] TÃ¢che 1
-- [ ] TÃ¢che 2
-- [ ] TÃ¢che 3
+#### 2. Tâches Demandées
+Ce qui a été demandé dans cette session:
+- [ ] Tâche 1
+- [ ] Tâche 2
+- [ ] Tâche 3
 
 #### 3. Plan d'Action
-Ã‰tapes pour accomplir les tÃ¢ches:
-1. Ã‰tape 1
-2. Ã‰tape 2
-3. Ã‰tape 3
+Étapes pour accomplir les tâches:
+1. Étape 1
+2. Étape 2
+3. Étape 3
 
-#### 4. Ã‰tat des Modules
-Tableau rÃ©capitulatif:
-| Module | Statut | ValidÃ© | Notes |
+#### 4. État des Modules
+Tableau récapitulatif:
+| Module | Statut | Validé | Notes |
 |--------|--------|--------|-------|
-| backend | âœ… | OUI | PrÃªt prod |
-| frontend | ðŸ”„ | NON | En intÃ©gration |
+| backend | ✅ | OUI | Prêt prod |
+| frontend | 🔄 | NON | En intégration |
 
 #### 5. Blocages / Risques
-Lister les problÃ¨mes connus:
-- ðŸ”´ **Critique**: ...
-- ðŸŸ¡ **Important**: ...
-- ðŸ”µ **Informatif**: ...
+Lister les problèmes connus:
+- 🔴 **Critique**: ...
+- 🟡 **Important**: ...
+- 🔵 **Informatif**: ...
 
-#### 6. Validations EffectuÃ©es
+#### 6. Validations Effectuées
 ```
-âœ… Linter (no errors)
-âœ… Tests (12/12 passed)
-âœ… Compilation (all OK)
-â³ Build (pending)
+✅ Linter (no errors)
+✅ Tests (12/12 passed)
+✅ Compilation (all OK)
+⏳ Build (pending)
 ```
 
-#### 7. Prochaines Ã‰tapes
-AprÃ¨s cette session:
+#### 7. Prochaines Étapes
+Après cette session:
 - Quoi faire ensuite
-- DÃ©pendances externes
+- Dépendances externes
 - Dates cibles
 
 ---
@@ -93,46 +93,46 @@ AprÃ¨s cette session:
 **Statut Global**: IN_PROGRESS
 
 ## Contexte
-- RÃ©organisation projet: âœ… COMPLETE
-- IntÃ©gration updater: âœ… COMPLETE
-- Documentation release: âœ… COMPLETE
-- Tests: âœ… 12/12 passing
+- Réorganisation projet: ✅ COMPLETE
+- Intégration updater: ✅ COMPLETE
+- Documentation release: ✅ COMPLETE
+- Tests: ✅ 12/12 passing
 
-## TÃ¢ches DemandÃ©es
-- [x] CrÃ©er dossier matrices
-- [x] Ã‰crire guide matrices
-- [ ] CrÃ©er premiÃ¨re matrice
+## Tâches Demandées
+- [x] Créer dossier matrices
+- [x] Écrire guide matrices
+- [ ] Créer première matrice
 
 ## Plan d'Action
-1. CrÃ©er structure dossier
-2. Ã‰crire ce guide
-3. CrÃ©er exemple
+1. Créer structure dossier
+2. Écrire ce guide
+3. Créer exemple
 
 ## Blocages
-Aucun blocage identifiÃ©.
+Aucun blocage identifié.
 
 ## Validations
-âœ… Tous les tests passent
-âœ… Aucune erreur linter
+✅ Tous les tests passent
+✅ Aucune erreur linter
 
-## Prochaines Ã‰tapes
-- CrÃ©er matrice v1.0.1 planning
+## Prochaines Étapes
+- Créer matrice v1.0.1 planning
 - Configurer Kdrive
 - Tester auto-update
 ```
 
 ---
 
-## Quand CrÃ©er une Matrice ?
+## Quand Créer une Matrice ?
 
-CrÃ©e une matrice:
-- [OK] En fin de session (rÃ©sumer ce qui a Ã©tÃ© fait)
-- [OK] Avant de dÃ©marrer gros changement (planifier)
-- [OK] Quand statut change (INITIAL â†’ IN_PROGRESS)
-- [OK] AprÃ¨s validation (tests, build)
+Crée une matrice:
+- [OK] En fin de session (résumer ce qui a été fait)
+- [OK] Avant de démarrer gros changement (planifier)
+- [OK] Quand statut change (INITIAL → IN_PROGRESS)
+- [OK] Après validation (tests, build)
 - [OK] Avant release (checklist finale)
 
-**RAPPEL IMPORTANT**: Aucun emoji dans la matrice elle-mÃªme!
+**RAPPEL IMPORTANT**: Aucun emoji dans la matrice elle-même!
 
 ---
 
@@ -140,47 +140,47 @@ CrÃ©e une matrice:
 
 ```
 MATRICES/                                 # ROOT CHILD - Tout les matrices et rapports
-â”œâ”€â”€ GUIDE_MATRICES.md                    # CE FICHIER
-â”œâ”€â”€ INDEX.md                             # Index de toutes les matrices
-â”œâ”€â”€ LAUNCHER_SUMMARY.md                  # RÃ©sumÃ© launcher
-â”‚
-â”œâ”€â”€ MATRICE_latest/                      # ðŸ“Œ DOSSIER COURANT
-â”‚   â””â”€â”€ MATRICE_20260506_0221.md         # MATRICE ACTIVE UNIQUEMENT
-â”‚
-â”œâ”€â”€ MATRICES_old/                        # ðŸ“¦ ARCHIVES MATRICES EXÃ‰CUTÃ‰ES
-â”‚   â”œâ”€â”€ MATRICE_20260505_1852.md
-â”‚   â”œâ”€â”€ MATRICE_20260505_1850.md
-â”‚   â”œâ”€â”€ MATRICE_20260505_1831.md
-â”‚   â””â”€â”€ ... (max 5 derniÃ¨res conservÃ©es)
-â”‚
-â”œâ”€â”€ RAPPORTS/                            # ðŸ“‹ RAPPORTS D'EXÃ‰CUTION (tests, validations)
-â”‚   â”œâ”€â”€ TEST_REPORT_20260505_1827.md
-â”‚   â”œâ”€â”€ COMPLETION_REPORT.md
-â”‚   â””â”€â”€ VERIFICATION_CORRECTIONS.md
-â”‚
-â”œâ”€â”€ RAPPORTS_PHASE/                      # ðŸ“Š RAPPORTS RÃ‰SUMÃ‰ PAR PHASE
-â”‚   â”œâ”€â”€ RAPPORT_PHASE1_*.md
-â”‚   â”œâ”€â”€ RAPPORT_PHASE2_20260505.md
-â”‚   â””â”€â”€ RAPPORT_PHASE3_*.md              (sera crÃ©Ã© aprÃ¨s Phase 3)
-â”‚
-â””â”€â”€ PHASE3_EXECUTION/                    # ðŸš€ GUIDES OPÃ‰RATIONNELS PHASE 3
-    â”œâ”€â”€ START_HERE_JOUR_J1.md            (DÃ©marrage Phase 3)
-    â”œâ”€â”€ JOUR_J1_QUICK_START.md           (RÃ©sumÃ© rapide)
-    â”œâ”€â”€ CHECKLIST_JOUR_J1.md             (Checklist d'exÃ©cution)
-    â”œâ”€â”€ INDEX_JOUR_J1.md                 (Index Phase 3)
-    â”œâ”€â”€ LAUNCHER_GUIDE.md                (Guide launcher dÃ©taillÃ©)
-    â””â”€â”€ LAUNCHER_README.txt              (Doc launcher - format txt)
+├── GUIDE_MATRICES.md                    # CE FICHIER
+├── INDEX.md                             # Index de toutes les matrices
+├── LAUNCHER_SUMMARY.md                  # Résumé launcher
+│
+├── MATRICE_latest/                      # 📌 DOSSIER COURANT
+│   └── MATRICE_20260506_0221.md         # MATRICE ACTIVE UNIQUEMENT
+│
+├── MATRICES_old/                        # 📦 ARCHIVES MATRICES EXÉCUTÉES
+│   ├── MATRICE_20260505_1852.md
+│   ├── MATRICE_20260505_1850.md
+│   ├── MATRICE_20260505_1831.md
+│   └── ... (max 5 dernières conservées)
+│
+├── RAPPORTS/                            # 📋 RAPPORTS D'EXÉCUTION (tests, validations)
+│   ├── TEST_REPORT_20260505_1827.md
+│   ├── COMPLETION_REPORT.md
+│   └── VERIFICATION_CORRECTIONS.md
+│
+├── RAPPORTS_PHASE/                      # 📊 RAPPORTS RÉSUMÉ PAR PHASE
+│   ├── RAPPORT_PHASE1_*.md
+│   ├── RAPPORT_PHASE2_20260505.md
+│   └── RAPPORT_PHASE3_*.md              (sera créé après Phase 3)
+│
+└── PHASE3_EXECUTION/                    # 🚀 GUIDES OPÉRATIONNELS PHASE 3
+    ├── START_HERE_JOUR_J1.md            (Démarrage Phase 3)
+    ├── JOUR_J1_QUICK_START.md           (Résumé rapide)
+    ├── CHECKLIST_JOUR_J1.md             (Checklist d'exécution)
+    ├── INDEX_JOUR_J1.md                 (Index Phase 3)
+    ├── LAUNCHER_GUIDE.md                (Guide launcher détaillé)
+    └── LAUNCHER_README.txt              (Doc launcher - format txt)
 ```
 
-### âš ï¸ RÃˆGLE DE ZÃ‰RO TOLÃ‰RANCE AUX FICHIERS VOLANTS
+### ⚠️ RÈGLE DE ZÉRO TOLÉRANCE AUX FICHIERS VOLANTS
 
-**S'applique Ã ** :
-- ðŸ“Š **Matrices** (fichiers `MATRICE_*.md`) â†’ MATRICES/MATRICE_latest/ + MATRICES/MATRICES_old/
-- ðŸ“‹ **Rapports exÃ©cution** (fichiers `*REPORT*.md`, `*VERIFICATION*.md`) â†’ MATRICES/RAPPORTS/
-- ðŸ“Š **Rapports phase** (fichiers `RAPPORT_PHASE*.md`) â†’ MATRICES/RAPPORTS_PHASE/
-- ðŸš€ **Guides Phase 3** (fichiers JOUR_J1, LAUNCHER) â†’ MATRICES/PHASE3_EXECUTION/
+**S'applique à** :
+- 📊 **Matrices** (fichiers `MATRICE_*.md`) → MATRICES/MATRICE_latest/ + MATRICES/MATRICES_old/
+- 📋 **Rapports exécution** (fichiers `*REPORT*.md`, `*VERIFICATION*.md`) → MATRICES/RAPPORTS/
+- 📊 **Rapports phase** (fichiers `RAPPORT_PHASE*.md`) → MATRICES/RAPPORTS_PHASE/
+- 🚀 **Guides Phase 3** (fichiers JOUR_J1, LAUNCHER) → MATRICES/PHASE3_EXECUTION/
 
-**Tous les fichiers doivent Ãªtre rangÃ©s dans cette structure. AUCUN fichier matrix/report/guide Ã  la racine ou en dehors de MATRICES/.**
+**Tous les fichiers doivent être rangés dans cette structure. AUCUN fichier matrix/report/guide à la racine ou en dehors de MATRICES/.**
 
 ---
 
@@ -189,58 +189,58 @@ MATRICES/                                 # ROOT CHILD - Tout les matrices et ra
 Utilise ces tags pour les statuts:
 
 **Module Status**:
-- âœ… COMPLETE
-- ðŸ”„ IN_PROGRESS
-- â³ PENDING
-- âŒ FAILED
-- ðŸ”µ ON_HOLD
+- ✅ COMPLETE
+- 🔄 IN_PROGRESS
+- ⏳ PENDING
+- ❌ FAILED
+- 🔵 ON_HOLD
 
 **Blocages**:
-- ðŸ”´ CRITIQUE (empÃªche avancer)
-- ðŸŸ¡ IMPORTANT (ralentit)
-- ðŸ”µ INFO (note)
-- ðŸŸ¢ RESOLVED (Ã©tait blocage, rÃ©solu)
+- 🔴 CRITIQUE (empêche avancer)
+- 🟡 IMPORTANT (ralentit)
+- 🔵 INFO (note)
+- 🟢 RESOLVED (était blocage, résolu)
 
 **Validations**:
-- âœ… PASS
-- âŒ FAIL
-- â³ PENDING
-- âš ï¸ WARNING
+- ✅ PASS
+- ❌ FAIL
+- ⏳ PENDING
+- ⚠️ WARNING
 
 ---
 
-## ðŸš¨ RÃˆGLE STRICTE : PAS D'EMOJIS DANS LES MATRICES
+## 🚨 RÈGLE STRICTE : PAS D'EMOJIS DANS LES MATRICES
 
-### â›” INTERDICTION ABSOLUE
+### â›" INTERDICTION ABSOLUE
 
 **Tu ne dois JAMAIS utiliser d'emojis dans les matrices.**
 
-Les emojis sont UNIQUEMENT autorisÃ©s dans:
-- Les commentaires privÃ©s (notes personnelles)
+Les emojis sont UNIQUEMENT autorisés dans:
+- Les commentaires privés (notes personnelles)
 - Les logs interactifs (terminal)
 - Les rapports non-techniques
 
 ### Pourquoi?
 
 1. **Professionnalisme** : Les matrices sont des documents formels
-2. **CompatibilitÃ©** : Les emojis peuvent causer des problÃ¨mes d'encodage
-3. **LisibilitÃ©** : Sur certains systÃ¨mes, les emojis s'affichent mal
+2. **Compatibilité** : Les emojis peuvent causer des problèmes d'encodage
+3. **Lisibilité** : Sur certains systèmes, les emojis s'affichent mal
 4. **Archivage** : Les matrices doivent rester stables dans le temps
 
 ### Alternative: Utilise les symboles texte
 
 **Au lieu de :**
 ```
-âœ… COMPLETE
-ðŸ”´ CRITIQUE
-ðŸ“‹ TÃ¢che
+✅ COMPLETE
+🔴 CRITIQUE
+📋 Tâche
 ```
 
 **Utilise :**
 ```
 [OK] COMPLETE
 [CRITICAL] CRITIQUE
-[TASK] TÃ¢che
+[TASK] Tâche
 ```
 
 ---
@@ -249,14 +249,14 @@ Les emojis sont UNIQUEMENT autorisÃ©s dans:
 
 ---
 
-## ðŸš¨ PROCÃ‰DURE DE NETTOYAGE AUTOMATIQUE
+## 🚨 PROCÉDURE DE NETTOYAGE AUTOMATIQUE
 
-**Ã€ CHAQUE FOIS que tu lis ce guide**, tu DOIS:**
+**À CHAQUE FOIS que tu lis ce guide**, tu DOIS:**
 
-### 1ï¸âƒ£ GÃ©nÃ©rer une nouvelle matrice
+### 1️⃣ Générer une nouvelle matrice
 ```
-1. CrÃ©er un fichier: MATRICE_YYYYMMDD_HHMM.md
-   - YYYY = annÃ©e actuelle (ex: 2026)
+1. Créer un fichier: MATRICE_YYYYMMDD_HHMM.md
+   - YYYY = année actuelle (ex: 2026)
    - MM = mois (ex: 05)
    - DD = jour (ex: 06)
    - HH = heure UTC+2 (ex: 15)
@@ -264,41 +264,41 @@ Les emojis sont UNIQUEMENT autorisÃ©s dans:
    
    Exemple: MATRICE_20260506_1548.md
 
-2. Ranger IMMÃ‰DIATEMENT dans: MATRICES/MATRICE_latest/
-3. Remplacer la prÃ©cÃ©dente matrice dans MATRICE_latest/
-4. L'ancienne matrice va automatiquement Ã  MATRICES_old/
+2. Ranger IMMÉDIATEMENT dans: MATRICES/MATRICE_latest/
+3. Remplacer la précédente matrice dans MATRICE_latest/
+4. L'ancienne matrice va automatiquement à MATRICES_old/
 ```
 
-### 2ï¸âƒ£ Nettoyer MATRICES_old/ (garder les 5 derniÃ¨res)
+### 2️⃣ Nettoyer MATRICES_old/ (garder les 5 dernières)
 ```
 1. Lister tous les fichiers dans MATRICES_old/
-2. Trier par date dÃ©croissante (les plus rÃ©centes d'abord)
-3. Garder les 5 DERNIÃˆRES matrices seulement
+2. Trier par date décroissante (les plus récentes d'abord)
+3. Garder les 5 DERNIÈRES matrices seulement
 4. Supprimer TOUTES les autres
 5. Exemple:
-   âœ… MATRICE_20260506_0221.md (plus rÃ©cente)
-   âœ… MATRICE_20260505_1852.md
-   âœ… MATRICE_20260505_1850.md
-   âœ… MATRICE_20260505_1831.md
-   âœ… MATRICE_20260505_1805.md
-   âŒ Supprimer les autres
+   ✅ MATRICE_20260506_0221.md (plus récente)
+   ✅ MATRICE_20260505_1852.md
+   ✅ MATRICE_20260505_1850.md
+   ✅ MATRICE_20260505_1831.md
+   ✅ MATRICE_20260505_1805.md
+   ❌ Supprimer les autres
 ```
 
-### 3ï¸âƒ£ Centraliser TOUS les rapports
+### 3️⃣ Centraliser TOUS les rapports
 ```
 1. Chercher tous les fichiers rapports:
-   - TEST_REPORT_*.md â†’ MATRICES/RAPPORTS/
-   - COMPLETION_REPORT.md â†’ MATRICES/RAPPORTS/
-   - VERIFICATION_*.md â†’ MATRICES/RAPPORTS/
-   - RAPPORT_PHASE*.md â†’ MATRICES/RAPPORTS_PHASE/
+   - TEST_REPORT_*.md → MATRICES/RAPPORTS/
+   - COMPLETION_REPORT.md → MATRICES/RAPPORTS/
+   - VERIFICATION_*.md → MATRICES/RAPPORTS/
+   - RAPPORT_PHASE*.md → MATRICES/RAPPORTS_PHASE/
    
-2. Les dÃ©placer TOUS vers le bon dossier
+2. Les déplacer TOUS vers le bon dossier
 3. NO fichiers rapports en dehors de MATRICES/RAPPORTS/ ou MATRICES/RAPPORTS_PHASE/
 ```
 
-### 4ï¸âƒ£ VÃ©rifier guides Phase 3
+### 4️⃣ Vérifier guides Phase 3
 ```
-âœ… Tous les guides Phase 3 dans MATRICES/PHASE3_EXECUTION/:
+✅ Tous les guides Phase 3 dans MATRICES/PHASE3_EXECUTION/:
    - START_HERE_JOUR_J1.md
    - JOUR_J1_QUICK_START.md
    - CHECKLIST_JOUR_J1.md
@@ -307,15 +307,15 @@ Les emojis sont UNIQUEMENT autorisÃ©s dans:
    - LAUNCHER_README.txt
 ```
 
-### 5ï¸âƒ£ VÃ©rifier zÃ©ro tolÃ©rance
+### 5️⃣ Vérifier zéro tolérance
 ```
-âœ… Aucun fichier MATRICE_*.md Ã  la racine
-âœ… Aucun fichier MATRICE_*.md dans docs/ ou ailleurs
-âœ… Aucun fichier *REPORT*.md en dehors de MATRICES/RAPPORTS/
-âœ… Aucun fichier RAPPORT_PHASE*.md en dehors de MATRICES/RAPPORTS_PHASE/
-âœ… Aucun fichier JOUR_J1 en dehors de MATRICES/PHASE3_EXECUTION/
-âœ… Aucun fichier LAUNCHER_* en dehors de MATRICES/PHASE3_EXECUTION/
-âœ… Aucun fichier volant (orphelin)
+✅ Aucun fichier MATRICE_*.md à la racine
+✅ Aucun fichier MATRICE_*.md dans docs/ ou ailleurs
+✅ Aucun fichier *REPORT*.md en dehors de MATRICES/RAPPORTS/
+✅ Aucun fichier RAPPORT_PHASE*.md en dehors de MATRICES/RAPPORTS_PHASE/
+✅ Aucun fichier JOUR_J1 en dehors de MATRICES/PHASE3_EXECUTION/
+✅ Aucun fichier LAUNCHER_* en dehors de MATRICES/PHASE3_EXECUTION/
+✅ Aucun fichier volant (orphelin)
 ```
 
 ---
@@ -328,80 +328,80 @@ Les emojis sont UNIQUEMENT autorisÃ©s dans:
 
 Quand l'utilisateur dit:
 > "Lis les matrices"  
-> "Consulte la derniÃ¨re matrice"  
+> "Consulte la dernière matrice"  
 > "Regarde les matrices"  
 
 Je dois:
 1. Lire `MATRICES/GUIDE_MATRICES.md` (CE GUIDE)
-2. ExÃ©cuter la **PROCÃ‰DURE DE NETTOYAGE AUTOMATIQUE** (voir section prÃ©cÃ©dente)
+2. Exécuter la **PROCÉDURE DE NETTOYAGE AUTOMATIQUE** (voir section précédente)
 3. Lire la matrice active dans `MATRICES/MATRICE_latest/`
-4. Comprendre le contexte passÃ©
-5. CrÃ©er une **nouvelle matrice** basÃ©e sur:
-   - L'Ã©tat de la matrice actuelle
-   - Les nouvelles tÃ¢ches demandÃ©es
-   - Les validations effectuÃ©es
+4. Comprendre le contexte passé
+5. Créer une **nouvelle matrice** basée sur:
+   - L'état de la matrice actuelle
+   - Les nouvelles tâches demandées
+   - Les validations effectuées
 6. Ranger dans `MATRICES/MATRICE_latest/` avec timestamp actuel (date + heure UTC+2)
-7. VÃ©rifier la procÃ©dure nettoyage (5 derniÃ¨res dans MATRICES_old/, rapports dans RAPPORTS/)
+7. Vérifier la procédure nettoyage (5 dernières dans MATRICES_old/, rapports dans RAPPORTS/)
 
 ---
 
-## ProcÃ©dure Exacte: CrÃ©er et Ranger une Matrice
+## Procédure Exacte: Créer et Ranger une Matrice
 
 ```markdown
-# Ã‰tape 1: LIRE ce guide
+# Étape 1: LIRE ce guide
 Fichier: MATRICES/GUIDE_MATRICES.md
 
-# Ã‰tape 2: NETTOYER
-- VÃ©rifier MATRICES_old/ (max 5)
-- VÃ©rifier MATRICES/RAPPORTS/ (tous les rapports)
+# Étape 2: NETTOYER
+- Vérifier MATRICES_old/ (max 5)
+- Vérifier MATRICES/RAPPORTS/ (tous les rapports)
 - Supprimer fichiers volants
 
-# Ã‰tape 3: CRÃ‰ER la matrice
+# Étape 3: CRÉER la matrice
 Nom: MATRICE_YYYYMMDD_HHMM.md (avec date+heure actuelles)
-Contenu: Ã‰tat projet + tÃ¢ches + plan d'action
+Contenu: État projet + tâches + plan d'action
 
-# Ã‰tape 4: RANGER
+# Étape 4: RANGER
 Destination: MATRICES/MATRICE_latest/MATRICE_YYYYMMDD_HHMM.md
-(remplace la prÃ©cÃ©dente)
+(remplace la précédente)
 
-# Ã‰tape 5: ARCHIVER ancien
+# Étape 5: ARCHIVER ancien
 Si une matrice existe dans MATRICE_latest/:
-â†’ La dÃ©placer dans MATRICES_old/
+→ La déplacer dans MATRICES_old/
 
-# Ã‰tape 6: VALIDER
-âœ… Aucun fichier volant
-âœ… MATRICE_latest/ a 1 fichier seulement
-âœ… Tous les rapports dans RAPPORTS/
-âœ… MATRICES_old/ a max 5 fichiers (et on supprime les autres)
+# Étape 6: VALIDER
+✅ Aucun fichier volant
+✅ MATRICE_latest/ a 1 fichier seulement
+✅ Tous les rapports dans RAPPORTS/
+✅ MATRICES_old/ a max 5 fichiers (et on supprime les autres)
 ```
 
 ---
 
 ## Avantages
 
-- ðŸ“ **ContinuitÃ©**: Pas de perte de contexte entre sessions
-- ðŸŽ¯ **TracabilitÃ©**: Historique complet des dÃ©cisions
-- âœ… **Validation**: Ã‰tat des tests/build Ã  chaque Ã©tape
-- ðŸ—‚ï¸ **Organisation**: Tout centralisÃ© au mÃªme endroit
-- ðŸš€ **Release-ready**: Checklist avant dÃ©ploiement
+- 📝 **Continuité**: Pas de perte de contexte entre sessions
+- 🎯 **Tracabilité**: Historique complet des décisions
+- ✅ **Validation**: État des tests/build à chaque étape
+- 🗂️ **Organisation**: Tout centralisé au même endroit
+- 🚀 **Release-ready**: Checklist avant déploiement
 
 ---
 
 ## Exemples de Noms
 
 ```
-MATRICE_20260505_1805.md  # 2026-05-05 Ã  18:05
-MATRICE_20260506_0900.md  # 2026-05-06 Ã  09:00
-MATRICE_20260506_1430.md  # 2026-05-06 Ã  14:30 (aprÃ¨s midi)
+MATRICE_20260505_1805.md  # 2026-05-05 à 18:05
+MATRICE_20260506_0900.md  # 2026-05-06 à 09:00
+MATRICE_20260506_1430.md  # 2026-05-06 à 14:30 (après midi)
 ```
 
 ---
 
-## Format ISO 8601 (rÃ©fÃ©rence)
+## Format ISO 8601 (référence)
 
 - **Date**: YYYYMMDD (ex: 20260505)
 - **Heure**: HHMM (ex: 1805 = 18:05)
-- **Exemple complet**: 20260505_1805 = 2026-05-05 Ã  18h05
+- **Exemple complet**: 20260505_1805 = 2026-05-05 à 18h05
 
 ---
 
@@ -410,38 +410,38 @@ MATRICE_20260506_1430.md  # 2026-05-06 Ã  14:30 (aprÃ¨s midi)
 1. **Sois concis**: Les matrices ne sont pas des romans
 2. **Utilise les tableaux**: Plus lisible que du texte
 3. **Utilise les emojis**: Aidez pour scanner rapidement
-4. **Inclus des checksums**: OK/FAIL/PENDING pour rapiditÃ©
-5. **Relie au code**: Cite les fichiers/PR concernÃ©s
+4. **Inclus des checksums**: OK/FAIL/PENDING pour rapidité
+5. **Relie au code**: Cite les fichiers/PR concernés
 
 ---
 
 ## Format Suggested pour Checklist
 
 ```
-## Ã‰tat des TÃ¢ches
+## État des Tâches
 
 ### Backend
 - [x] API /api/config
 - [x] API /api/analytics  
-- [ ] Logging amÃ©liorÃ©
+- [ ] Logging amélioré
 - [x] CORS restreint
 
 ### Frontend
-- [x] IntÃ©gration updater
-- [x] IntÃ©gration analytics
+- [x] Intégration updater
+- [x] Intégration analytics
 - [ ] Dark mode 2.0
 ```
 
 ---
 
-**Version du Guide**: 2.0 (RestructurÃ© pour organisation MATRICES/)  
-**DerniÃ¨re mise Ã  jour**: 2026-05-06  
+**Version du Guide**: 2.0 (Restructuré pour organisation MATRICES/)  
+**Dernière mise à jour**: 2026-05-06  
 **Auteur**: Gabriel (Assistant IA)  
-**Dernier nettoyage**: 2026-05-06 - Structure centralisÃ©e dans MATRICES/
+**Dernier nettoyage**: 2026-05-06 - Structure centralisée dans MATRICES/
 
 ---
 
-ðŸ’¡ **Note**: Ce guide est vivant et s'auto-applique Ã  chaque lecture!
+💡 **Note**: Ce guide est vivant et s'auto-applique à chaque lecture!
 
-ðŸš¨ **IMPORTANT**: Ã€ chaque fois que tu lis ce guide, applique la procÃ©dure de nettoyage automatique!
+🚨 **IMPORTANT**: À chaque fois que tu lis ce guide, applique la procédure de nettoyage automatique!
 

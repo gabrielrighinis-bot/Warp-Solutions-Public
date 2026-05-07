@@ -52,15 +52,29 @@ MAX_TEXT_LENGTH = 5000  # Limite de caractères pour l'input
 APP_VERSION = APP_CONFIG.get('app_version', '1.0.0')
 APP_NAME = APP_CONFIG.get('app_name', 'WARP')
 
+
+def _subprocess_kwargs_hidden_on_windows() -> dict:
+    """Hide subprocess console windows on Windows."""
+    if os.name != "nt":
+        return {}
+    startupinfo = subprocess.STARTUPINFO()
+    startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    return {
+        "startupinfo": startupinfo,
+        "creationflags": subprocess.CREATE_NO_WINDOW,
+    }
+
 # Détection du GPU
 def detect_gpu():
     """Détecte si Ollama utilise le GPU et retourne les infos"""
     try:
+        hidden = _subprocess_kwargs_hidden_on_windows()
         result = subprocess.run(
             ['ollama', 'list'],
             capture_output=True,
             timeout=5,
-            text=True
+            text=True,
+            **hidden,
         )
         if result.returncode == 0:
             # Vérifier si nvidia est disponible
@@ -69,7 +83,8 @@ def detect_gpu():
                     ['nvidia-smi', '--query-gpu=index,name,memory.total,memory.used,memory.free'],
                     capture_output=True,
                     timeout=5,
-                    text=True
+                    text=True,
+                    **hidden,
                 )
                 if nvidia_result.returncode == 0:
                     return {

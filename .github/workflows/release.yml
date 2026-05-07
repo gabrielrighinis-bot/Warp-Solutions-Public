@@ -38,6 +38,23 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller
 
+      - name: Validate required files
+        shell: pwsh
+        run: |
+          $required = @(
+            "WARP.spec",
+            "launcher.py",
+            "build_scripts/WARP-installer.nsi",
+            "config/config.template.json",
+            "assets/generate_warp_icon.py",
+            "assets/generate_version_info.py"
+          )
+          foreach ($f in $required) {
+            if (-not (Test-Path $f)) {
+              Write-Error "Missing required file: $f"
+            }
+          }
+
       - name: Install NSIS
         shell: pwsh
         run: choco install nsis -y
@@ -68,7 +85,61 @@ jobs:
 
       - name: Build Windows release
         shell: pwsh
-        run: python build_scripts/release.py --version "${{ env.APP_VERSION }}"
+        run: |
+          python assets/generate_warp_icon.py
+          python assets/generate_version_info.py
+          python -m PyInstaller --noconfirm --clean WARP.spec
+          & "C:\Program Files (x86)\NSIS\makensis.exe" /DVERSION=${{ env.APP_VERSION }} build_scripts/WARP-installer.nsi
+
+      - name: Build release manifest
+        shell: pwsh
+        run: |
+          $script = @'
+          import hashlib
+          import json
+          from pathlib import Path
+          from datetime import datetime
+
+          version = "${{ env.APP_VERSION }}"
+          dist = Path("dist")
+          setup = sorted(dist.glob("WARP-setup-*.exe"))[-1]
+          exe = dist / "WARP.exe"
+
+          def sha256(path: Path) -> str:
+              h = hashlib.sha256()
+              with path.open("rb") as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          manifest = {
+              "latest_version": version,
+              "generated_at": datetime.now().isoformat(timespec="seconds"),
+              "releases": {
+                  version: {
+                      "version": version,
+                      "date": datetime.now().date().isoformat(),
+                      "notes": "",
+                      "url": setup.name,
+                      "files": {
+                          "setup": {
+                              "name": setup.name,
+                              "sha256": sha256(setup),
+                              "size": setup.stat().st_size,
+                          },
+                          "exe": {
+                              "name": exe.name,
+                              "sha256": sha256(exe),
+                              "size": exe.stat().st_size,
+                          },
+                      },
+                  }
+              },
+          }
+          (dist / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+          print("manifest.json generated")
+          '@
+          python -c $script
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
@@ -118,8 +189,29 @@ jobs:
           print("config/config.json generated")
           PY
 
-      - name: Build macOS release
-        run: python build_scripts/build-macos.py
+      - name: Build macOS app bundle
+        run: |
+          python assets/generate_warp_icon.py
+          # Build a native .app bundle (not onefile)
+          pyinstaller --noconfirm --clean --windowed --name WARP launcher.py \
+            --add-data "src:src" \
+            --add-data "config:config" \
+            --add-data "templates:templates" \
+            --add-data "assets:assets"
+
+      - name: Build DMG
+        run: |
+          VERSION="${{ env.APP_VERSION }}"
+          create-dmg \
+            --volname "WARP - I Am Speed" \
+            --window-pos 200 120 \
+            --window-size 800 400 \
+            --icon-size 100 \
+            --icon "WARP.app" 200 190 \
+            --hide-extension "WARP.app" \
+            --app-drop-link 600 190 \
+            "dist/WARP-${VERSION}.dmg" \
+            "dist/WARP.app"
 
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
@@ -128,14 +220,14 @@ jobs:
           path: |
             dist/*.dmg
             dist/*.app
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   publish-release:
     runs-on: ubuntu-latest
     needs:
       - build-windows
       - build-macos
-    if: always() && needs.build-windows.result == 'success'
+    if: always() && needs.build-windows.result == 'success' && needs.build-macos.result == 'success'
     steps:
       - name: Download Windows artifacts
         uses: actions/download-artifact@v4

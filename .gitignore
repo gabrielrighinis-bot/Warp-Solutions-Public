@@ -1,0 +1,17 @@
+# Local secrets
+config/config.json
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# Virtual env
+.venv/
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db

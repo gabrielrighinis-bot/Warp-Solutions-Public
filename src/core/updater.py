@@ -13,6 +13,7 @@ import logging
 import subprocess
 import threading
 import hashlib
+import re
 from pathlib import Path
 from datetime import datetime
 from typing import Dict, Optional, Tuple, Any
@@ -105,10 +106,23 @@ class LocalHTTPProvider(ReleaseProvider):
             release_info = manifest.get('releases', {}).get(latest_version, {})
             
             if release_info:
+                # Compatibilité avec 2 formats de manifest:
+                # 1) Ancien: release_info.url / release_info.sha256
+                # 2) Nouveau: release_info.files.setup.{name, sha256}
+                url = release_info.get('url')
+                sha256 = release_info.get('sha256', '')
+                files = release_info.get('files', {})
+                setup_file = files.get('setup') if isinstance(files, dict) else None
+                if not url and isinstance(setup_file, dict):
+                    setup_name = setup_file.get('name', '')
+                    if setup_name:
+                        # URL absolue dérivée de base_url + nom du setup
+                        url = f"{self.base_url.rstrip('/')}/{setup_name}"
+                    sha256 = setup_file.get('sha256', sha256)
                 return {
                     'version': latest_version,
-                    'url': release_info.get('url'),
-                    'sha256': release_info.get('sha256'),
+                    'url': url,
+                    'sha256': sha256,
                     'notes': release_info.get('notes', ''),
                     'date': release_info.get('date', '')
                 }
@@ -147,26 +161,39 @@ class GitHubProvider(ReleaseProvider):
     def __init__(self, config: Dict[str, Any]):
         self.repo = config.get('repo', '')  # format: 'owner/repo'
         self.token = config.get('token', '')  # optional for rate limits
+        self.asset_pattern = config.get('asset_pattern', r'WARP-setup-.*\.exe')
         self.api_url = f"https://api.github.com/repos/{self.repo}/releases/latest"
         logger.info(f"GitHubProvider initialisé: {self.repo}")
+    
+    def _build_headers(self) -> Dict[str, str]:
+        headers = {"Accept": "application/vnd.github+json"}
+        if self.token:
+            # GitHub accepte "token XXX" et "Bearer XXX"; on garde le format token.
+            headers["Authorization"] = f"token {self.token}"
+        return headers
     
     def get_latest_release(self) -> Optional[Dict[str, Any]]:
         """Récupère la release depuis GitHub"""
         try:
-            headers = {}
-            if self.token:
-                headers['Authorization'] = f'token {self.token}'
-            
+            headers = self._build_headers()
             response = requests.get(self.api_url, headers=headers, timeout=10)
             response.raise_for_status()
             data = response.json()
             
-            # Chercher le setup .exe dans les assets
+            # Chercher le setup selon asset_pattern (plus robuste que .endswith('.exe'))
+            pattern = re.compile(self.asset_pattern)
             setup_asset = None
             for asset in data.get('assets', []):
-                if asset['name'].endswith('.exe'):
+                name = asset.get('name', '')
+                if pattern.match(name):
                     setup_asset = asset
                     break
+            # Fallback: n'importe quel .exe si pattern non trouvé
+            if not setup_asset:
+                for asset in data.get('assets', []):
+                    if asset.get('name', '').endswith('.exe'):
+                        setup_asset = asset
+                        break
             
             if setup_asset:
                 return {
@@ -183,7 +210,8 @@ class GitHubProvider(ReleaseProvider):
     def download_release(self, url: str, destination: Path) -> bool:
         """Télécharge depuis GitHub"""
         try:
-            response = requests.get(url, timeout=300, stream=True)
+            headers = self._build_headers()
+            response = requests.get(url, headers=headers, timeout=300, stream=True, allow_redirects=True)
             response.raise_for_status()
             
             with open(destination, 'wb') as f:
@@ -359,8 +387,15 @@ class WARPUpdater:
     def _version_greater(self, v1: str, v2: str) -> bool:
         """Comparer deux versions SemVer"""
         try:
-            parts1 = [int(x) for x in v1.split('.')]
-            parts2 = [int(x) for x in v2.split('.')]
+            # Supporte "1.1.0-PHASE3" -> compare seulement la partie numérique
+            core1 = re.split(r"[-+]", v1, maxsplit=1)[0]
+            core2 = re.split(r"[-+]", v2, maxsplit=1)[0]
+            parts1 = [int(x) for x in core1.split('.')]
+            parts2 = [int(x) for x in core2.split('.')]
+            while len(parts1) < 3:
+                parts1.append(0)
+            while len(parts2) < 3:
+                parts2.append(0)
             return parts1 > parts2
         except:
             return False

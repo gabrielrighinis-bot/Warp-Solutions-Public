@@ -10,7 +10,7 @@ import os
 import sys
 import threading
 import time
-from tkinter import filedialog
+from tkinter import filedialog, messagebox
 from PIL import Image, ImageTk
 import io
 import base64
@@ -1051,15 +1051,42 @@ Générateur de brochures immobilières assisté par IA locale.
             update_available, new_version = check_for_updates()
             
             if update_available:
-                self.update_status(f"📥 Nouvelle version disponible: {new_version}", "warning")
-                self.analytics.log_update_available("1.0.0", new_version, False)
-                
-                # Optionnel: auto-install en arrière-plan (commenté par défaut)
-                # result = install_update_if_available()
-                # if result:
-                #     self.update_status("✓ Mise à jour installée. Redémarrage...", "success")
+                # Toute interaction UI doit être exécutée sur le thread principal.
+                self.after(0, lambda: self._prompt_and_install_update(new_version))
         except Exception as e:
             pass  # Silencieux si vérification fail
+
+    def _prompt_and_install_update(self, new_version: str):
+        """Demande confirmation puis lance l'auto-install de la mise à jour."""
+        self.update_status(f"📥 Nouvelle version disponible: {new_version}", "warning")
+        self.analytics.log_update_available("1.0.0", new_version, False)
+
+        confirm = messagebox.askyesno(
+            "Mise à jour disponible",
+            (
+                f"Une nouvelle version ({new_version}) est disponible.\n\n"
+                "Voulez-vous télécharger et installer la mise à jour maintenant ?\n"
+                "L'application redémarrera automatiquement."
+            ),
+            parent=self,
+        )
+        if not confirm:
+            self.update_status("Mise à jour reportée.", "gray")
+            return
+
+        self.update_status("📦 Installation de la mise à jour...", "warning")
+        threading.Thread(target=self._run_auto_install_update, daemon=True).start()
+
+    def _run_auto_install_update(self):
+        """Exécute l'installation en background puis met à jour le statut UI."""
+        try:
+            result = install_update_if_available()
+            if result:
+                self.after(0, lambda: self.update_status("✓ Mise à jour installée. Redémarrage...", "success"))
+            else:
+                self.after(0, lambda: self.update_status("❌ Échec de la mise à jour automatique.", "error"))
+        except Exception:
+            self.after(0, lambda: self.update_status("❌ Erreur pendant la mise à jour.", "error"))
 
 
 # ═══════════════════════════════════════════════════════════════════════

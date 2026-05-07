@@ -1,0 +1,23 @@
+{
+  "app_name": "WARP",
+  "app_version": "1.1.0",
+  "display_name": "WARP - I Am Speed",
+  "description": "IA-powered task automation with professional distribution",
+  "server_ip": "127.0.0.1",
+  "server_port": 5000,
+  "ollama_model": "llama3.2-vision",
+  "auto_update_enabled": true,
+  "check_update_interval_seconds": 3600,
+  "release_server": {
+    "type": "github",
+    "repo": "USERNAME/warp",
+    "token": "",
+    "asset_pattern": "WARP-setup-.*\\.exe"
+  },
+  "log_analytics": true,
+  "author": "Gabriel Sanchez",
+  "organization": "WARP solutions",
+  "release_date": "2026-05-07",
+  "github_repo": "https://github.com/USERNAME/warp",
+  "support_email": "support@warpsolutions.io"
+}

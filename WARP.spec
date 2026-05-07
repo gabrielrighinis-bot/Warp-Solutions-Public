@@ -92,5 +92,6 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['assets/WARP_launcher_icon.png'],
+    icon=['assets/icon.ico'],
+    version='assets/version_info.txt',
 )

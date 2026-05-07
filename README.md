@@ -1,6 +1,6 @@
-# WARP - Structure Réorganisée
+# Warp-Solutions
 
-Application locale de génération d'annonces et brochures PDF.
+Projet en développement visant à automatiser un maximum de tâches, avec un focus actuel sur l’immobilier. WARP combine une interface desktop locale, un backend Python/Flask et des workflows IA pour accélérer la création de contenus (dont brochures PDF) et préparer une distribution avec auto-update.
 
 ## Lancement rapide
 
@@ -17,10 +17,10 @@ scripts\run\DEMARRER_SERVEUR.bat
 scripts\run\DEMARRER_INTERFACE.bat
 ```
 
-## Nouvelle structure
+## Structure
 
 ```text
-project_ WARP/
+project_ IAS/
 ├── src/
 │   ├── backend/           # API Flask
 │   ├── frontend/          # UI CustomTkinter
@@ -37,4 +37,3 @@ project_ WARP/
 ├── legacy/                # anciens fichiers conservés
 └── requirements.txt
 ```
-

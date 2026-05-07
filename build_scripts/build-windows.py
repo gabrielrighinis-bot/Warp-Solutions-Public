@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Script de build pour Windows - Crée un installateur .exe avec NSIS
-Utilise PyInstaller pour compiler interface.py et NSIS pour le packaging
+Script de build pour Windows - Cree un installateur .exe avec NSIS
+Utilise PyInstaller pour compiler launcher.py (splash + backend + UI) sans console
+et NSIS pour le packaging
 """
 
 import os
@@ -39,7 +40,7 @@ APP_NAME = "WARP"
 DISPLAY_NAME = "WARP"
 
 # Chemins
-INTERFACE_FILE = PROJECT_ROOT / "src" / "frontend" / "interface.py"
+LAUNCHER_FILE = PROJECT_ROOT / "launcher.py"
 CONFIG_FILE = PROJECT_ROOT / "config" / "config.json"
 ICON_FILE = ASSETS_DIR / "icon.ico"
 TEMPLATE_FILE = PROJECT_ROOT / "templates" / "template.html"
@@ -61,7 +62,7 @@ print("\n✓ ÉTAPE 1: Vérification des dépendances...")
 dependencies = {
     "PyInstaller": "pyinstaller",
     "config.json": CONFIG_FILE,
-    "interface.py": INTERFACE_FILE,
+    "launcher.py": LAUNCHER_FILE,
     "icon.ico": ICON_FILE,
     "template.html": TEMPLATE_FILE,
 }
@@ -122,8 +123,8 @@ pyinstaller_args = [
     "--distpath", str(DIST_DIR),
     "--buildpath", str(BUILD_DIR),
     "--specpath", str(BUILD_DIR),
-    "--console",  # Afficher la console pour les erreurs (optionnel)
-    str(INTERFACE_FILE)
+    # Pas de console Windows visible: splash uniquement.
+    str(LAUNCHER_FILE)
 ]
 
 print(f"  Commande: {' '.join(pyinstaller_args[:5])}...")

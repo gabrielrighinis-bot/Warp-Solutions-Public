@@ -36,7 +36,7 @@ def load_version():
 
 VERSION = load_version()
 APP_NAME = "WARP"
-DISPLAY_NAME = "WARP - I Am Speed"
+DISPLAY_NAME = "WARP"
 
 # Chemins
 INTERFACE_FILE = PROJECT_ROOT / "src" / "frontend" / "interface.py"

@@ -1,5 +1,5 @@
 ; ============================================================================
-; Script d'installation NSIS pour WARP (I Am Speed)
+; Script d'installation NSIS pour WARP
 ; Crée un installateur Windows professionnel avec désinstallateur
 ; ============================================================================
 
@@ -23,7 +23,7 @@ Unicode true
 ; ============================================================================
 
 !define APP_NAME "WARP"
-!define APP_DISPLAY_NAME "WARP - I Am Speed"
+!define APP_DISPLAY_NAME "WARP"
 ; VERSION peut etre surchargee via la ligne de commande:
 ;   makensis /DVERSION=1.2.0 WARP-installer.nsi
 !ifndef VERSION

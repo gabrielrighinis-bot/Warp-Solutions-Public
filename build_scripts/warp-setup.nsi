@@ -1,5 +1,5 @@
 ; ============================================================================
-; Installation NSIS - WARP (I Am Speed)
+; Installation NSIS - WARP
 ; Version: 1.1.0
 ; ============================================================================
 
@@ -12,7 +12,7 @@ SetCompressor /SOLID lzma
 
 ; Definitions
 !define APP_NAME "WARP"
-!define APP_DISPLAY_NAME "WARP - I Am Speed"
+!define APP_DISPLAY_NAME "WARP"
 !define VERSION "1.1.0"
 !define PUBLISHER "WARP solutions"
 !define INSTALL_DIR "$PROGRAMFILES\WARP"

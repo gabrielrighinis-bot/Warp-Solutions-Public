@@ -6,6 +6,7 @@
 ; Compression - DOIT etre la toute premiere commande NSIS, avant tout
 ; !include / !insertmacro qui pourrait ecrire dans le header.
 SetCompressor /SOLID lzma
+Unicode true
 
 ; Inclure les headers MUI
 !include "MUI2.nsh"
@@ -32,6 +33,7 @@ SetCompressor /SOLID lzma
 !define INSTALL_DIR "$PROGRAMFILES\WARP"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_NAME}"
 !define MUI_ICON "..\assets\icon.ico"
+!define MUI_UNICON "..\assets\icon.ico"
 
 ; ============================================================================
 ; PAGES D'INSTALLATION
@@ -45,9 +47,6 @@ SetCompressor /SOLID lzma
 
 ; Page de sélection du répertoire d'installation
 !insertmacro MUI_PAGE_DIRECTORY
-
-; Page de sélection des composants
-!insertmacro MUI_PAGE_COMPONENTS
 
 ; Page de progression d'installation
 !insertmacro MUI_PAGE_INSTFILES
@@ -77,6 +76,8 @@ SetCompressor /SOLID lzma
 Name "${APP_DISPLAY_NAME} v${VERSION}"
 OutFile "..\dist\WARP-setup-${VERSION}.exe"
 InstallDir "${INSTALL_DIR}"
+Icon "..\assets\icon.ico"
+UninstallIcon "..\assets\icon.ico"
 
 ; Demander les droits admin
 RequestExecutionLevel admin
@@ -159,26 +160,11 @@ Section "$(NAME_SecInstall)" SecInstall
     MessageBox MB_OK "Installation complète!$\n$\n${APP_DISPLAY_NAME} a été installé avec succès.$\nVous pouvez le lancer depuis le menu Démarrer ou le bureau."
 SectionEnd
 
-Section /o "Créer un raccourci Quick Launch" SecQuickLaunch
-    CreateShortCut "$QUICKLAUNCH\${APP_DISPLAY_NAME}.lnk" \
-        "${INSTALL_DIR}\WARP.exe" "" "${INSTALL_DIR}\assets\icon.ico" 0
-SectionEnd
-
-Section /o "Options Avancées" SecAdvanced
-    ; Section vide pour l'instant - peut être utilisée pour des options supplémentaires
-SectionEnd
-
-; ============================================================================
-; DESCRIPTIONS DES SECTIONS
-; ============================================================================
-
 LangString NAME_SecInstall ${LANG_FRENCH} "Installation Principale"
 LangString DESC_SecInstall ${LANG_FRENCH} "Installe ${APP_DISPLAY_NAME} et ses composants essentiels."
-LangString DESC_SecQuickLaunch ${LANG_FRENCH} "Crée un raccourci dans la barre Quick Launch."
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
     !insertmacro MUI_DESCRIPTION_TEXT ${SecInstall} $(DESC_SecInstall)
-    !insertmacro MUI_DESCRIPTION_TEXT ${SecQuickLaunch} $(DESC_SecQuickLaunch)
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 ; ============================================================================

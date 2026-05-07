@@ -167,6 +167,8 @@ def step_build_installer(version: str) -> Path | None:
     run(
         [
             str(nsis),
+            "/INPUTCHARSET",
+            "UTF8",
             f"/DVERSION={version}",
             str(NSIS_SCRIPT),
         ],

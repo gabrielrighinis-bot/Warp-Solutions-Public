@@ -241,7 +241,7 @@ if nsis_path:
             print(f"  NSIS trouvé à: {nsis_path}")
             
             # Exécuter makensis
-            cmd = [str(nsis_path), str(NSIS_SCRIPT)]
+            cmd = [str(nsis_path), "/INPUTCHARSET", "UTF8", str(NSIS_SCRIPT)]
             print(f"  Commande: makensis ...")
             
             os.chdir(PROJECT_ROOT)

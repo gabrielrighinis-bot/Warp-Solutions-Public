@@ -95,7 +95,7 @@ jobs:
           python assets/generate_warp_icon.py
           python assets/generate_version_info.py
           python -m PyInstaller --noconfirm --clean WARP.spec
-          & "C:\Program Files (x86)\NSIS\makensis.exe" /DVERSION=${{ env.APP_VERSION }} build_scripts/WARP-installer.nsi
+          & "C:\Program Files (x86)\NSIS\makensis.exe" /INPUTCHARSET UTF8 /DVERSION=${{ env.APP_VERSION }} build_scripts/WARP-installer.nsi
 
       - name: Build release manifest
         shell: pwsh

@@ -227,7 +227,9 @@ jobs:
     needs:
       - build-windows
       - build-macos
-    if: always() && needs.build-windows.result == 'success' && needs.build-macos.result == 'success'
+    # Publie la release dès que Windows est OK.
+    # macOS reste "best effort" pour ne pas bloquer la distribution.
+    if: always() && needs.build-windows.result == 'success'
     steps:
       - name: Download Windows artifacts
         uses: actions/download-artifact@v4

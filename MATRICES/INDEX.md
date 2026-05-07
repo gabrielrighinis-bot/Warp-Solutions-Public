@@ -13,17 +13,17 @@
 
 ## Matrices Existantes (Actualisé)
 
-### 🟢 MATRICE_20260506_0221.md (ACTIVE - MATRICE_latest)
-- **Date**: 2026-05-06 02:21
-- **Status**: ✅ READY FOR EXECUTION - PHASE 3 BEGINS
-- **Contexte**: Phase 3 starts - Build Windows, tests, distribution
-- **Blocages Critiques**:
-  - ❌ PyInstaller NOT INSTALLED
-  - ❌ NSIS NOT INSTALLED
-  - ❌ wkhtmltopdf (CHECK)
-  - ❌ config.json version: 1.0.0 → 1.1.0
-- **Prochaines étapes**: Installer dépendances, build Windows, tests
-- **Localisation**: `MATRICES/MATRICE_latest/MATRICE_20260506_0221.md`
+### 🟢 MATRICE_20260507_1530.md (ACTIVE - MATRICE_latest)
+- **Date**: 2026-05-07 15:30
+- **Status**: IN_PROGRESS
+- **Contexte**: Exécution stricte de la procédure MATRICES (backup + nettoyage + rangement)
+- **Actions clés**:
+  - Sauvegarde ZIP de `MATRICES/`
+  - Archivage de l'ancienne matrice active
+  - Création de la nouvelle matrice courante
+  - Nettoyage de `MATRICES_old` (max 5)
+- **Prochaines étapes**: Continuer Phase 4 (release + auto-update)
+- **Localisation**: `MATRICES/MATRICE_latest/MATRICE_20260507_1530.md`
 
 ---
 
@@ -31,11 +31,11 @@
 
 | Nom | Date | Status | Notes |
 |-----|------|--------|-------|
+| MATRICE_20260506_1902.md | 2026-05-06 19:02 | ✅ COMPLETE | Phase 4 distribution + auto-update |
+| MATRICE_20260506_0221.md | 2026-05-06 02:21 | ✅ COMPLETE | Plan exécution Phase 3 |
 | MATRICE_20260505_1852.md | 2026-05-05 18:52 | ✅ COMPLETE | Audit + Phase 3 planning |
 | MATRICE_20260505_1850.md | 2026-05-05 18:50 | ✅ COMPLETE | Launcher system + icon |
 | MATRICE_20260505_1845.md | 2026-05-05 18:45 | ✅ COMPLETE | Queue system + GPU |
-| MATRICE_20260505_1831.md | 2026-05-05 18:31 | ✅ COMPLETE | Phase 2 diagnostics |
-| MATRICE_20260505_1805.md | 2026-05-05 18:05 | ✅ COMPLETE | Phase 1 setup |
 
 **Localisation**: `MATRICES/MATRICES_old/` (max 5 dernières conservées)
 
@@ -73,6 +73,7 @@
 | INDEX_JOUR_J1.md | Index Phase 3 |
 | LAUNCHER_GUIDE.md | Documentation launcher détaillée |
 | LAUNCHER_README.txt | Documentation launcher (format txt) |
+| LAUNCHER_SUMMARY.md | Résumé launcher |
 
 **Localisation**: `MATRICES/PHASE3_EXECUTION/` (guides opérationnels Phase 3)
 
@@ -171,7 +172,11 @@ PHASE3_EXECUTION/
 - MATRICE_20260505_1850 - Launcher system
 
 ### Phase 3: Distribution & Testing 🔄
-- MATRICE_20260506_0221 - Build Windows + tests (ACTIVE)
+- MATRICE_20260506_0221 - Plan exécution Phase 3
+
+### Phase 4: Distribution & Auto-update 🔄
+- MATRICE_20260506_1902 - Plan distribution (GitHub Releases, CI/CD)
+- MATRICE_20260507_1530 - Procédure MATRICES exécutée (ACTIVE)
 
 ---
 
@@ -179,13 +184,13 @@ PHASE3_EXECUTION/
 
 | Métrique | Valeur |
 |----------|--------|
-| Matrices créées | 6 (1 active, 5 archives) |
+| Matrices actives/archives | 1 active, 5 archives |
 | Tests total | 12/12 ✅ |
 | Modules core | 9 |
-| Blocages actuels | 4 (Phase 3 - dépendances) |
+| Blocages actuels | Build macOS workflow (Windows OK) |
 | Project files (live) | 63 |
 | Phase 2 Completion | 100% ✅ |
-| Phase 3 Progress | 5% (READY TO START) |
+| Phase 4 Progress | En cours (release Windows auto active) |
 
 ---
 

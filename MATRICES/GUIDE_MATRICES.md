@@ -142,7 +142,6 @@ Crée une matrice:
 MATRICES/                                 # ROOT CHILD - Tout les matrices et rapports
 ├── GUIDE_MATRICES.md                    # CE FICHIER
 ├── INDEX.md                             # Index de toutes les matrices
-├── LAUNCHER_SUMMARY.md                  # Résumé launcher
 │
 ├── MATRICE_latest/                      # 📌 DOSSIER COURANT
 │   └── MATRICE_20260506_0221.md         # MATRICE ACTIVE UNIQUEMENT
@@ -169,6 +168,7 @@ MATRICES/                                 # ROOT CHILD - Tout les matrices et ra
     ├── CHECKLIST_JOUR_J1.md             (Checklist d'exécution)
     ├── INDEX_JOUR_J1.md                 (Index Phase 3)
     ├── LAUNCHER_GUIDE.md                (Guide launcher détaillé)
+    ├── LAUNCHER_SUMMARY.md              (Résumé launcher)
     └── LAUNCHER_README.txt              (Doc launcher - format txt)
 ```
 

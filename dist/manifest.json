@@ -1,0 +1,19 @@
+{
+  "latest_version": "1.1.0-PHASE3",
+  "generated_at": "2026-05-07T10:20:28",
+  "releases": {
+    "1.1.0-PHASE3": {
+      "version": "1.1.0-PHASE3",
+      "date": "2026-05-07",
+      "notes": "",
+      "files": {
+        "exe": {
+          "name": "WARP.exe",
+          "sha256": "5ef00610915d47182316886d2f9143a810b8dde4e68b17ec04beda043342cba3",
+          "size": 34827733
+        }
+      }
+    }
+  },
+  "publisher": "WARP solutions"
+}

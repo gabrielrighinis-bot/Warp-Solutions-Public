@@ -16,7 +16,7 @@ concurrency:
 
 env:
   APP_NAME: WARP
-  APP_VERSION: 0.0.${{ github.run_number }}
+  APP_VERSION: 1.1.${{ github.run_number }}
   GH_REPO_SLUG: gabrielrighinis-bot/Warp-Solutions
 
 jobs:

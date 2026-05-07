@@ -152,6 +152,8 @@ jobs:
           if-no-files-found: error
 
   build-macos:
+    # Non bloquant: on garde ce job pour itérer dessus sans casser la release Windows.
+    continue-on-error: true
     runs-on: macos-latest
     steps:
       - name: Checkout
@@ -236,13 +238,6 @@ jobs:
         with:
           name: windows-artifacts
           path: release-assets
-
-      - name: Download macOS artifacts (optional)
-        uses: actions/download-artifact@v4
-        with:
-          name: macos-artifacts
-          path: release-assets
-        continue-on-error: true
 
       - name: Publish new release
         env:

@@ -5,6 +5,7 @@
 
 ; Compression DOIT etre au debut
 SetCompressor /SOLID lzma
+Unicode true
 
 ; Includes
 !include "MUI2.nsh"

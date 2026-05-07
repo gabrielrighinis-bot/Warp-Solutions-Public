@@ -14,6 +14,7 @@ import os
 import threading
 import time
 from pathlib import Path
+import ctypes
 
 # ============================================================================
 # PATH SETUP - works for both source and PyInstaller bundle
@@ -116,30 +117,30 @@ def launch_interface():
 # MAIN
 # ============================================================================
 def main():
-    print("\n" + "=" * 60)
-    print("WARP - I Am Speed Launcher")
-    print("=" * 60 + "\n")
-    
-    print("[1/3] Demarrage du serveur Flask en arriere-plan...")
-    server_thread = start_server_thread()
-    print(f"      [OK] Thread serveur lance")
-    
-    print("[2/3] Cinematique de demarrage...")
+    # Force-hide any attached Windows console so only splash/UI are visible.
+    if sys.platform == "win32":
+        try:
+            hwnd = ctypes.windll.kernel32.GetConsoleWindow()
+            if hwnd:
+                SW_HIDE = 0
+                ctypes.windll.user32.ShowWindow(hwnd, SW_HIDE)
+        except Exception:
+            pass
+
+    start_server_thread()
     show_splash_safely()
-    
-    print("[3/3] Lancement de l'interface...")
     launch_interface()
-    
-    print("\n[*] WARP termine.")
 
 
 if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n[*] Interrompu par l'utilisateur.")
+        pass
     except Exception as e:
-        print(f"\n[ERROR] Erreur fatale: {e}")
-        import traceback
-        traceback.print_exc()
+        try:
+            with open(PROJECT_ROOT / "warp_launcher_error.log", "a", encoding="utf-8") as f:
+                f.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Launcher fatal error: {e}\n")
+        except Exception:
+            pass
         sys.exit(1)

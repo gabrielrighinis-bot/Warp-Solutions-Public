@@ -101,7 +101,7 @@ def main() -> int:
     version_str = cfg.get("app_version", "1.0.0")
     version = parse_version(version_str)
     company = cfg.get("organization", "WARP solutions")
-    product = cfg.get("display_name", "WARP - I Am Speed")
+    product = cfg.get("display_name", "WARP")
     description = cfg.get("description", "WARP")
     author = cfg.get("author", "")
     year = cfg.get("release_date", "")[:4] or "2026"

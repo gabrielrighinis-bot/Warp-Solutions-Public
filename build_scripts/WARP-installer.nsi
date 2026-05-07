@@ -100,7 +100,7 @@ Section "$(NAME_SecInstall)" SecInstall
 
     SetOutPath "${INSTALL_DIR}"
 
-    ; Copier l'exécutable
+    ; Copier l executable
     File "..\dist\WARP.exe"
     
     ; Copier la configuration
@@ -114,12 +114,12 @@ Section "$(NAME_SecInstall)" SecInstall
     SetOutPath "${INSTALL_DIR}\assets"
     File "..\assets\icon.ico"
     
-    ; Créer le répertoire pour les logs/data
+    ; Creer le repertoire pour les logs/data
     CreateDirectory "$APPDATA\WARP"
     CreateDirectory "$APPDATA\WARP\logs"
     CreateDirectory "$APPDATA\WARP\updates"
     
-    ; Créer les raccourcis
+    ; Creer les raccourcis
     CreateDirectory "$SMPROGRAMS\${APP_NAME}"
     CreateShortCut "$SMPROGRAMS\${APP_NAME}\${APP_DISPLAY_NAME}.lnk" \
         "${INSTALL_DIR}\WARP.exe" "" "${INSTALL_DIR}\assets\icon.ico" 0
@@ -128,7 +128,7 @@ Section "$(NAME_SecInstall)" SecInstall
     CreateShortCut "$DESKTOP\${APP_DISPLAY_NAME}.lnk" \
         "${INSTALL_DIR}\WARP.exe" "" "${INSTALL_DIR}\assets\icon.ico" 0
     
-    ; Enregistrer les informations d'installation
+    ; Enregistrer les informations d installation
     SetOutPath "${INSTALL_DIR}"
     WriteUninstaller "${INSTALL_DIR}\uninstall.exe"
     
@@ -141,12 +141,12 @@ Section "$(NAME_SecInstall)" SecInstall
     WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoModify" 1
     WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoRepair" 1
     
-    ; Créer un fichier de version
+    ; Creer un fichier de version
     FileOpen $0 "${INSTALL_DIR}\version.txt" w
     FileWrite $0 "WARP v${VERSION}$\r$\nInstalled: $\d$\t$\T$\r$\nInstall Dir: ${INSTALL_DIR}"
     FileClose $0
 
-    ; ----- Post-install: rafraichir le cache d'icones Windows -----
+    ; ----- Post-install: rafraichir le cache d icones Windows -----
     ; Sans ca, l'Explorer peut afficher l'ancienne icone en cache
     ; meme si le nouveau .exe a une icone differente.
     DetailPrint "Rafraichissement du cache d'icones..."
@@ -157,10 +157,10 @@ Section "$(NAME_SecInstall)" SecInstall
     ; Notifier le shell qu'une association/icone a change
     System::Call 'shell32::SHChangeNotify(i ${SHCNE_ASSOCCHANGED}, i ${SHCNF_IDLIST}, i 0, i 0)'
 
-    MessageBox MB_OK "Installation complète!$\n$\n${APP_DISPLAY_NAME} a été installé avec succès.$\nVous pouvez le lancer depuis le menu Démarrer ou le bureau."
+    MessageBox MB_OK "Installation complete!$\n$\n${APP_DISPLAY_NAME} a ete installe avec succes.$\nVous pouvez le lancer depuis le menu Demarrer ou le bureau."
 SectionEnd
 
-LangString NAME_SecInstall ${LANG_FRENCH} "Installation Principale"
+LangString NAME_SecInstall ${LANG_FRENCH} "Installation principale"
 LangString DESC_SecInstall ${LANG_FRENCH} "Installe ${APP_DISPLAY_NAME} et ses composants essentiels."
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
@@ -172,7 +172,7 @@ LangString DESC_SecInstall ${LANG_FRENCH} "Installe ${APP_DISPLAY_NAME} et ses c
 ; ============================================================================
 
 Section "Uninstall"
-    ; Arrêter l'application si elle est en cours d'exécution
+    ; Arreter l application si elle est en cours d execution
     nsExec::ExecToLog 'taskkill /IM WARP.exe /F /T'
     Pop $0
 
@@ -199,15 +199,15 @@ Section "Uninstall"
     ; Supprimer le raccourci Quick Launch
     Delete "$QUICKLAUNCH\${APP_DISPLAY_NAME}.lnk"
     
-    ; Supprimer les entrées de registre
+    ; Supprimer les entrees de registre
     DeleteRegKey HKLM "${UNINSTALL_KEY}"
 
-    ; Rafraichir le cache d'icones et notifier le shell
+    ; Rafraichir le cache d icones et notifier le shell
     nsExec::ExecToLog 'ie4uinit.exe -ClearIconCache'
     Pop $0
     System::Call 'shell32::SHChangeNotify(i ${SHCNE_ASSOCCHANGED}, i ${SHCNF_IDLIST}, i 0, i 0)'
 
-    MessageBox MB_OK "Désinstallation terminée.$\n$\n${APP_DISPLAY_NAME} a été supprimé de votre ordinateur."
+    MessageBox MB_OK "Desinstallation terminee.$\n$\n${APP_DISPLAY_NAME} a ete supprime de votre ordinateur."
 SectionEnd
 
 ; ============================================================================
@@ -246,7 +246,7 @@ Function .onInit
 FunctionEnd
 
 Function un.onInit
-    MessageBox MB_OKCANCEL "Êtes-vous sûr de vouloir désinstaller ${APP_DISPLAY_NAME}?" IDOK +2
+    MessageBox MB_OKCANCEL "Etes-vous sur de vouloir desinstaller ${APP_DISPLAY_NAME}?" IDOK +2
     Abort
 FunctionEnd
 

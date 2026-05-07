@@ -1,7 +1,7 @@
 {
   "app_name": "WARP",
   "app_version": "1.1.0",
-  "display_name": "WARP - I Am Speed",
+  "display_name": "WARP",
   "description": "IA-powered task automation with professional distribution",
   "server_ip": "127.0.0.1",
   "server_port": 5000,
